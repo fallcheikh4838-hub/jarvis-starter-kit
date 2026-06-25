@@ -82,4 +82,25 @@ Un mélange selon le contexte : direct et efficace pour les questions simples, a
 
 ## Notes importantes
 
-> Cette section se remplira au fil du temps avec les éléments de contexte qui émergent naturellement dans mes sessions avec Claude.
+### Veille stratégique juin 2026 - Insights clés
+
+**Mémoire audit (section 4) :**
+- Intégrer normes ISA 240 (Revised, fraude) et ISA 570 (continuité d'exploitation), publiées juillet 2025. Standard Big 4.
+- Chapitre contexte légal : ajouter OHADA (harmonisation 17 pays) + HCP Mauritanie (régulateur). Fondation juridique audit région.
+- Chapitre méthodologie : inclure solutions IA audit (Workiva, Alteryx, ACL) comme évolutions pratique moderne. ACL = standard académique reconnu.
+
+**Marché emploi audit (Mauritanie/Sénégal) :**
+- Sénégal : 45 postes audit LinkedIn, Dakar 53%. Employeurs Big 4 : Deloitte (135+ pros), KPMG. Régionaux : Odixcity, Sunda International.
+- Compétences demandées 2026 : Audit traditionnel + IA/Automatisation + Cybersécurité + ESG. Pipeline shortage global (jeunes talents rares).
+- Votre profil = exactement demandé : M2 Audit + compétences IA (TIJARTI) = atout massif. À valoriser entretiens.
+
+**TIJARTI développement :**
+- MVP priorité : Audit terrain mobile + checklists numériques + dashboards IA temps réel (inspiration SafetyCulture, Onspring, AuditBoard).
+- Conformité régionale dès start : OHADA + HCP Mauritanie = crédibilité marché Afrique francophone.
+- Pricing benchmark : $6-59/utilisateur/mois (marché outils audit SaaS).
+- Détection anomalies : Implémentation Benford's Law + règles simples (vs overkill solutions enterprise comme Alteryx/UiPath pour MVP).
+
+**Ressources documentées :**
+- Rapport veille complet : `/livrables/RECHERCHE_ACTUALITES_JUIN_2026.md` (13+ sources vérifiées, 5 angles couverts)
+- Cabinets à cibler : Deloitte/KPMG Sénégal (LinkedIn, appels informationnels)
+- Outils de référence : ACL (académique), Workiva (entry-level), Alteryx (analyse), UiPath (RPA)

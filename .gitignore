@@ -71,3 +71,6 @@ coverage/
 .cache/
 *.pid
 *.seed
+
+# Local Netlify folder
+.netlify
