@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/constants/app_sizes.dart';
 import '../../../core/l10n/app_localizations.dart';
-import '../data/client_repository.dart';
+import 'clients_screen.dart';
 
 class ClientFormDialog extends ConsumerStatefulWidget {
   const ClientFormDialog({super.key});

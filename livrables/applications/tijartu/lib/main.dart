@@ -1,22 +1,22 @@
-import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+import 'package:sqflite_common_ffi_web/sqflite_ffi_web.dart';
 import 'app.dart';
 import 'core/database/database_helper.dart';
-import 'core/notifications/notification_service.dart';
 import 'core/sync/supabase_config.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // SQLite FFI pour Windows/Linux
-  if (Platform.isWindows || Platform.isLinux) {
+  if (kIsWeb) {
+    databaseFactory = databaseFactoryFfiWeb;
+  } else {
     sqfliteFfiInit();
     databaseFactory = databaseFactoryFfi;
   }
 
-  // Initialiser la base locale
   await DatabaseHelper.instance.database;
 
   // Initialiser Supabase (optionnel, fonctionne sans)
@@ -26,12 +26,7 @@ void main() async {
     if (url.isNotEmpty && key.isNotEmpty) {
       await SupabaseConfig.initialize(url: url, anonKey: key);
     }
-  } catch (_) {
-    // L'app fonctionne offline sans Supabase
-  }
-
-  // Notifications locales
-  await NotificationService.instance.initialize();
+  } catch (_) {}
 
   runApp(
     const ProviderScope(
