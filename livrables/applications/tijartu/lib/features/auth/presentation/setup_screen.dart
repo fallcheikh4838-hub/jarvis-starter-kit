@@ -101,11 +101,12 @@ class _SetupScreenState extends ConsumerState<SetupScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
               const Icon(Icons.store, size: 64, color: Colors.green),
               const SizedBox(height: 16),
               Text(
@@ -166,6 +167,7 @@ class _SetupScreenState extends ConsumerState<SetupScreen> {
               _buildNumpad(),
             ],
           ),
+        ),
         ),
       ),
     );

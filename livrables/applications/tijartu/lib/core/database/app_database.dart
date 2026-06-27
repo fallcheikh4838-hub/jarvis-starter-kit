@@ -1,9 +1,4 @@
-import 'dart:io';
-
 import 'package:drift/drift.dart';
-import 'package:drift/native.dart';
-import 'package:path_provider/path_provider.dart';
-import 'package:path/path.dart' as p;
 
 import 'tables/users_table.dart';
 import 'tables/products_table.dart';
@@ -19,6 +14,7 @@ import 'daos/product_dao.dart';
 import 'daos/client_dao.dart';
 import 'daos/sale_dao.dart';
 import 'daos/sync_dao.dart';
+import 'connection/connection.dart' as conn;
 
 part 'app_database.g.dart';
 
@@ -43,7 +39,7 @@ part 'app_database.g.dart';
   ],
 )
 class AppDatabase extends _$AppDatabase {
-  AppDatabase() : super(_openConnection());
+  AppDatabase() : super(conn.openConnection());
 
   AppDatabase.forTesting(super.e);
 
@@ -56,17 +52,7 @@ class AppDatabase extends _$AppDatabase {
       onCreate: (Migrator m) async {
         await m.createAll();
       },
-      onUpgrade: (Migrator m, int from, int to) async {
-        // Future migrations go here
-      },
+      onUpgrade: (Migrator m, int from, int to) async {},
     );
   }
-}
-
-LazyDatabase _openConnection() {
-  return LazyDatabase(() async {
-    final dbFolder = await getApplicationDocumentsDirectory();
-    final file = File(p.join(dbFolder.path, 'tijartu.db'));
-    return NativeDatabase.createInBackground(file);
-  });
 }
