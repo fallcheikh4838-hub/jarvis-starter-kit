@@ -1,10 +1,10 @@
 name: tijartu
 description: Application de caisse et gestion de boutique pour commerçants mauritaniens.
 publish_to: 'none'
-version: 0.1.0+1
+version: 1.0.0+1
 
 environment:
-  sdk: '>=3.3.0 <4.0.0'
+  sdk: ^3.12.2
 
 dependencies:
   flutter:
@@ -12,42 +12,52 @@ dependencies:
   flutter_localizations:
     sdk: flutter
 
-  # State management
-  flutter_riverpod: ^2.5.0
-  riverpod_annotation: ^2.3.0
+  # State Management
+  flutter_riverpod: ^2.6.1
 
   # Database
-  sqflite: ^2.3.0
-  sqflite_common_ffi: ^2.3.3
-  path: ^1.9.0
-  path_provider: ^2.1.0
-
-  # Cloud & Sync
-  supabase_flutter: ^2.5.0
+  drift: ^2.22.1
+  sqlite3_flutter_libs: ^0.5.28
+  path_provider: ^2.1.5
+  path: ^1.9.1
 
   # Navigation
-  go_router: ^14.0.0
+  go_router: ^14.8.1
+
+  # Connectivity
+  connectivity_plus: ^6.1.4
 
   # Utils
-  uuid: ^4.3.0
-  connectivity_plus: ^6.0.0
+  uuid: ^4.5.1
   intl: ^0.20.2
+  crypto: ^3.0.6
 
-  # Barcode scanner (mobile)
-  mobile_scanner: ^5.1.0
+  # Barcode (mobile)
+  mobile_scanner: ^6.0.2
 
-  # Notifications
-  flutter_local_notifications: ^17.0.0
-  sqflite_common_ffi_web: ^1.1.2
+  # Local storage
+  shared_preferences: ^2.5.3
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  riverpod_generator: ^2.4.0
-  build_runner: ^2.4.0
-  flutter_lints: ^4.0.0
+  drift_dev: ^2.22.1
+  build_runner: ^2.4.15
+  flutter_lints: ^6.0.0
+  sqlite3: ^2.7.3
 
 flutter:
   uses-material-design: true
-  generate: false
+  generate: true
 
+  assets:
+    - assets/icons/
+
+  # fonts:
+  #   - family: Cairo
+  #     fonts:
+  #       - asset: assets/fonts/Cairo-Regular.ttf
+  #       - asset: assets/fonts/Cairo-SemiBold.ttf
+  #         weight: 600
+  #       - asset: assets/fonts/Cairo-Bold.ttf
+  #         weight: 700
