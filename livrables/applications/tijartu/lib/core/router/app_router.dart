@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../auth/session_provider.dart';
+import '../../features/dashboard/presentation/dashboard_screen.dart';
 import '../../features/products/presentation/products_screen.dart';
 import '../../features/products/presentation/product_form_screen.dart';
 import '../../features/pos/presentation/pos_screen.dart';
@@ -21,7 +22,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           state.matchedLocation == '/setup';
 
       if (!isLoggedIn && !isOnAuth) return '/pin';
-      if (isLoggedIn && isOnAuth) return '/pos';
+      if (isLoggedIn && isOnAuth) return '/dashboard';
       return null;
     },
     routes: [
@@ -36,6 +37,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       ShellRoute(
         builder: (context, state, child) => MainShell(child: child),
         routes: [
+          GoRoute(
+            path: '/dashboard',
+            builder: (context, state) => const DashboardScreen(),
+          ),
           GoRoute(
             path: '/pos',
             builder: (context, state) => const PosScreen(),
