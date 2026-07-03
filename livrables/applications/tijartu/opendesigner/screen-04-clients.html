@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Clients — Tijarti</title>
+  <style>
+    :root {
+      --primary: #000000;
+      --primary-dark: #333333;
+      --secondary: #F5F5F5;
+      --danger: #EF5350;
+      --bg: #F8F9FA;
+      --surface: #FFFFFF;
+      --fg: #1a1a1a;
+      --muted: #757575;
+      --border: #E0E0E0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      max-width: 375px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .screen {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding-bottom: 56px;
+    }
+
+    .header {
+      background: #000000;
+      color: white;
+      padding: 20px 16px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .controls {
+      padding: 12px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+    }
+
+    .search-box {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+    }
+
+    .filter-tab {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .filter-tab:active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+      font-weight: 800;
+    }
+
+    .clients-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 16px;
+    }
+
+    .client-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      transition: all 0.2s ease;
+    }
+
+    .client-card:active {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      border-color: var(--primary);
+    }
+
+    .client-info {
+      flex: 1;
+    }
+
+    .client-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--fg);
+      margin-bottom: 4px;
+    }
+
+    .client-phone {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .client-visit {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .debt-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 56px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .debt-badge.none {
+      background: #757575;
+    }
+
+    .debt-badge.some {
+      background: #757575;
+    }
+
+    .debt-badge.high {
+      background: #EF5350;
+    }
+
+    .fab {
+      position: fixed;
+      bottom: 80px;
+      right: 16px;
+      width: 56px;
+      height: 56px;
+      background: var(--primary);
+      border: none;
+      border-radius: 50%;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      transition: all 0.2s ease;
+      font-weight: 800;
+    }
+
+    .fab:active {
+      background: var(--primary-dark);
+      transform: scale(0.95);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      max-width: 375px;
+      margin: 0 auto;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 0;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 10px 8px;
+      font-size: 10px;
+      color: var(--muted);
+      cursor: pointer;
+      border-top: 3px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+      border-top-color: var(--primary);
+    }
+
+    .nav-icon {
+      font-size: 18px;
+    }
+
+    .nav-label {
+      font-weight: 500;
+    }
+
+    .clients-list::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .clients-list::-webkit-scrollbar-thumb {
+      background: #ccc;
+    }
+  </style>
+</head>
+<body>
+  <div class="screen" data-od-id="clients-screen">
+    <div class="header">Mes clients</div>
+
+    <div class="controls">
+      <input type="text" class="search-box" placeholder="Chercher un client...">
+      <div class="filter-tabs">
+        <button class="filter-tab">Tous</button>
+        <button class="filter-tab">Avec dette</button>
+        <button class="filter-tab">Sans dette</button>
+      </div>
+    </div>
+
+    <div class="clients-list" data-od-id="clients-list">
+      <div class="client-card">
+        <div class="client-info">
+          <div class="client-name">Fatima Mint Ahmed</div>
+          <div class="client-phone">+222 27 45 12 89</div>
+          <div class="client-visit">Visite : il y a 2 jours</div>
+        </div>
+        <div class="debt-badge some">8.5K MRU</div>
+      </div>
+
+      <div class="client-card">
+        <div class="client-info">
+          <div class="client-name">Mohamed Mahmoud</div>
+          <div class="client-phone">+222 26 89 34 56</div>
+          <div class="client-visit">Visite : aujourd'hui</div>
+        </div>
+        <div class="debt-badge none">0 MRU</div>
+      </div>
+
+      <div class="client-card">
+        <div class="client-info">
+          <div class="client-name">Aïcha Bint Salem</div>
+          <div class="client-phone">+222 24 12 56 78</div>
+          <div class="client-visit">Visite : il y a 5 jours</div>
+        </div>
+        <div class="debt-badge high">14K MRU</div>
+      </div>
+
+      <div class="client-card">
+        <div class="client-info">
+          <div class="client-name">Hassan Ould Omar</div>
+          <div class="client-phone">+222 21 45 89 23</div>
+          <div class="client-visit">Visite : hier</div>
+        </div>
+        <div class="debt-badge some">3.2K MRU</div>
+      </div>
+
+      <div class="client-card">
+        <div class="client-info">
+          <div class="client-name">Salma Mint Ali</div>
+          <div class="client-phone">+222 25 78 34 12</div>
+          <div class="client-visit">Visite : il y a 1 semaine</div>
+        </div>
+        <div class="debt-badge none">0 MRU</div>
+      </div>
+
+      <div class="client-card">
+        <div class="client-info">
+          <div class="client-name">Ibrahim Ould Cheikh</div>
+          <div class="client-phone">+222 22 56 89 01</div>
+          <div class="client-visit">Visite : il y a 10 jours</div>
+        </div>
+        <div class="debt-badge some">5.8K MRU</div>
+      </div>
+    </div>
+  </div>
+
+  <button class="fab" onclick="alert('Ajouter un nouveau client')">+</button>
+
+  <nav class="bottom-nav" data-od-id="bottom-nav">
+    <div class="nav-item">
+      <div class="nav-icon">🏠</div>
+      <div class="nav-label">Accueil</div>
+    </div>
+    <div class="nav-item">
+      <div class="nav-icon">📦</div>
+      <div class="nav-label">Produits</div>
+    </div>
+    <div class="nav-item">
+      <div class="nav-icon">💰</div>
+      <div class="nav-label">Caisse</div>
+    </div>
+    <div class="nav-item active">
+      <div class="nav-icon">👥</div>
+      <div class="nav-label">Clients</div>
+    </div>
+    <div class="nav-item">
+      <div class="nav-icon">⋯</div>
+      <div class="nav-label">Plus</div>
+    </div>
+  </nav>
+</body>
+</html>

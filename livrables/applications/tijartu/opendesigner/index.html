@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tijarti — Prototypes (Style Blanc/Noir Minimaliste)</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      background: #F8F9FA;
+      padding: 40px 20px;
+      color: #000000;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* === HEADER === */
+    .header {
+      background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+      color: white;
+      padding: 48px 32px;
+      border-radius: 16px;
+      margin-bottom: 48px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    .header-content {
+      max-width: 100%;
+    }
+
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .logo-badge {
+      width: 64px;
+      height: 64px;
+      background: white;
+      color: #000000;
+      font-size: 32px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      flex: 1;
+    }
+
+    .brand-name {
+      font-size: 32px;
+      font-weight: 900;
+      margin: 0;
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-tagline {
+      font-size: 14px;
+      font-weight: 500;
+      opacity: 0.95;
+      margin: 4px 0 0 0;
+      letter-spacing: 0.01em;
+    }
+
+    .header-description {
+      font-size: 15px;
+      line-height: 1.6;
+      opacity: 0.9;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 16px;
+      color: #000000;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-size: 22px;
+      margin-bottom: 24px;
+      color: #000000;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: #000000;
+      margin-top: 48px;
+      margin-bottom: 28px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #E0E0E0;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      color: #555555;
+      margin-bottom: 40px;
+      font-weight: 500;
+      line-height: 1.55;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      transition: all 0.25s ease;
+      border: 2px solid transparent;
+      border-left: 4px solid #E0E0E0;
+    }
+
+    .card:hover {
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      border-color: #000000;
+      border-left-color: #000000;
+      transform: translateY(-4px);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: #000000;
+      line-height: 1.3;
+    }
+
+    .card-desc {
+      font-size: 14px;
+      color: #555555;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .card-link {
+      display: inline-block;
+      background: #000000;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.2s;
+      border: none;
+      letter-spacing: 0.01em;
+    }
+
+    .card-link:hover {
+      background: #333333;
+      transform: translateX(2px);
+    }
+
+    .specs {
+      background: #F5F5F5;
+      border-left: 4px solid #000000;
+      padding: 28px;
+      border-radius: 12px;
+      margin-top: 0;
+      margin-bottom: 40px;
+      position: sticky;
+      top: 20px;
+      z-index: 10;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .specs h3 {
+      font-size: 18px;
+      color: #000000;
+      margin-bottom: 18px;
+      font-weight: 800;
+    }
+
+    .specs-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      font-size: 13px;
+      color: #444;
+      line-height: 1.7;
+    }
+
+    .specs-label {
+      font-weight: 700;
+      color: #000000;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 11px;
+    }
+
+    /* === SECTION SYSTÈME APPLIQUÉ — Démos interactives === */
+    .system-demo {
+      margin: 60px 0 40px 0;
+      padding: 40px;
+      background: #F9F9F9;
+      border-radius: 12px;
+      border-left: 4px solid #000000;
+      opacity: 0;
+      transition: opacity 300ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .system-demo.revealed {
+      opacity: 1;
+    }
+
+    .system-demo h2 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #000000;
+      margin-bottom: 30px;
+      line-height: 1.3;
+    }
+
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    /* Demo 1: Buttons */
+    .demo-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn-demo {
+      padding: 12px 20px;
+      border: 1px solid #E0E0E0;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: #000000;
+      color: white;
+      border-color: #000000;
+    }
+
+    .btn-primary:hover {
+      background: #333333;
+      border-color: #333333;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: #000000;
+      border-color: #000000;
+    }
+
+    .btn-secondary:hover {
+      background: #F5F5F5;
+      border-color: #000000;
+      transform: translateY(-1px);
+    }
+
+    /* Demo 2: Typography */
+    .demo-typography {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .typo-h1 {
+      font-size: 36px;
+      font-weight: 700;
+      color: #000000;
+      line-height: 1.25;
+    }
+
+    .typo-body {
+      font-size: 16px;
+      font-weight: 400;
+      color: #000000;
+      line-height: 1.55;
+    }
+
+    .typo-caption {
+      font-size: 13px;
+      font-weight: 500;
+      color: #757575;
+      line-height: 1.45;
+      letter-spacing: 0.02em;
+    }
+
+    /* Demo 3: Cards */
+    .demo-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .demo-card {
+      background: white;
+      border: 1px solid #E0E0E0;
+      border-radius: 10px;
+      padding: 16px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .demo-card:hover {
+      box-shadow: 0 8px 20px rgba(26, 26, 26, 0.1);
+      border-color: #333333;
+      transform: translateY(-2px);
+    }
+
+    .demo-card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #000000;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .demo-card-text {
+      font-size: 12px;
+      color: #777777;
+      line-height: 1.5;
+    }
+
+    /* Demo 4: Colors */
+    .demo-colors {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .color-badge {
+      padding: 12px;
+      border-radius: 8px;
+      text-align: center;
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .color-success {
+      background: #4CAF50;
+    }
+
+    .color-warning {
+      background: #FF9800;
+    }
+
+    .color-danger {
+      background: #EF5350;
+    }
+
+    .color-label {
+      font-size: 10px;
+      opacity: 0.9;
+    }
+
+    /* Amélioration 1: Sticky specs box */
+    .specs {
+      position: sticky;
+      top: 20px;
+      z-index: 10;
+    }
+
+    /* Amélioration 2: Section tokens copie-collage */
+    .tokens-section {
+      margin: 60px 0 40px 0;
+      padding: 40px;
+      background: #F9F9F9;
+      border-radius: 12px;
+      border-left: 4px solid #000000;
+    }
+
+    .tokens-section h2 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #000000;
+      margin-bottom: 20px;
+      line-height: 1.3;
+    }
+
+    .token-block {
+      background: white;
+      border: 1px solid #E0E0E0;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      color: #000000;
+      line-height: 1.6;
+      overflow-x: auto;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .token-block:hover {
+      background: #F8F9FA;
+      border-color: #000000;
+      box-shadow: 0 4px 12px rgba(26,26,26,0.08);
+    }
+
+    .token-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #555555;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .copy-hint {
+      font-size: 10px;
+      color: #999999;
+      margin-top: 8px;
+      display: block;
+      font-style: italic;
+    }
+
+    /* Amélioration 3: Badge Flutter-ready */
+    .flutter-badge {
+      display: inline-block;
+      background: #333333;
+      color: white;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 12px;
+    }
+
+    /* Micro-animation: scroll-reveal fade-in pour démos */
+    .demo-reveal {
+      opacity: 0;
+      transition: opacity 300ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .demo-reveal.revealed {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header avec logo -->
+    <div class="header">
+      <div class="header-content">
+        <div class="logo-section">
+          <div class="logo-badge">T</div>
+          <div class="logo-text">
+            <h1 class="brand-name">TIJARTI</h1>
+            <p class="brand-tagline">Gestion de Boutique Mobile</p>
+          </div>
+        </div>
+        <p class="header-description">Application POS complète pour commerçants mauritaniens. 7 écrans interactifs, design moderne, optimisée mobile (375px). Prête pour implémentation Flutter.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">Système Visuel</h2>
+
+    <script>
+      // Scroll-reveal micro-animation: fade-in des démos au scroll
+      (function() {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('revealed');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, {
+          threshold: 0.1
+        });
+
+        // Observer les démos et tokens sections
+        document.querySelectorAll('.system-demo, .tokens-section').forEach((el) => {
+          observer.observe(el);
+        });
+      })();
+    </script>
+
+    <div class="specs">
+      <h3>Système visuel : Minimaliste Noir/Blanc</h3>
+      <div class="specs-list">
+        <div>
+          <span class="specs-label">Primaire :</span> Noir pur #000000
+        </div>
+        <div>
+          <span class="specs-label">Primaire sombre :</span> #333333
+        </div>
+        <div>
+          <span class="specs-label">Secondaire :</span> #F5F5F5 (gris très clair)
+        </div>
+        <div>
+          <span class="specs-label">Style :</span> Fintech épurée et confiante
+        </div>
+        <div>
+          <span class="specs-label">Typo :</span> System sans-serif, 14px+ corps, 24px+ montants
+        </div>
+        <div>
+          <span class="specs-label">Radii :</span> 8–10px coins arrondis, 44px+ hit targets mobile
+        </div>
+      </div>
+    </div>
+
+    <!-- TOKENS CSS — Copie rapide pour les devs Flutter -->
+    <div class="tokens-section demo-reveal" data-od-id="tokens-section">
+      <h2>Tokens CSS — Référence Rapide</h2>
+
+      <div class="token-block">
+        <span class="token-label">Palette</span>
+        --primary: #000000;
+        --primary-dark: #333333;
+        --secondary: #F5F5F5;
+        --success: #4CAF50;
+        --warning: #FF9800;
+        --danger: #EF5350;
+        <span class="copy-hint">Clic pour copier → utiliser dans Flutter tokens</span>
+      </div>
+
+      <div class="token-block">
+        <span class="token-label">Typographie</span>
+        font-family: -apple-system, system-ui, sans-serif;
+        --text-h1: 36px / 700 / 1.25;
+        --text-body: 16px / 400 / 1.55;
+        --text-caption: 13px / 500 / 1.45;
+        <span class="copy-hint">Hiérarchie optimisée, min 14px corps, 24px+ montants (caissier)</span>
+      </div>
+
+      <div class="token-block">
+        <span class="token-label">Espacement & Radii</span>
+        --space: 16px minimum padding;
+        --radius-buttons: 8px;
+        --radius-cards: 10px;
+        --hit-target-mobile: 44px min
+        <span class="copy-hint">Généreux, WCAG mobile compliant</span>
+      </div>
+    </div>
+
+    <!-- SYSTÈME APPLIQUÉ — Démos interactives du système minimaliste -->
+    <div class="system-demo demo-reveal" data-od-id="system-demo-section">
+      <h2>Système Appliqué — 4 Démos Interactives</h2>
+      <div class="demo-grid">
+
+        <!-- Demo 1: Buttons -->
+        <div data-od-id="demo-buttons">
+          <div class="demo-buttons">
+            <p style="font-size: 12px; font-weight: 600; color: #757575; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.06em;">Buttons</p>
+            <button class="btn-demo btn-primary">Action Primaire</button>
+            <button class="btn-demo btn-secondary">Action Secondaire</button>
+            <div style="margin-top: 12px; padding: 8px; background: rgba(26,26,26,0.02); border-left: 2px solid #757575; font-size: 11px; color: #757575; line-height: 1.4;">
+              <strong style="color: #000000;">Spec :</strong> 44px min (WCAG mobile) • 12px × 20px padding pour touch mobile • 0.2s transition douce
+            </div>
+          </div>
+        </div>
+
+        <!-- Demo 2: Typography -->
+        <div data-od-id="demo-typography">
+          <div class="demo-typography">
+            <p style="font-size: 12px; font-weight: 600; color: #757575; text-transform: uppercase; letter-spacing: 0.06em;">Typographie</p>
+            <div class="typo-h1">Titre</div>
+            <div class="typo-body">Corps texte standard</div>
+            <div class="typo-caption">Légende fine</div>
+            <div style="margin-top: 12px; padding: 8px; background: rgba(26,26,26,0.02); border-left: 2px solid #757575; font-size: 11px; color: #757575; line-height: 1.4;">
+              <strong style="color: #000000;">Spec :</strong> 36px/700/1.25 titre • 16px/400/1.55 corps • 13px/500/1.45 caption • 24sp+ montants (caissier) • System sans-serif
+            </div>
+          </div>
+        </div>
+
+        <!-- Demo 3: Cards -->
+        <div data-od-id="demo-cards">
+          <div class="demo-cards">
+            <p style="font-size: 12px; font-weight: 600; color: #757575; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.06em;">Cards</p>
+            <div class="demo-card">
+              <div class="demo-card-title">État Normal</div>
+              <div class="demo-card-text">Survolez pour voir l'effet</div>
+            </div>
+            <div style="margin-top: 8px; padding: 8px; background: rgba(26,26,26,0.02); border-left: 2px solid #757575; font-size: 11px; color: #757575; line-height: 1.4;">
+              <strong style="color: #000000;">Spec :</strong> Blanc fond • 1px #E0E0E0 border • 10px radius • Hover: shadow + -2px translateY (feedback discret)
+            </div>
+          </div>
+        </div>
+
+        <!-- Demo 4: Colors (Semantic) -->
+        <div data-od-id="demo-colors">
+          <div class="demo-colors">
+            <p style="font-size: 12px; font-weight: 600; color: #757575; grid-column: 1 / -1; text-transform: uppercase; letter-spacing: 0.06em;">Couleurs Sémantiques</p>
+            <div class="color-badge color-success">
+              <span>✓</span>
+              <span class="color-label">Succès</span>
+            </div>
+            <div class="color-badge color-warning">
+              <span>⚠</span>
+              <span class="color-label">Alerte</span>
+            </div>
+            <div class="color-badge color-danger">
+              <span>✕</span>
+              <span class="color-label">Erreur</span>
+            </div>
+            <div style="grid-column: 1 / -1; margin-top: 8px; padding: 8px; background: rgba(26,26,26,0.02); border-left: 2px solid #757575; font-size: 11px; color: #757575; line-height: 1.4;">
+              <strong style="color: #000000;">Spec :</strong> Succès #4CAF50 • Alerte #FF9800 • Erreur #EF5350 • Pour daltonisme: contraste ≥3:1 • Jamais couleur seule (toujours icône + texte)
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card" data-od-id="screen-01-dashboard-card">
+        <div class="card-title">01. Dashboard</div>
+        <div class="card-desc">KPI cards, actions rapides, historique activité récente avec badge couleur.</div>
+        <a href="screen-01-dashboard.html" class="card-link">Voir l'écran →</a>
+        <span class="flutter-badge">✓ Flutter-ready</span>
+      </div>
+
+      <div class="card" data-od-id="screen-02-caisse-card">
+        <div class="card-title">02. POS / Caisse</div>
+        <div class="card-desc">Panier 60% + Produits 40%, search & quick-add, validation button fixe bas.</div>
+        <a href="screen-02-caisse.html" class="card-link">Voir l'écran →</a>
+        <span class="flutter-badge">✓ Flutter-ready</span>
+      </div>
+
+      <div class="card" data-od-id="screen-03-validation-card">
+        <div class="card-title">03. Validation Vente</div>
+        <div class="card-desc">Modal bottom-sheet : résumé, sélection client, paiement, montant reçu.</div>
+        <a href="screen-03-validation.html" class="card-link">Voir l'écran →</a>
+        <span class="flutter-badge">✓ Flutter-ready</span>
+      </div>
+
+      <div class="card" data-od-id="screen-04-clients-card">
+        <div class="card-title">04. Liste Clients</div>
+        <div class="card-desc">Search, filtres rapides, cartes avec badges dette (vert/orange/rouge), FAB +.</div>
+        <a href="screen-04-clients.html" class="card-link">Voir l'écran →</a>
+        <span class="flutter-badge">✓ Flutter-ready</span>
+      </div>
+
+      <div class="card" data-od-id="screen-05-client-detail-card">
+        <div class="card-title">05. Fiche Client</div>
+        <div class="card-desc">En-tête, carte dette avec barre progress, historique achat/paiement.</div>
+        <a href="screen-05-client-detail.html" class="card-link">Voir l'écran →</a>
+        <span class="flutter-badge">✓ Flutter-ready</span>
+      </div>
+
+      <div class="card" data-od-id="screen-06-encaissement-card">
+        <div class="card-title">06. Encaissement</div>
+        <div class="card-desc">Modal : montant dû, input, boutons quick-pay, mode paiement, note optionnelle.</div>
+        <a href="screen-06-encaissement.html" class="card-link">Voir l'écran →</a>
+        <span class="flutter-badge">✓ Flutter-ready</span>
+      </div>
+
+      <div class="card" data-od-id="screen-07-receipt-card">
+        <div class="card-title">07. Ticket/Reçu</div>
+        <div class="card-desc">Style ticket de caisse : articles, totaux, paiement, client, boutons partager.</div>
+        <a href="screen-07-receipt.html" class="card-link">Voir l'écran →</a>
+        <span class="flutter-badge">✓ Flutter-ready</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

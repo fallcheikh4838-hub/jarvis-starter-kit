@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Validation — Tijarti</title>
+  <style>
+    :root {
+      --primary: #000000;
+      --primary-dark: #333333;
+      --secondary: #F5F5F5;
+      --danger: #EF5350;
+      --bg: #F8F9FA;
+      --surface: #FFFFFF;
+      --fg: #1a1a1a;
+      --muted: #757575;
+      --border: #E0E0E0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      max-width: 375px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      padding: 0;
+    }
+
+    .modal-backdrop {
+      display: none;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 0;
+      padding: 20px 16px;
+      width: 100%;
+      max-width: 375px;
+      flex: 1;
+      overflow-y: auto;
+      box-shadow: none;
+      animation: none;
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .modal-title {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 20px;
+      color: var(--fg);
+      line-height: 1.3;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .section {
+      margin-bottom: 20px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: var(--fg);
+      font-weight: 700;
+    }
+
+    .summary-row:last-child {
+      margin-bottom: 0;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      font-weight: 800;
+      color: var(--fg);
+    }
+
+    .client-input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 14px;
+      margin-bottom: 12px;
+      background: var(--surface);
+      color: var(--fg);
+    }
+
+    .client-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .payment-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .payment-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--fg);
+      letter-spacing: 0;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+
+    .payment-btn:active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+
+    .payment-icon {
+      font-size: 20px;
+    }
+
+    .amount-input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 16px;
+      margin-bottom: 12px;
+      font-variant-numeric: tabular-nums;
+      background: var(--surface);
+      color: var(--fg);
+      font-weight: 700;
+    }
+
+    .amount-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .amount-info {
+      background: var(--secondary);
+      border-left: 4px solid #000000;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      margin-bottom: 12px;
+      color: var(--fg);
+      font-weight: 700;
+    }
+
+    .button-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 20px;
+      margin-bottom: 8px;
+    }
+
+    .btn {
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      letter-spacing: 0;
+      text-transform: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:active {
+      background: var(--secondary);
+      border-color: var(--primary);
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      grid-column: 1 / -1;
+      border: 1px solid var(--primary);
+    }
+
+    .btn-primary:active {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+      transform: scale(0.98);
+    }
+
+    .modal::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .modal::-webkit-scrollbar-thumb {
+      background: #ccc;
+    }
+  </style>
+</head>
+<body>
+  <div class="modal-backdrop"></div>
+
+  <div class="modal" data-od-id="validation-modal">
+    <div class="modal-title">Validation de vente</div>
+
+    <!-- Summary -->
+    <div class="section" data-od-id="summary">
+      <div class="section-label">Résumé</div>
+      <div class="summary-card">
+        <div class="summary-row">
+          <span>Articles</span>
+          <span>8</span>
+        </div>
+        <div class="summary-row">
+          <span>Total</span>
+          <span>6 700 MRU</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Client -->
+    <div class="section">
+      <div class="section-label">Client (optionnel)</div>
+      <input type="text" class="client-input" placeholder="Nom ou tél...">
+    </div>
+
+    <!-- Payment -->
+    <div class="section">
+      <div class="section-label">Mode de paiement</div>
+      <div class="payment-grid">
+        <button class="payment-btn" onclick="selectPayment('cash')">
+          <div class="payment-icon">💵</div>
+          <span>Cash</span>
+        </button>
+        <button class="payment-btn" onclick="selectPayment('credit')">
+          <div class="payment-icon">📝</div>
+          <span>Crédit</span>
+        </button>
+        <button class="payment-btn" onclick="selectPayment('masrivi')">
+          <div class="payment-icon">📱</div>
+          <span>Masrivi</span>
+        </button>
+        <button class="payment-btn" onclick="selectPayment('bankily')">
+          <div class="payment-icon">🏦</div>
+          <span>Bankily</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Amount (for Cash) -->
+    <div id="cash-section" style="display: none;">
+      <div class="section-label">Montant reçu</div>
+      <input type="number" class="amount-input" placeholder="Montant" value="6700" onchange="calculateChange()">
+      <div class="amount-info">
+        <strong>Rendu:</strong> <span id="change-display">0 MRU</span>
+      </div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="button-group">
+      <button class="btn btn-secondary" onclick="alert('Annulé')">Annuler</button>
+      <button class="btn btn-primary" onclick="alert('Confirmé')">Confirmer</button>
+    </div>
+  </div>
+
+  <script>
+    function selectPayment(type) {
+      document.getElementById('cash-section').style.display = type === 'cash' ? 'block' : 'none';
+    }
+
+    function calculateChange() {
+      const input = document.querySelector('.amount-input');
+      const change = parseInt(input.value) - 6700;
+      document.getElementById('change-display').textContent = (change >= 0 ? change : 0) + ' MRU';
+    }
+  </script>
+</body>
+</html>
