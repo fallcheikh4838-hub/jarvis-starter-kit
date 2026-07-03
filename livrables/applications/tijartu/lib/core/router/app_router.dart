@@ -6,7 +6,9 @@ import '../../features/products/presentation/products_screen.dart';
 import '../../features/products/presentation/product_form_screen.dart';
 import '../../features/pos/presentation/pos_screen.dart';
 import '../../features/clients/presentation/clients_screen.dart';
+import '../../features/clients/presentation/client_detail_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
+import '../../features/sales/presentation/sales_history_screen.dart';
 import '../shell/main_shell.dart';
 import '../../features/auth/presentation/pin_screen.dart';
 import '../../features/auth/presentation/setup_screen.dart';
@@ -64,6 +66,18 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/clients',
             builder: (context, state) => const ClientsScreen(),
+            routes: [
+              GoRoute(
+                path: ':id',
+                builder: (context, state) => ClientDetailScreen(
+                  clientId: state.pathParameters['id']!,
+                ),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: '/sales',
+            builder: (context, state) => const SalesHistoryScreen(),
           ),
           GoRoute(
             path: '/settings',

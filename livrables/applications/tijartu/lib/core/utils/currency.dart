@@ -1,7 +1,7 @@
 class CurrencyUtils {
   CurrencyUtils._();
 
-  static String format(int amount) {
+  static String formatRaw(int amount) {
     final str = amount.toString();
     final buffer = StringBuffer();
     int count = 0;
@@ -12,7 +12,11 @@ class CurrencyUtils {
       buffer.write(str[i]);
       count++;
     }
-    return '${buffer.toString().split('').reversed.join()} MRU';
+    return buffer.toString().split('').reversed.join();
+  }
+
+  static String format(int amount) {
+    return '${formatRaw(amount)} MRU';
   }
 
   static int? parse(String value) {
