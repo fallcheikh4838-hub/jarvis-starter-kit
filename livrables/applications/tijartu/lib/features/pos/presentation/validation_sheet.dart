@@ -55,18 +55,19 @@ class _ValidationSheetState extends ConsumerState<ValidationSheet> {
             ),
             const SizedBox(height: 20),
             const Text(
-              'Validation de vente',
+              'Validation',
               style: TextStyle(
-                fontSize: 24,
+                fontSize: 22,
                 fontWeight: FontWeight.w800,
                 color: AppColors.textPrimary,
               ),
             ),
             const SizedBox(height: 20),
-            _buildSectionLabel('RÉSUMÉ'),
             _buildSummaryCard(cart),
             const SizedBox(height: 20),
-            _buildSectionLabel(_selectedPayment == 'credit' ? 'CLIENT (OBLIGATOIRE)' : 'CLIENT (OPTIONNEL)'),
+            _buildSectionLabel(
+              _selectedPayment == 'credit' ? 'CLIENT (OBLIGATOIRE)' : 'CLIENT (OPTIONNEL)',
+            ),
             _buildClientInput(),
             const SizedBox(height: 20),
             _buildSectionLabel('MODE DE PAIEMENT'),
@@ -89,7 +90,7 @@ class _ValidationSheetState extends ConsumerState<ValidationSheet> {
       padding: const EdgeInsets.only(bottom: 12),
       child: Text(
         label,
-        style: TextStyle(
+        style: const TextStyle(
           fontSize: 11,
           fontWeight: FontWeight.w700,
           color: AppColors.textSecondary,
@@ -101,37 +102,55 @@ class _ValidationSheetState extends ConsumerState<ValidationSheet> {
 
   Widget _buildSummaryCard(CartState cart) {
     return Container(
-      padding: const EdgeInsets.all(14),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        border: Border.all(color: AppColors.border),
+        color: AppColors.background,
         borderRadius: BorderRadius.circular(12),
       ),
-      child: Column(
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          _buildSummaryRow('Articles', '${cart.itemCount}'),
-          const SizedBox(height: 8),
-          Container(height: 1, color: AppColors.border),
-          const SizedBox(height: 8),
-          _buildSummaryRow('Total', '${CurrencyUtils.formatRaw(cart.total)} MRU',
-              bold: true),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'TOTAL',
+                style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.textSecondary,
+                  letterSpacing: 0.6,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                CurrencyUtils.format(cart.total),
+                style: const TextStyle(
+                  fontSize: 26,
+                  fontWeight: FontWeight.w800,
+                  color: Colors.black,
+                  letterSpacing: -0.5,
+                ),
+              ),
+            ],
+          ),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            decoration: BoxDecoration(
+              color: Colors.black.withValues(alpha: 0.06),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Text(
+              '${cart.itemCount} article${cart.itemCount > 1 ? 's' : ''}',
+              style: const TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
+                color: Colors.black,
+              ),
+            ),
+          ),
         ],
       ),
-    );
-  }
-
-  Widget _buildSummaryRow(String label, String value, {bool bold = false}) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(label,
-            style: TextStyle(
-                fontSize: 14,
-                fontWeight: bold ? FontWeight.w800 : FontWeight.w700)),
-        Text(value,
-            style: TextStyle(
-                fontSize: 14,
-                fontWeight: bold ? FontWeight.w800 : FontWeight.w700)),
-      ],
     );
   }
 
@@ -140,7 +159,7 @@ class _ValidationSheetState extends ConsumerState<ValidationSheet> {
 
     return clientsAsync.when(
       loading: () => const SizedBox(height: 48),
-      error: (_, __) => const Text('Erreur chargement clients'),
+      error: (_, _) => const Text('Erreur chargement clients'),
       data: (clients) => Column(
         children: [
           TextField(
@@ -148,11 +167,12 @@ class _ValidationSheetState extends ConsumerState<ValidationSheet> {
             onChanged: (value) => setState(() {
               if (value.isEmpty) _selectedClientId = null;
             }),
+            style: const TextStyle(fontSize: 14),
             decoration: InputDecoration(
               hintText: 'Nom ou tél...',
-              hintStyle: TextStyle(color: AppColors.textSecondary, fontSize: 14),
+              hintStyle: const TextStyle(color: AppColors.textSecondary, fontSize: 14),
               filled: true,
-              fillColor: AppColors.surface,
+              fillColor: AppColors.background,
               suffixIcon: _selectedClientId != null
                   ? IconButton(
                       icon: const Icon(Icons.clear, size: 18),
@@ -163,16 +183,16 @@ class _ValidationSheetState extends ConsumerState<ValidationSheet> {
                     )
                   : null,
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide(color: AppColors.border),
+                borderRadius: BorderRadius.circular(10),
+                borderSide: BorderSide.none,
               ),
               enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide(color: AppColors.border),
+                borderRadius: BorderRadius.circular(10),
+                borderSide: BorderSide.none,
               ),
               focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(color: AppColors.primary, width: 2),
+                borderRadius: BorderRadius.circular(10),
+                borderSide: const BorderSide(color: Colors.black, width: 1.5),
               ),
               contentPadding:
                   const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
@@ -185,7 +205,7 @@ class _ValidationSheetState extends ConsumerState<ValidationSheet> {
               decoration: BoxDecoration(
                 color: AppColors.surface,
                 border: Border.all(color: AppColors.border),
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(10),
               ),
               child: ListView(
                 shrinkWrap: true,
@@ -196,7 +216,7 @@ class _ValidationSheetState extends ConsumerState<ValidationSheet> {
                     .take(5)
                     .map((c) => ListTile(
                           dense: true,
-                          title: Text(c.name, style: const TextStyle(fontSize: 13)),
+                          title: Text(c.name, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
                           subtitle: c.phone != null
                               ? Text(c.phone!, style: const TextStyle(fontSize: 11))
                               : null,
@@ -222,30 +242,34 @@ class _ValidationSheetState extends ConsumerState<ValidationSheet> {
       mainAxisSpacing: 10,
       childAspectRatio: 2.2,
       children: [
-        _buildPaymentButton('cash', '💵', 'Cash'),
-        _buildPaymentButton('credit', '📝', 'Crédit'),
-        _buildPaymentButton('masrivi', '📱', 'Masrivi'),
-        _buildPaymentButton('bankily', '🏦', 'Bankily'),
+        _buildPaymentButton('cash', Icons.payments_rounded, 'Cash'),
+        _buildPaymentButton('credit', Icons.schedule_rounded, 'Crédit'),
+        _buildPaymentButton('masrivi', Icons.phone_android_rounded, 'Masrivi'),
+        _buildPaymentButton('bankily', Icons.account_balance_rounded, 'Bankily'),
       ],
     );
   }
 
-  Widget _buildPaymentButton(String type, String icon, String label) {
+  Widget _buildPaymentButton(String type, IconData icon, String label) {
     final isSelected = _selectedPayment == type;
     return GestureDetector(
       onTap: () => setState(() => _selectedPayment = type),
       child: Container(
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.primary : AppColors.surface,
+          color: isSelected ? Colors.black : AppColors.surface,
           border: Border.all(
-            color: isSelected ? AppColors.primary : AppColors.border,
+            color: isSelected ? Colors.black : AppColors.border,
           ),
           borderRadius: BorderRadius.circular(12),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(icon, style: const TextStyle(fontSize: 20)),
+            Icon(
+              icon,
+              size: 22,
+              color: isSelected ? Colors.white : AppColors.textSecondary,
+            ),
             const SizedBox(height: 4),
             Text(
               label,
@@ -272,41 +296,59 @@ class _ValidationSheetState extends ConsumerState<ValidationSheet> {
           keyboardType: TextInputType.number,
           onChanged: (_) => setState(() {}),
           style: const TextStyle(
-            fontSize: 16,
+            fontSize: 18,
             fontWeight: FontWeight.w700,
           ),
           decoration: InputDecoration(
-            hintText: 'Montant',
+            hintText: '0',
+            hintStyle: const TextStyle(color: AppColors.textMuted),
             filled: true,
-            fillColor: AppColors.surface,
+            fillColor: AppColors.background,
+            suffixText: 'MRU',
+            suffixStyle: const TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+              color: AppColors.textSecondary,
+            ),
             border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(color: AppColors.border),
+              borderRadius: BorderRadius.circular(10),
+              borderSide: BorderSide.none,
             ),
             enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(color: AppColors.border),
+              borderRadius: BorderRadius.circular(10),
+              borderSide: BorderSide.none,
             ),
             focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: AppColors.primary, width: 2),
+              borderRadius: BorderRadius.circular(10),
+              borderSide: const BorderSide(color: Colors.black, width: 1.5),
             ),
           ),
         ),
-        const SizedBox(height: 12),
-        Container(
-          width: double.infinity,
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: AppColors.secondary,
-            borderRadius: BorderRadius.circular(12),
-            border: const Border(left: BorderSide(color: AppColors.primary, width: 4)),
+        if (rendu > 0) ...[
+          const SizedBox(height: 10),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: AppColors.success.withValues(alpha: 0.08),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Row(
+              children: [
+                const Icon(Icons.arrow_back_rounded, size: 14, color: AppColors.success),
+                const SizedBox(width: 8),
+                Text(
+                  'Rendu: $rendu MRU',
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.success,
+                  ),
+                ),
+              ],
+            ),
           ),
-          child: Text(
-            'Rendu: $rendu MRU',
-            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
-          ),
-        ),
+        ],
       ],
     );
   }
@@ -314,22 +356,47 @@ class _ValidationSheetState extends ConsumerState<ValidationSheet> {
   Widget _buildButtons(BuildContext context, CartState cart) {
     return Column(
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: _buildActionButton('Annuler', false, () {
-                Navigator.pop(context);
-              }),
+        GestureDetector(
+          onTap: _isProcessing ? null : () => _confirmSale(context, cart),
+          child: Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(vertical: 14),
+            decoration: BoxDecoration(
+              color: _selectedPayment != null ? Colors.black : AppColors.border,
+              borderRadius: BorderRadius.circular(12),
             ),
-          ],
+            child: Center(
+              child: Text(
+                _isProcessing ? 'Enregistrement...' : 'Confirmer la vente',
+                style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w800,
+                  color: _selectedPayment != null ? Colors.white : AppColors.textSecondary,
+                ),
+              ),
+            ),
+          ),
         ),
         const SizedBox(height: 10),
-        SizedBox(
-          width: double.infinity,
-          child: _buildActionButton(
-            _isProcessing ? 'Enregistrement...' : 'Confirmer',
-            true,
-            _isProcessing ? null : () => _confirmSale(context, cart),
+        GestureDetector(
+          onTap: () => Navigator.pop(context),
+          child: Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(vertical: 14),
+            decoration: BoxDecoration(
+              color: AppColors.background,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: const Center(
+              child: Text(
+                'Annuler',
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.textSecondary,
+                ),
+              ),
+            ),
           ),
         ),
       ],
@@ -388,31 +455,4 @@ class _ValidationSheetState extends ConsumerState<ValidationSheet> {
       );
     }
   }
-
-  Widget _buildActionButton(String label, bool isPrimary, VoidCallback? onTap) {
-    return GestureDetector(
-      onTap: onTap ?? () {},
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 14),
-        decoration: BoxDecoration(
-          color: isPrimary ? AppColors.primary : AppColors.surface,
-          border: Border.all(
-            color: isPrimary ? AppColors.primary : AppColors.border,
-          ),
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Center(
-          child: Text(
-            label,
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w800,
-              color: isPrimary ? Colors.white : AppColors.textPrimary,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
 }

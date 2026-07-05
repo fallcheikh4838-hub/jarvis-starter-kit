@@ -66,4 +66,11 @@ class ClientDao extends DatabaseAccessor<AppDatabase> with _$ClientDaoMixin {
       ),
     );
   }
+
+  Future<List<CreditPayment>> getCreditPaymentsByDateRange(int from, int to) {
+    return (select(creditPayments)
+          ..where((p) => p.createdAt.isBetweenValues(from, to))
+          ..orderBy([(p) => OrderingTerm.desc(p.createdAt)]))
+        .get();
+  }
 }

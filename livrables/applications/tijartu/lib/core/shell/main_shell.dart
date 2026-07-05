@@ -13,6 +13,7 @@ class MainShell extends StatelessWidget {
     if (location.startsWith('/products')) return 1;
     if (location.startsWith('/pos')) return 2;
     if (location.startsWith('/clients')) return 3;
+    if (location.startsWith('/reports')) return 4;
     if (location.startsWith('/settings')) return 4;
     return 0;
   }
@@ -70,11 +71,11 @@ class MainShell extends StatelessWidget {
                   onTap: () => context.go('/clients'),
                 ),
                 _buildNavItem(
-                  icon: Icons.settings_outlined,
-                  activeIcon: Icons.settings_rounded,
-                  label: 'Réglages',
+                  icon: Icons.bar_chart_outlined,
+                  activeIcon: Icons.bar_chart_rounded,
+                  label: 'Rapports',
                   isActive: currentIndex == 4,
-                  onTap: () => context.go('/settings'),
+                  onTap: () => context.go('/reports'),
                 ),
               ],
             ),

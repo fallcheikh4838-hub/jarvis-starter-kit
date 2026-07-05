@@ -9,6 +9,8 @@ import '../../features/clients/presentation/clients_screen.dart';
 import '../../features/clients/presentation/client_detail_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/sales/presentation/sales_history_screen.dart';
+import '../../features/reports/presentation/reports_screen.dart';
+import '../../features/audit/presentation/audit_log_screen.dart';
 import '../shell/main_shell.dart';
 import '../../features/auth/presentation/pin_screen.dart';
 import '../../features/auth/presentation/setup_screen.dart';
@@ -80,8 +82,16 @@ final routerProvider = Provider<GoRouter>((ref) {
             builder: (context, state) => const SalesHistoryScreen(),
           ),
           GoRoute(
+            path: '/reports',
+            builder: (context, state) => const ReportsScreen(),
+          ),
+          GoRoute(
             path: '/settings',
             builder: (context, state) => const SettingsScreen(),
+          ),
+          GoRoute(
+            path: '/audit',
+            builder: (context, state) => const AuditLogScreen(),
           ),
         ],
       ),

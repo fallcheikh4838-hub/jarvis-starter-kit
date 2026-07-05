@@ -15,35 +15,33 @@ class SalesHistoryScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: AppColors.background,
-      body: SafeArea(
-        child: Column(
-          children: [
-            _buildHeader(context),
-            Expanded(
-              child: salesAsync.when(
-                loading: () => const Center(child: CircularProgressIndicator()),
-                error: (e, _) => Center(child: Text('Erreur: $e')),
-                data: (sales) => sales.isEmpty
-                    ? _buildEmpty()
-                    : _buildSalesList(sales),
-              ),
+      body: Column(
+        children: [
+          _buildHeader(context),
+          Expanded(
+            child: salesAsync.when(
+              loading: () => const Center(child: CircularProgressIndicator()),
+              error: (e, _) => Center(child: Text('Erreur: $e')),
+              data: (sales) => sales.isEmpty
+                  ? _buildEmpty()
+                  : _buildSalesList(sales),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
 
   Widget _buildHeader(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
-      color: AppColors.primary,
       width: double.infinity,
+      padding: const EdgeInsets.only(top: 44, left: 16, right: 16, bottom: 20),
+      color: Colors.black,
       child: Row(
         children: [
           GestureDetector(
-            onTap: () => context.go('/dashboard'),
-            child: const Icon(Icons.arrow_back, color: Colors.white, size: 22),
+            onTap: () => context.go('/settings'),
+            child: const Icon(Icons.arrow_back_rounded, color: Colors.white, size: 22),
           ),
           const SizedBox(width: 12),
           const Text(
@@ -64,11 +62,28 @@ class SalesHistoryScreen extends ConsumerWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.receipt_long_outlined, size: 48, color: AppColors.border),
-          const SizedBox(height: 12),
-          Text(
+          Container(
+            width: 64,
+            height: 64,
+            decoration: BoxDecoration(
+              color: AppColors.background,
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: const Icon(Icons.receipt_long_outlined, size: 32, color: AppColors.textMuted),
+          ),
+          const SizedBox(height: 16),
+          const Text(
             'Aucune vente',
-            style: TextStyle(color: AppColors.textSecondary, fontSize: 14),
+            style: TextStyle(
+              color: AppColors.textPrimary,
+              fontSize: 16,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 4),
+          const Text(
+            'Les ventes apparaitront ici',
+            style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
           ),
         ],
       ),
@@ -90,7 +105,7 @@ class SalesHistoryScreen extends ConsumerWidget {
     final isCredit = sale.isCredit == 1;
     final date = DateTime.fromMillisecondsSinceEpoch(sale.createdAt);
     final dateStr =
-        '${date.day}/${date.month}/${date.year} ${date.hour.toString().padLeft(2, '0')}:${date.minute.toString().padLeft(2, '0')}';
+        '${date.day}/${date.month}/${date.year}  ${date.hour.toString().padLeft(2, '0')}:${date.minute.toString().padLeft(2, '0')}';
 
     final paymentLabel = switch (sale.paymentType) {
       'cash' => 'Cash',
@@ -118,11 +133,11 @@ class SalesHistoryScreen extends ConsumerWidget {
             height: 40,
             decoration: BoxDecoration(
               color: (isCredit ? AppColors.warning : AppColors.success)
-                  .withValues(alpha: 0.15),
+                  .withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(10),
             ),
             child: Icon(
-              isCredit ? Icons.receipt_long : Icons.check_circle_outline,
+              isCredit ? Icons.schedule_rounded : Icons.check_circle_rounded,
               color: isCredit ? AppColors.warning : AppColors.success,
               size: 20,
             ),
@@ -136,29 +151,49 @@ class SalesHistoryScreen extends ConsumerWidget {
                   'Vente #${sale.saleNumber ?? 0}',
                   style: const TextStyle(
                     fontSize: 14,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                     color: AppColors.textPrimary,
                   ),
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  '$dateStr - $paymentLabel',
-                  style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                  dateStr,
+                  style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
                 ),
               ],
             ),
           ),
-          Text(
-            '${CurrencyUtils.formatRaw(sale.total)} MRU',
-            style: const TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w800,
-              color: AppColors.textPrimary,
-            ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Text(
+                CurrencyUtils.format(sale.total),
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.textPrimary,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                decoration: BoxDecoration(
+                  color: AppColors.background,
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: Text(
+                  paymentLabel,
+                  style: const TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.textSecondary,
+                  ),
+                ),
+              ),
+            ],
           ),
         ],
       ),
     );
   }
-
 }

@@ -18,240 +18,105 @@ class PosScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: AppColors.background,
-      body: SafeArea(
-        child: Column(
-          children: [
-            _buildHeader(),
-            Expanded(
-              flex: 6,
-              child: _buildCartSection(context, ref, cart),
-            ),
-            Expanded(
-              flex: 4,
-              child: _buildProductSection(ref),
-            ),
-          ],
-        ),
-      ),
-      bottomSheet: cart.items.isNotEmpty
-          ? _buildValidateButton(context, ref, cart)
-          : null,
-    );
-  }
-
-  Widget _buildHeader() {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
-      color: AppColors.primary,
-      width: double.infinity,
-      child: const Text(
-        'Caisse (POS)',
-        style: TextStyle(
-          color: Colors.white,
-          fontSize: 16,
-          fontWeight: FontWeight.w700,
-        ),
-      ),
-    );
-  }
-
-  Widget _buildCartSection(BuildContext context, WidgetRef ref, CartState cart) {
-    return Column(
-      children: [
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          color: const Color(0xFFFAFAFA),
-          width: double.infinity,
-          child: Text(
-            'PANIER EN COURS',
-            style: TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w700,
-              color: AppColors.textSecondary,
-              letterSpacing: 0.8,
-            ),
-          ),
-        ),
-        Expanded(
-          child: cart.items.isEmpty
-              ? Center(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(Icons.shopping_cart_outlined,
-                          size: 48, color: AppColors.border),
-                      const SizedBox(height: 12),
-                      Text(
-                        'Panier vide',
-                        style: TextStyle(
-                          color: AppColors.textSecondary,
-                          fontSize: 14,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        'Ajoute des produits ci-dessous',
-                        style: TextStyle(
-                          color: AppColors.textMuted,
-                          fontSize: 12,
-                        ),
-                      ),
-                    ],
-                  ),
-                )
-              : ListView.builder(
-                  padding: const EdgeInsets.symmetric(vertical: 8),
-                  itemCount: cart.items.length,
-                  itemBuilder: (context, index) {
-                    final item = cart.items[index];
-                    return _buildCartItem(ref, item);
-                  },
-                ),
-        ),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-          decoration: BoxDecoration(
-            color: AppColors.surface,
-            border: Border(top: BorderSide(color: AppColors.border)),
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                'TOTAL',
-                style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.textSecondary,
-                  letterSpacing: 0.8,
-                ),
-              ),
-              Text(
-                '${CurrencyUtils.formatRaw(cart.total)} MRU',
-                style: const TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.primary,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildCartItem(WidgetRef ref, CartItem item) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      decoration: BoxDecoration(
-        border: Border(bottom: BorderSide(color: const Color(0xFFF0F0F0))),
-      ),
-      child: Row(
+      body: Column(
         children: [
+          _buildHeader(cart),
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  item.name,
-                  style: const TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.textPrimary,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  '${CurrencyUtils.formatRaw(item.price)} MRU × ${item.quantity}',
-                  style: TextStyle(
-                    fontSize: 11,
-                    color: AppColors.textSecondary,
-                  ),
-                ),
-              ],
-            ),
+            child: _buildProductGrid(ref),
           ),
-          Container(
-            decoration: BoxDecoration(
-              color: AppColors.secondary,
-              borderRadius: BorderRadius.circular(8),
-            ),
-            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                _buildQtyButton(Icons.remove, () {
-                  ref.read(cartProvider.notifier).decrementItem(item.productId);
-                }),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
-                  child: Text(
-                    '${item.quantity}',
-                    style: const TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                ),
-                _buildQtyButton(Icons.add, () {
-                  ref.read(cartProvider.notifier).incrementItem(item.productId);
-                }),
-              ],
-            ),
-          ),
-          const SizedBox(width: 8),
-          GestureDetector(
-            onTap: () {
-              ref.read(cartProvider.notifier).removeItem(item.productId);
-            },
-            child: const Icon(Icons.delete_outline, color: AppColors.danger, size: 20),
-          ),
+          if (cart.items.isNotEmpty) _buildCartSummary(context, ref, cart),
         ],
       ),
     );
   }
 
-  Widget _buildQtyButton(IconData icon, VoidCallback onTap) {
-    return GestureDetector(
-      onTap: onTap,
-      child: SizedBox(
-        width: 18,
-        height: 18,
-        child: Icon(icon, size: 14, color: AppColors.primary),
+  Widget _buildHeader(CartState cart) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.only(top: 44, left: 16, right: 16, bottom: 16),
+      color: Colors.black,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Text(
+                'Caisse',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              if (cart.items.isNotEmpty)
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.15),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Text(
+                    '${cart.itemCount} article${cart.itemCount > 1 ? 's' : ''}',
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          if (cart.items.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Text(
+              CurrencyUtils.format(cart.total),
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 28,
+                fontWeight: FontWeight.w800,
+                letterSpacing: -0.5,
+              ),
+            ),
+          ],
+        ],
       ),
     );
   }
 
-  Widget _buildProductSection(WidgetRef ref) {
+  Widget _buildProductGrid(WidgetRef ref) {
     final productsAsync = ref.watch(allProductsProvider);
     final searchQuery = ref.watch(_posSearchProvider);
 
     return Column(
       children: [
-        Padding(
+        Container(
           padding: const EdgeInsets.all(12),
+          decoration: const BoxDecoration(
+            color: AppColors.surface,
+            border: Border(bottom: BorderSide(color: AppColors.border)),
+          ),
           child: TextField(
             onChanged: (value) => ref.read(_posSearchProvider.notifier).state = value,
             style: const TextStyle(fontSize: 13),
             decoration: InputDecoration(
               hintText: 'Chercher un produit...',
-              hintStyle: TextStyle(color: AppColors.textSecondary, fontSize: 13),
-              prefixIcon: Icon(Icons.search, size: 18, color: AppColors.textSecondary),
+              hintStyle: const TextStyle(color: AppColors.textSecondary, fontSize: 13),
+              prefixIcon: const Icon(Icons.search, size: 18, color: AppColors.textSecondary),
               filled: true,
-              fillColor: AppColors.surface,
+              fillColor: AppColors.background,
               contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide(color: AppColors.border),
+                borderRadius: BorderRadius.circular(10),
+                borderSide: BorderSide.none,
               ),
               enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide(color: AppColors.border),
+                borderRadius: BorderRadius.circular(10),
+                borderSide: BorderSide.none,
               ),
               focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(color: AppColors.primary, width: 2),
+                borderRadius: BorderRadius.circular(10),
+                borderSide: const BorderSide(color: Colors.black, width: 1.5),
               ),
             ),
           ),
@@ -269,25 +134,32 @@ class PosScreen extends ConsumerWidget {
 
               if (filtered.isEmpty) {
                 return Center(
-                  child: Text(
-                    searchQuery.isEmpty
-                        ? 'Aucun produit. Ajoute-en dans "Produits".'
-                        : 'Aucun résultat pour "$searchQuery"',
-                    style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(Icons.inventory_2_outlined, size: 48, color: AppColors.border),
+                      const SizedBox(height: 12),
+                      Text(
+                        searchQuery.isEmpty
+                            ? 'Aucun produit'
+                            : 'Aucun résultat',
+                        style: const TextStyle(color: AppColors.textSecondary, fontSize: 14),
+                      ),
+                    ],
                   ),
                 );
               }
               return GridView.builder(
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 3,
-                  crossAxisSpacing: 8,
-                  mainAxisSpacing: 8,
-                  childAspectRatio: 0.85,
+                  crossAxisSpacing: 10,
+                  mainAxisSpacing: 10,
+                  childAspectRatio: 0.82,
                 ),
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                padding: const EdgeInsets.all(12),
                 itemCount: filtered.length,
                 itemBuilder: (context, index) {
-                  return _buildProductButton(ref, filtered[index]);
+                  return _buildProductTile(ref, filtered[index]);
                 },
               );
             },
@@ -297,41 +169,66 @@ class PosScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildProductButton(WidgetRef ref, Product product) {
+  Widget _buildProductTile(WidgetRef ref, Product product) {
+    final isLowStock = product.quantity <= product.lowStockThreshold;
+    final isOutOfStock = product.quantity <= 0;
+
     return GestureDetector(
-      onTap: () {
-        ref.read(cartProvider.notifier).addItem(
-              CartItem(
-                productId: product.id,
-                name: product.nameFr,
-                price: product.sellPrice,
-                quantity: 1,
-              ),
-            );
-      },
+      onTap: isOutOfStock
+          ? null
+          : () {
+              ref.read(cartProvider.notifier).addItem(
+                    CartItem(
+                      productId: product.id,
+                      name: product.nameFr,
+                      price: product.sellPrice,
+                      quantity: 1,
+                    ),
+                  );
+            },
       child: Container(
         decoration: BoxDecoration(
-          color: AppColors.surface,
+          color: isOutOfStock ? AppColors.background : AppColors.surface,
           border: Border.all(color: AppColors.border),
           borderRadius: BorderRadius.circular(12),
-          boxShadow: const [
-            BoxShadow(
-              color: Color(0x0A000000),
-              blurRadius: 6,
-              offset: Offset(0, 2),
-            ),
-          ],
+          boxShadow: isOutOfStock
+              ? null
+              : const [
+                  BoxShadow(
+                    color: Color(0x0A000000),
+                    blurRadius: 6,
+                    offset: Offset(0, 2),
+                  ),
+                ],
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.inventory_2_outlined, size: 22, color: AppColors.primary),
-            const SizedBox(height: 6),
+            Container(
+              width: 36,
+              height: 36,
+              decoration: BoxDecoration(
+                color: isOutOfStock
+                    ? AppColors.border
+                    : Colors.black.withValues(alpha: 0.06),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Icon(
+                Icons.inventory_2_outlined,
+                size: 18,
+                color: isOutOfStock ? AppColors.textMuted : Colors.black,
+              ),
+            ),
+            const SizedBox(height: 8),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 4),
+              padding: const EdgeInsets.symmetric(horizontal: 6),
               child: Text(
                 product.nameFr,
-                style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700),
+                style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w700,
+                  color: isOutOfStock ? AppColors.textMuted : AppColors.textPrimary,
+                ),
                 textAlign: TextAlign.center,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
@@ -339,11 +236,37 @@ class PosScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 4),
             Text(
-              '${product.sellPrice} MRU',
-              style: const TextStyle(
+              CurrencyUtils.format(product.sellPrice),
+              style: TextStyle(
                 fontSize: 12,
-                fontWeight: FontWeight.w700,
-                color: AppColors.primary,
+                fontWeight: FontWeight.w800,
+                color: isOutOfStock ? AppColors.textMuted : Colors.black,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+              decoration: BoxDecoration(
+                color: isOutOfStock
+                    ? AppColors.stockOut.withValues(alpha: 0.1)
+                    : isLowStock
+                        ? AppColors.stockLow.withValues(alpha: 0.1)
+                        : AppColors.stockOk.withValues(alpha: 0.1),
+                borderRadius: BorderRadius.circular(4),
+              ),
+              child: Text(
+                isOutOfStock
+                    ? 'Rupture'
+                    : '${product.quantity} en stock',
+                style: TextStyle(
+                  fontSize: 9,
+                  fontWeight: FontWeight.w700,
+                  color: isOutOfStock
+                      ? AppColors.stockOut
+                      : isLowStock
+                          ? AppColors.stockLow
+                          : AppColors.stockOk,
+                ),
               ),
             ),
           ],
@@ -352,37 +275,142 @@ class PosScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildValidateButton(BuildContext context, WidgetRef ref, CartState cart) {
+  Widget _buildCartSummary(BuildContext context, WidgetRef ref, CartState cart) {
     return Container(
-      width: double.infinity,
-      color: AppColors.primary,
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: () {
-            showModalBottomSheet(
-              context: context,
-              isScrollControlled: true,
-              backgroundColor: Colors.transparent,
-              builder: (_) => const ValidationSheet(),
-            );
-          },
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 14),
-            child: Text(
-              'Valider la vente',
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 15,
-                fontWeight: FontWeight.w800,
+      decoration: const BoxDecoration(
+        color: AppColors.surface,
+        border: Border(top: BorderSide(color: AppColors.border)),
+        boxShadow: [
+          BoxShadow(
+            color: Color(0x14000000),
+            blurRadius: 10,
+            offset: Offset(0, -4),
+          ),
+        ],
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            constraints: const BoxConstraints(maxHeight: 140),
+            child: ListView.builder(
+              shrinkWrap: true,
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              itemCount: cart.items.length,
+              itemBuilder: (context, index) {
+                final item = cart.items[index];
+                return _buildCartItem(ref, item);
+              },
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+            child: GestureDetector(
+              onTap: () {
+                showModalBottomSheet(
+                  context: context,
+                  isScrollControlled: true,
+                  backgroundColor: Colors.transparent,
+                  builder: (_) => const ValidationSheet(),
+                );
+              },
+              child: Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(vertical: 14),
+                decoration: BoxDecoration(
+                  color: Colors.black,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Icon(Icons.check_circle_rounded, color: Colors.white, size: 18),
+                    const SizedBox(width: 8),
+                    Text(
+                      'Valider  ${CurrencyUtils.format(cart.total)}',
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 15,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
-        ),
+        ],
       ),
     );
   }
 
+  Widget _buildCartItem(WidgetRef ref, CartItem item) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              item.name,
+              style: const TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: AppColors.textPrimary,
+              ),
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          const SizedBox(width: 8),
+          Container(
+            decoration: BoxDecoration(
+              color: AppColors.background,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                GestureDetector(
+                  onTap: () => ref.read(cartProvider.notifier).decrementItem(item.productId),
+                  child: const Padding(
+                    padding: EdgeInsets.all(6),
+                    child: Icon(Icons.remove, size: 14, color: Colors.black),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  child: Text(
+                    '${item.quantity}',
+                    style: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+                GestureDetector(
+                  onTap: () => ref.read(cartProvider.notifier).incrementItem(item.productId),
+                  child: const Padding(
+                    padding: EdgeInsets.all(6),
+                    child: Icon(Icons.add, size: 14, color: Colors.black),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 10),
+          Text(
+            CurrencyUtils.format(item.price * item.quantity),
+            style: const TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(width: 6),
+          GestureDetector(
+            onTap: () => ref.read(cartProvider.notifier).removeItem(item.productId),
+            child: const Icon(Icons.close, color: AppColors.danger, size: 16),
+          ),
+        ],
+      ),
+    );
+  }
 }
-

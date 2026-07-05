@@ -20,6 +20,8 @@ final productByIdProvider =
 
 final productSearchProvider = StateProvider<String>((ref) => '');
 
+final selectedCategoryProvider = StateProvider<String>((ref) => '');
+
 final categoriesProvider = FutureProvider<List<String>>((ref) {
   final db = ref.watch(databaseProvider);
   return db.productDao.getCategories();

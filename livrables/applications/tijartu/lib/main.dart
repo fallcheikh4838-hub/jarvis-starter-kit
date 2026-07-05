@@ -10,6 +10,7 @@ void main() async {
   final container = ProviderContainer();
   final db = container.read(databaseProvider);
   await SeedData.seedIfEmpty(db);
+  await container.read(sessionProvider.notifier).restoreSession();
 
   runApp(
     UncontrolledProviderScope(

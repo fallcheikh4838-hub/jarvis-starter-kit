@@ -25,84 +25,105 @@ class ClientDetailScreen extends ConsumerWidget {
           if (client == null) {
             return const Center(child: Text('Client introuvable'));
           }
-          return SafeArea(
-            child: Column(
-              children: [
-                _buildHeader(context),
-                _buildClientHeader(client),
-                _buildDebtCard(client),
-                _buildCollectButton(context, ref, client),
-                _buildHistoryTitle(),
-                Expanded(
-                  child: paymentsAsync.when(
-                    loading: () => const Center(
-                        child: CircularProgressIndicator()),
-                    error: (e, _) => Center(child: Text('$e')),
-                    data: (payments) => _buildHistoryList(payments),
-                  ),
+          return Column(
+            children: [
+              _buildHeader(context, client),
+              Expanded(
+                child: ListView(
+                  padding: EdgeInsets.zero,
+                  children: [
+                    _buildDebtCard(client),
+                    if (client.totalDebt > 0)
+                      _buildCollectButton(context, ref, client),
+                    _buildInfoSection(client),
+                    _buildHistoryTitle(),
+                    paymentsAsync.when(
+                      loading: () => const Padding(
+                        padding: EdgeInsets.all(20),
+                        child: Center(child: CircularProgressIndicator()),
+                      ),
+                      error: (e, _) => Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Text('$e'),
+                      ),
+                      data: (payments) => _buildHistoryList(payments),
+                    ),
+                    const SizedBox(height: 30),
+                  ],
                 ),
-              ],
-            ),
+              ),
+            ],
           );
         },
       ),
     );
   }
 
-  Widget _buildHeader(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
-      color: AppColors.primary,
-      width: double.infinity,
-      child: Row(
-        children: [
-          GestureDetector(
-            onTap: () => Navigator.pop(context),
-            child: const Icon(Icons.arrow_back, color: Colors.white, size: 22),
-          ),
-          const SizedBox(width: 12),
-          const Text(
-            'Détails',
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 16,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+  Widget _buildHeader(BuildContext context, Client client) {
+    final initial = client.name.isNotEmpty ? client.name[0].toUpperCase() : '?';
 
-  Widget _buildClientHeader(Client client) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 20),
-      color: AppColors.primary,
+      padding: const EdgeInsets.only(top: 44, left: 16, right: 16, bottom: 20),
+      color: Colors.black,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            client.name,
-            style: const TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.w800,
-              color: Colors.white,
+          GestureDetector(
+            onTap: () => Navigator.pop(context),
+            child: const Padding(
+              padding: EdgeInsets.only(bottom: 16),
+              child: Icon(Icons.arrow_back_rounded, color: Colors.white, size: 22),
             ),
           ),
-          const SizedBox(height: 8),
-          if (client.phone != null)
-            Text(
-              '📞 ${client.phone}',
-              style: const TextStyle(fontSize: 12, color: Colors.white70),
-            ),
-          if (client.address != null) ...[
-            const SizedBox(height: 2),
-            Text(
-              '📍 ${client.address}',
-              style: const TextStyle(fontSize: 12, color: Colors.white70),
-            ),
-          ],
+          Row(
+            children: [
+              Container(
+                width: 48,
+                height: 48,
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.15),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Center(
+                  child: Text(
+                    initial,
+                    style: const TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.w800,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      client.name,
+                      style: const TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w800,
+                        color: Colors.white,
+                      ),
+                    ),
+                    if (client.phone != null) ...[
+                      const SizedBox(height: 4),
+                      Text(
+                        client.phone!,
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: Colors.white.withValues(alpha: 0.7),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     );
@@ -112,6 +133,7 @@ class ClientDetailScreen extends ConsumerWidget {
     final limit = client.debtLimit ?? 15000;
     final progress = limit > 0 ? (client.totalDebt / limit).clamp(0.0, 1.0) : 0.0;
     final percent = (progress * 100).toInt();
+    final isHighDebt = progress > 0.7;
 
     return Container(
       margin: const EdgeInsets.all(16),
@@ -127,7 +149,7 @@ class ClientDetailScreen extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
+          const Text(
             'SITUATION CRÉDIT',
             style: TextStyle(
               fontSize: 11,
@@ -136,24 +158,24 @@ class ClientDetailScreen extends ConsumerWidget {
               letterSpacing: 0.6,
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 16),
           Row(
             children: [
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                    const Text(
                       'Montant dû',
                       style: TextStyle(fontSize: 11, color: AppColors.textSecondary),
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      '${CurrencyUtils.formatRaw(client.totalDebt)} MRU',
+                      CurrencyUtils.format(client.totalDebt),
                       style: TextStyle(
-                        fontSize: 18,
+                        fontSize: 22,
                         fontWeight: FontWeight.w800,
-                        color: client.totalDebt > 0 ? AppColors.danger : AppColors.textPrimary,
+                        color: client.totalDebt > 0 ? AppColors.danger : Colors.black,
                       ),
                     ),
                   ],
@@ -163,15 +185,15 @@ class ClientDetailScreen extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                    const Text(
                       'Limite',
                       style: TextStyle(fontSize: 11, color: AppColors.textSecondary),
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      '${CurrencyUtils.formatRaw(limit)} MRU',
+                      CurrencyUtils.format(limit),
                       style: const TextStyle(
-                        fontSize: 18,
+                        fontSize: 22,
                         fontWeight: FontWeight.w800,
                         color: AppColors.textPrimary,
                       ),
@@ -181,15 +203,15 @@ class ClientDetailScreen extends ConsumerWidget {
               ),
             ],
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 16),
           ClipRRect(
             borderRadius: BorderRadius.circular(4),
             child: LinearProgressIndicator(
               value: progress,
-              minHeight: 8,
-              backgroundColor: AppColors.border,
+              minHeight: 6,
+              backgroundColor: AppColors.background,
               valueColor: AlwaysStoppedAnimation<Color>(
-                progress > 0.7 ? AppColors.danger : AppColors.textSecondary,
+                isHighDebt ? AppColors.danger : Colors.black,
               ),
             ),
           ),
@@ -197,8 +219,8 @@ class ClientDetailScreen extends ConsumerWidget {
           Align(
             alignment: Alignment.centerRight,
             child: Text(
-              '$percent% du crédit utilisé',
-              style: TextStyle(fontSize: 11, color: AppColors.textSecondary),
+              '$percent% utilisé',
+              style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
             ),
           ),
         ],
@@ -207,29 +229,30 @@ class ClientDetailScreen extends ConsumerWidget {
   }
 
   Widget _buildCollectButton(BuildContext context, WidgetRef ref, Client client) {
-    if (client.totalDebt <= 0) return const SizedBox.shrink();
-
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: SizedBox(
-        width: double.infinity,
-        child: GestureDetector(
-          onTap: () {
-            showModalBottomSheet(
-              context: context,
-              isScrollControlled: true,
-              backgroundColor: Colors.transparent,
-              builder: (_) => PaymentSheet(client: client),
-            );
-          },
-          child: Container(
-            padding: const EdgeInsets.symmetric(vertical: 14),
-            decoration: BoxDecoration(
-              color: AppColors.primary,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: const Center(
-              child: Text(
+      child: GestureDetector(
+        onTap: () {
+          showModalBottomSheet(
+            context: context,
+            isScrollControlled: true,
+            backgroundColor: Colors.transparent,
+            builder: (_) => PaymentSheet(client: client),
+          );
+        },
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(vertical: 14),
+          decoration: BoxDecoration(
+            color: Colors.black,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: const Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(Icons.payments_rounded, color: Colors.white, size: 18),
+              SizedBox(width: 8),
+              Text(
                 'Encaisser un paiement',
                 style: TextStyle(
                   color: Colors.white,
@@ -237,18 +260,85 @@ class ClientDetailScreen extends ConsumerWidget {
                   fontWeight: FontWeight.w800,
                 ),
               ),
-            ),
+            ],
           ),
         ),
       ),
     );
   }
 
+  Widget _buildInfoSection(Client client) {
+    return Container(
+      margin: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        border: Border.all(color: AppColors.border),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        children: [
+          if (client.phone != null)
+            _buildInfoRow(Icons.phone_rounded, 'Téléphone', client.phone!),
+          if (client.address != null) ...[
+            if (client.phone != null) const Divider(height: 20, color: AppColors.border),
+            _buildInfoRow(Icons.location_on_rounded, 'Adresse', client.address!),
+          ],
+          if (client.lastPurchaseAt != null) ...[
+            const Divider(height: 20, color: AppColors.border),
+            _buildInfoRow(
+              Icons.access_time_rounded,
+              'Dernier achat',
+              _formatDate(client.lastPurchaseAt!),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _buildInfoRow(IconData icon, String label, String value) {
+    return Row(
+      children: [
+        Container(
+          width: 32,
+          height: 32,
+          decoration: BoxDecoration(
+            color: AppColors.background,
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Icon(icon, size: 16, color: AppColors.textSecondary),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                label,
+                style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                value,
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.textPrimary,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
   Widget _buildHistoryTitle() {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 20, 16, 12),
+    return const Padding(
+      padding: EdgeInsets.fromLTRB(16, 24, 16, 12),
       child: Text(
-        'HISTORIQUE',
+        'HISTORIQUE DES PAIEMENTS',
         style: TextStyle(
           fontSize: 11,
           fontWeight: FontWeight.w700,
@@ -261,76 +351,104 @@ class ClientDetailScreen extends ConsumerWidget {
 
   Widget _buildHistoryList(List<CreditPayment> payments) {
     if (payments.isEmpty) {
-      return Center(
-        child: Text(
-          'Aucune transaction',
-          style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
+      return Container(
+        margin: const EdgeInsets.symmetric(horizontal: 16),
+        padding: const EdgeInsets.all(20),
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          border: Border.all(color: AppColors.border),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: const Center(
+          child: Text(
+            'Aucune transaction',
+            style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
+          ),
         ),
       );
     }
 
-    return ListView.builder(
+    return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
-      itemCount: payments.length,
-      itemBuilder: (context, index) {
-        final payment = payments[index];
-        final date = DateTime.fromMillisecondsSinceEpoch(payment.createdAt);
-        final dateStr =
-            '${date.day} ${_monthName(date.month)} ${date.year} • ${date.hour.toString().padLeft(2, '0')}:${date.minute.toString().padLeft(2, '0')}';
+      child: Column(
+        children: payments.map((payment) {
+          final date = DateTime.fromMillisecondsSinceEpoch(payment.createdAt);
+          final dateStr =
+              '${date.day} ${_monthName(date.month)} ${date.year}  ${date.hour.toString().padLeft(2, '0')}:${date.minute.toString().padLeft(2, '0')}';
 
-        return Container(
-          margin: const EdgeInsets.only(bottom: 10),
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: AppColors.surface,
-            border: Border.all(color: AppColors.border),
-            borderRadius: BorderRadius.circular(12),
-            boxShadow: const [
-              BoxShadow(color: Color(0x0A000000), blurRadius: 6, offset: Offset(0, 2)),
-            ],
-          ),
-          child: Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      dateStr,
-                      style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      'Paiement reçu',
-                      style: const TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.textPrimary,
+          return Container(
+            margin: const EdgeInsets.only(bottom: 10),
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: AppColors.surface,
+              border: Border.all(color: AppColors.border),
+              borderRadius: BorderRadius.circular(12),
+              boxShadow: const [
+                BoxShadow(color: Color(0x0A000000), blurRadius: 6, offset: Offset(0, 2)),
+              ],
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 36,
+                  height: 36,
+                  decoration: BoxDecoration(
+                    color: AppColors.success.withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: const Icon(
+                    Icons.arrow_downward_rounded,
+                    size: 16,
+                    color: AppColors.success,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'Paiement reçu',
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.textPrimary,
+                        ),
                       ),
-                    ),
-                    if (payment.notes != null && payment.notes!.isNotEmpty) ...[
-                      const SizedBox(height: 2),
+                      const SizedBox(height: 4),
                       Text(
-                        payment.notes!,
-                        style: TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                        dateStr,
+                        style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
                       ),
+                      if (payment.notes != null && payment.notes!.isNotEmpty) ...[
+                        const SizedBox(height: 2),
+                        Text(
+                          payment.notes!,
+                          style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                        ),
+                      ],
                     ],
-                  ],
+                  ),
                 ),
-              ),
-              Text(
-                '-${CurrencyUtils.formatRaw(payment.amount)} MRU',
-                style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.success,
+                Text(
+                  '-${CurrencyUtils.format(payment.amount)}',
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.success,
+                  ),
                 ),
-              ),
-            ],
-          ),
-        );
-      },
+              ],
+            ),
+          );
+        }).toList(),
+      ),
     );
+  }
+
+  String _formatDate(int timestamp) {
+    final date = DateTime.fromMillisecondsSinceEpoch(timestamp);
+    return '${date.day} ${_monthName(date.month)} ${date.year}';
   }
 
   String _monthName(int month) {

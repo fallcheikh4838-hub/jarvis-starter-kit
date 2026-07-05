@@ -30,38 +30,50 @@ class _ClientsScreenState extends ConsumerState<ClientsScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.background,
-      body: SafeArea(
-        child: Column(
-          children: [
-            _buildHeader(),
-            _buildControls(currentFilter),
-            Expanded(
-              child: clientsAsync.when(
-                loading: () => const Center(child: CircularProgressIndicator()),
-                error: (e, _) => Center(child: Text('Erreur: $e')),
-                data: (clients) => clients.isEmpty
-                    ? _buildEmpty()
-                    : _buildClientList(clients),
-              ),
+      body: Column(
+        children: [
+          _buildHeader(),
+          _buildControls(currentFilter),
+          Expanded(
+            child: clientsAsync.when(
+              loading: () => const Center(child: CircularProgressIndicator()),
+              error: (e, _) => Center(child: Text('Erreur: $e')),
+              data: (clients) => clients.isEmpty
+                  ? _buildEmpty()
+                  : _buildClientList(clients),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => _showAddClientDialog(context),
-        backgroundColor: AppColors.primary,
-        child: const Icon(Icons.add, color: Colors.white, size: 28),
+      floatingActionButton: GestureDetector(
+        onTap: () => _showAddClientDialog(context),
+        child: Container(
+          width: 56,
+          height: 56,
+          decoration: BoxDecoration(
+            color: Colors.black,
+            borderRadius: BorderRadius.circular(16),
+            boxShadow: const [
+              BoxShadow(
+                color: Color(0x28000000),
+                blurRadius: 12,
+                offset: Offset(0, 4),
+              ),
+            ],
+          ),
+          child: const Icon(Icons.person_add_rounded, color: Colors.white, size: 24),
+        ),
       ),
     );
   }
 
   Widget _buildHeader() {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
-      color: AppColors.primary,
       width: double.infinity,
+      padding: const EdgeInsets.only(top: 44, left: 16, right: 16, bottom: 20),
+      color: Colors.black,
       child: const Text(
-        'Mes clients',
+        'Clients',
         style: TextStyle(
           color: Colors.white,
           fontSize: 16,
@@ -74,12 +86,9 @@ class _ClientsScreenState extends ConsumerState<ClientsScreen> {
   Widget _buildControls(ClientFilter currentFilter) {
     return Container(
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: AppColors.surface,
         border: Border(bottom: BorderSide(color: AppColors.border)),
-        boxShadow: const [
-          BoxShadow(color: Color(0x05000000), blurRadius: 3, offset: Offset(0, 1)),
-        ],
       ),
       child: Column(
         children: [
@@ -88,36 +97,36 @@ class _ClientsScreenState extends ConsumerState<ClientsScreen> {
             onChanged: (value) {
               ref.read(clientSearchProvider.notifier).state = value;
             },
-            style: const TextStyle(fontSize: 14),
+            style: const TextStyle(fontSize: 13),
             decoration: InputDecoration(
               hintText: 'Chercher un client...',
-              hintStyle: TextStyle(color: AppColors.textSecondary, fontSize: 14),
-              prefixIcon: Icon(Icons.search, color: AppColors.textSecondary, size: 20),
+              hintStyle: const TextStyle(color: AppColors.textSecondary, fontSize: 13),
+              prefixIcon: const Icon(Icons.search, color: AppColors.textSecondary, size: 18),
               filled: true,
-              fillColor: AppColors.surface,
+              fillColor: AppColors.background,
               contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide(color: AppColors.border),
+                borderRadius: BorderRadius.circular(10),
+                borderSide: BorderSide.none,
               ),
               enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide(color: AppColors.border),
+                borderRadius: BorderRadius.circular(10),
+                borderSide: BorderSide.none,
               ),
               focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(color: AppColors.primary, width: 2),
+                borderRadius: BorderRadius.circular(10),
+                borderSide: const BorderSide(color: Colors.black, width: 1.5),
               ),
             ),
           ),
           const SizedBox(height: 10),
           Row(
             children: [
-              _buildFilterTab('Tous', ClientFilter.all, currentFilter),
+              _buildFilterChip('Tous', ClientFilter.all, currentFilter),
               const SizedBox(width: 8),
-              _buildFilterTab('Avec dette', ClientFilter.withDebt, currentFilter),
+              _buildFilterChip('Avec dette', ClientFilter.withDebt, currentFilter),
               const SizedBox(width: 8),
-              _buildFilterTab('Sans dette', ClientFilter.noDebt, currentFilter),
+              _buildFilterChip('Sans dette', ClientFilter.noDebt, currentFilter),
             ],
           ),
         ],
@@ -125,25 +134,25 @@ class _ClientsScreenState extends ConsumerState<ClientsScreen> {
     );
   }
 
-  Widget _buildFilterTab(String label, ClientFilter filter, ClientFilter current) {
+  Widget _buildFilterChip(String label, ClientFilter filter, ClientFilter current) {
     final isActive = filter == current;
     return GestureDetector(
       onTap: () => ref.read(clientFilterProvider.notifier).state = filter,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         decoration: BoxDecoration(
-          color: isActive ? AppColors.primary : AppColors.surface,
+          color: isActive ? Colors.black : AppColors.background,
+          borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: isActive ? AppColors.primary : AppColors.border,
+            color: isActive ? Colors.black : AppColors.border,
           ),
-          borderRadius: BorderRadius.circular(12),
         ),
         child: Text(
           label,
           style: TextStyle(
             fontSize: 12,
-            fontWeight: FontWeight.w700,
-            color: isActive ? Colors.white : AppColors.textPrimary,
+            fontWeight: FontWeight.w600,
+            color: isActive ? Colors.white : AppColors.textSecondary,
           ),
         ),
       ),
@@ -155,16 +164,28 @@ class _ClientsScreenState extends ConsumerState<ClientsScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.people_outline, size: 48, color: AppColors.border),
-          const SizedBox(height: 12),
-          Text(
+          Container(
+            width: 64,
+            height: 64,
+            decoration: BoxDecoration(
+              color: AppColors.background,
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: const Icon(Icons.people_outline, size: 32, color: AppColors.textMuted),
+          ),
+          const SizedBox(height: 16),
+          const Text(
             'Aucun client',
-            style: TextStyle(color: AppColors.textSecondary, fontSize: 14),
+            style: TextStyle(
+              color: AppColors.textPrimary,
+              fontSize: 16,
+              fontWeight: FontWeight.w700,
+            ),
           ),
           const SizedBox(height: 4),
-          Text(
+          const Text(
             'Ajoute ton premier client',
-            style: TextStyle(color: AppColors.textMuted, fontSize: 12),
+            style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
           ),
         ],
       ),
@@ -173,7 +194,7 @@ class _ClientsScreenState extends ConsumerState<ClientsScreen> {
 
   Widget _buildClientList(List<Client> clients) {
     return ListView.builder(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       itemCount: clients.length,
       itemBuilder: (context, index) {
         final client = clients[index];
@@ -186,6 +207,8 @@ class _ClientsScreenState extends ConsumerState<ClientsScreen> {
     final lastVisit = client.lastPurchaseAt != null
         ? _formatRelativeDate(client.lastPurchaseAt!)
         : 'Jamais';
+    final hasDebt = client.totalDebt > 0;
+    final initial = client.name.isNotEmpty ? client.name[0].toUpperCase() : '?';
 
     return GestureDetector(
       onTap: () => context.go('/clients/${client.id}'),
@@ -202,6 +225,27 @@ class _ClientsScreenState extends ConsumerState<ClientsScreen> {
         ),
         child: Row(
           children: [
+            Container(
+              width: 42,
+              height: 42,
+              decoration: BoxDecoration(
+                color: hasDebt
+                    ? AppColors.warning.withValues(alpha: 0.1)
+                    : Colors.black.withValues(alpha: 0.06),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Center(
+                child: Text(
+                  initial,
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800,
+                    color: hasDebt ? AppColors.warning : Colors.black,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -210,21 +254,34 @@ class _ClientsScreenState extends ConsumerState<ClientsScreen> {
                     client.name,
                     style: const TextStyle(
                       fontSize: 14,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                       color: AppColors.textPrimary,
                     ),
                   ),
-                  if (client.phone != null) ...[
-                    const SizedBox(height: 4),
-                    Text(
-                      client.phone!,
-                      style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
-                    ),
-                  ],
-                  const SizedBox(height: 6),
-                  Text(
-                    'Visite : $lastVisit',
-                    style: TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                  const SizedBox(height: 4),
+                  Row(
+                    children: [
+                      if (client.phone != null) ...[
+                        Text(
+                          client.phone!,
+                          style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                        ),
+                        const SizedBox(width: 8),
+                        Container(
+                          width: 3,
+                          height: 3,
+                          decoration: const BoxDecoration(
+                            color: AppColors.textMuted,
+                            shape: BoxShape.circle,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                      ],
+                      Text(
+                        lastVisit,
+                        style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -237,31 +294,46 @@ class _ClientsScreenState extends ConsumerState<ClientsScreen> {
   }
 
   Widget _buildDebtBadge(int debt) {
-    final Color bgColor;
     if (debt <= 0) {
-      bgColor = AppColors.debtLow;
-    } else if (debt > 10000) {
-      bgColor = AppColors.debtHigh;
-    } else {
-      bgColor = AppColors.debtMedium;
+      return Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        decoration: BoxDecoration(
+          color: AppColors.success.withValues(alpha: 0.1),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: const Text(
+          '0',
+          style: TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w700,
+            color: AppColors.success,
+          ),
+        ),
+      );
     }
 
-    final label = debt <= 0
-        ? '0 MRU'
-        : '${_formatShortAmount(debt)} MRU';
+    final Color bgColor;
+    final Color textColor;
+    if (debt > 10000) {
+      bgColor = AppColors.danger.withValues(alpha: 0.1);
+      textColor = AppColors.danger;
+    } else {
+      bgColor = AppColors.warning.withValues(alpha: 0.1);
+      textColor = AppColors.warning;
+    }
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
         color: bgColor,
         borderRadius: BorderRadius.circular(8),
       ),
       child: Text(
-        label,
-        style: const TextStyle(
-          fontSize: 11,
+        _formatShortAmount(debt),
+        style: TextStyle(
+          fontSize: 12,
           fontWeight: FontWeight.w700,
-          color: Colors.white,
+          color: textColor,
         ),
       ),
     );
@@ -304,44 +376,42 @@ class _ClientsScreenState extends ConsumerState<ClientsScreen> {
               const Text(
                 'Nouveau client',
                 style: TextStyle(
-                  fontSize: 22,
+                  fontSize: 20,
                   fontWeight: FontWeight.w800,
                   color: AppColors.textPrimary,
                 ),
               ),
               const SizedBox(height: 20),
-              _buildFormField('Nom *', nameController, 'Nom complet'),
+              _buildFormField('NOM', nameController, 'Nom complet'),
               const SizedBox(height: 14),
-              _buildFormField('Téléphone', phoneController, '+222...'),
+              _buildFormField('TÉLÉPHONE', phoneController, '+222...'),
               const SizedBox(height: 14),
-              _buildFormField('Adresse', addressController, 'Quartier, ville'),
+              _buildFormField('ADRESSE', addressController, 'Quartier, ville'),
               const SizedBox(height: 24),
-              SizedBox(
-                width: double.infinity,
-                child: GestureDetector(
-                  onTap: () async {
-                    if (nameController.text.trim().isEmpty) return;
-                    await _createClient(
-                      nameController.text.trim(),
-                      phoneController.text.trim(),
-                      addressController.text.trim(),
-                    );
-                    if (ctx.mounted) Navigator.pop(ctx);
-                  },
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                    decoration: BoxDecoration(
-                      color: AppColors.primary,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: const Center(
-                      child: Text(
-                        'Créer le client',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w800,
-                        ),
+              GestureDetector(
+                onTap: () async {
+                  if (nameController.text.trim().isEmpty) return;
+                  await _createClient(
+                    nameController.text.trim(),
+                    phoneController.text.trim(),
+                    addressController.text.trim(),
+                  );
+                  if (ctx.mounted) Navigator.pop(ctx);
+                },
+                child: Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  decoration: BoxDecoration(
+                    color: Colors.black,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: const Center(
+                    child: Text(
+                      'Créer le client',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w800,
                       ),
                     ),
                   ),
@@ -361,7 +431,7 @@ class _ClientsScreenState extends ConsumerState<ClientsScreen> {
       children: [
         Text(
           label,
-          style: TextStyle(
+          style: const TextStyle(
             fontSize: 11,
             fontWeight: FontWeight.w700,
             color: AppColors.textSecondary,
@@ -374,22 +444,22 @@ class _ClientsScreenState extends ConsumerState<ClientsScreen> {
           style: const TextStyle(fontSize: 14),
           decoration: InputDecoration(
             hintText: hint,
-            hintStyle: TextStyle(color: AppColors.textSecondary, fontSize: 14),
+            hintStyle: const TextStyle(color: AppColors.textSecondary, fontSize: 14),
             filled: true,
-            fillColor: AppColors.surface,
+            fillColor: AppColors.background,
             contentPadding:
                 const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
             border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(color: AppColors.border),
+              borderRadius: BorderRadius.circular(10),
+              borderSide: BorderSide.none,
             ),
             enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(color: AppColors.border),
+              borderRadius: BorderRadius.circular(10),
+              borderSide: BorderSide.none,
             ),
             focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: AppColors.primary, width: 2),
+              borderRadius: BorderRadius.circular(10),
+              borderSide: const BorderSide(color: Colors.black, width: 1.5),
             ),
           ),
         ),
@@ -421,10 +491,10 @@ class _ClientsScreenState extends ConsumerState<ClientsScreen> {
     final now = DateTime.now();
     final diff = now.difference(date);
 
-    if (diff.inDays == 0) return "aujourd'hui";
-    if (diff.inDays == 1) return 'hier';
-    if (diff.inDays < 7) return 'il y a ${diff.inDays} jours';
-    if (diff.inDays < 30) return 'il y a ${(diff.inDays / 7).floor()} semaine(s)';
+    if (diff.inDays == 0) return "Aujourd'hui";
+    if (diff.inDays == 1) return 'Hier';
+    if (diff.inDays < 7) return 'il y a ${diff.inDays}j';
+    if (diff.inDays < 30) return 'il y a ${(diff.inDays / 7).floor()} sem.';
     return 'il y a ${(diff.inDays / 30).floor()} mois';
   }
 
