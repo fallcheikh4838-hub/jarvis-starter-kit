@@ -1,0 +1,78 @@
+Section 1 : Les stocks dans les PME : concepts et enjeux
+
+1.1 Définition et nature des stocks
+1.2 Fonctions et rôle des stocks dans la PME
+1.3 Classification des stocks : matières premières, produits finis, marchandises
+1.4 Enjeux et défis de la gestion des stocks dans les PME
+1.5 Impacts des stocks sur la performance et la rentabilité
+
+Section 2 : Organisation et sécurisation du processus de gestion des stocks
+
+2.1 Notion de processus de gestion des stocks
+2.2 Acteurs impliqués dans la gestion des stocks en PME
+2.3 Règles et procédures de gestion des stocks
+2.4 Mécanismes de sécurisation des stocks
+2.5 Faiblesses organisationnelles fréquentes dans les PME
+
+Section 3 : L’audit du processus de gestion des stocks dans les PME
+
+3.1 Définition de l’audit des stocks
+3.2 Objectifs de l’audit dans les PME
+3.3 Étapes de l’audit : planification, vérification, tests, rapports
+3.4 Méthodes et outils de l’audit (observation, inventaire physique, analyse documentaire)
+3.5 Apports de l’audit : amélioration de la performance et sécurisation des stocks
+
+Section 4 : Les théories explicatives de l’audit
+
+1.2.1. La théorie de l’agence et le rôle de l’audit
+1.2.2. La théorie des coûts de transaction
+1.2.3. La théorie de la gouvernance d’entreprise
+1.2.4. L’audit comme mécanisme de crédibilité de l’information
+1.2.5. L’audit comme instrument de confiance pour les parties prenantes
+
+SECTION 5 : CADRE DE L’ÉTUDE
+
+Contexte et justification de l’étude
+
+Problématique de la recherche
+
+Objectifs de l’étude (général et spécifiques)
+
+Hypothèses de recherche
+
+Intérêt et portée de l’étude
+
+Délimitation du champ de l’étude
+
+SECTION 6 : DÉMARCHE MÉTHODOLOGIQUE
+
+Approche méthodologique adoptée
+
+Méthodes de recherche utilisées
+
+Techniques de collecte des données
+
+Outils de collecte des données
+
+Méthodes d’analyse des données
+
+Difficultés rencontrées et limites de la recherche
+
+
+
+La gestion des stocks est un problème pour la plupart des entreprises oeuvrant dans les divers 
+secteurs de l'économie: manufacturier, distribution, assemblage et autres. Ce constat n'a rien 
+de surprenant si l'on considère que pour certaines entreprises, la valeur des stocks peut 
+parfois s'élever au même niveau que les profits d'opération avant impôts (Silver et Peterson, 
+1985) ou encore représenter la moitié des coûts liés au produit fabriqué (Pras ad, 1994) et 
+40% des fonds totaux initialement investis dans une entreprise (Hsieh et Kleiner, 1992). 
+
+Durant les périodes économiques moins favorables (récessions), les entreprises 
+voient généralement leurs entrées de fonds diminuer. Néanmoins, certaines entreprises sont 
+tenues de conserver des niveaux de stocks assez élevés afm d'offrir un excellent service à la 
+clientèle. Dans un tel contexte, l'importance de bien gérer les stocks est cruciale. 
+
+Grablowsky affinnait, en 1984, que les techniques modernes de gestion des stocks dans les 
+PME n'étaient pas tellement utilisées, malgré le fait qu'elles ne soient pas difficiles à 
+comprendre et à appliquer. Par la suite, Diorio et al. (1988) ont mis en lumière un constat 
+révélateur:

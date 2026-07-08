@@ -1,0 +1,165 @@
+L’Audit du processus de gestion des stocks dans les PME, cas de la mauritanienne des industries de fibres.
+SOMMAIREIntroduction généralePremière partie :
+Cadre conceptuel et théorique de la rechercheChapitre 1 ; Cadre conceptuel de la rechercheSection 1 :
+Les stocks dans les PME :
+concepts et enjeuxSection 2 :
+ Organisation et sécurisation du processus de gestion des stocksChapitre 2 ; Cadre théorique de la rechercheSection 1 :
+ Les théories explicatives de l’auditSection 2 :
+ L’audit du processus de gestion des stocks dans les PMEDeuxième partie :
+Cadre empirique de l’étudeChapitre 3 ; Cadre de l’étude et méthodologie de la recherche.
+Section 1 ; Cadre de l’étudeSection 2 ; Démarche méthodologiqueChapitre 4 ; Présentation et discussion des résultatsSection 1 :
+Présentation des résultats.
+Section 2 :
+Discussion des résultatsConclusionINTRODUCTION GENERALEDans un contexte économique de mondialisation, la gestion des stocks est un problème pour la plupart des entreprises œuvrant dans les divers secteurs de l’économie :
+manufacturier, distribution, assemblage et autres.
+ D’après Silver et Peterson (1985) la valeur des stocks peut parfois s'élever au même niveau que les profits d'opération avant impôts et pour Hsieh et Kleiner (1992) 40% des fonds totaux initialement investis dans une entreprise.
+Durant les périodes économiques moins favorables, les entreprises voient généralement leurs entrées de fonds diminuer.
+Face à cette dynamique, la compétitivité d’une entreprise dépend de sa capacité à affronter, à influencer et à résister aux pressions de son environnement concurrentiel.
+Néanmoins, certaines entreprises sont tenues de conserver des niveaux de stocks assez élevés d'offrir un excellent service à la clientèle.
+Dans un tel contexte, l'importance de bien gérer les stocks est cruciale.
+ Au sein des pays en développement, les organisations font face à d’innombrables problèmes :
+ ressources financières limitées, dépendance vis-à-vis des importations, insuffisance des infrastructures logistiques et parfois faiblesse des systèmes de contrôle interne.
+C’est pourquoi se pose la question d’une bonne gestion des stocks.
+Ainsi la maîtrise des ressources internes constitue un enjeu stratégique majeur pour les entreprises, quelle que soit leur taille, les stocks occupent une place centrale :
+ils mobilisent une part importante du capital et influencent directement la capacité de l'entreprise à honorer ses engagements commerciaux et à maintenir sa rentabilité.
+Dans son ouvrage Administration industrielle, Fayol (1996) établit que la performance d’une organisation repose sur quatre fonctions fondamentales ; la planification l’organisation, la direction et le contrôle des ressources.
+Au cœur de ces fonctions, la gestion des stocks s’impose comme un levier stratégique incontournable.
+Elle englobe l’ensemble des opérations relatives à l’approvisionnement au stockage à la conservation, et à la distribution des biens nécessaires au fonctionnement de l’organisation tout en mobilisant une part significative des ressources financières.
+ Une mauvaise gestion peut entraîner des ruptures de stock, des surstocks, des pertes, ce qui affecte directement, l’efficacité opérationnelle et la crédibilité de l’institution.
+Une bonne gestion des stocks repose avant tout sur la mise en place d’un processus de gestion des stocks efficace.
+ Elle constitue un processus structuré et continu visant à planifier, organiser, contrôler et optimiser les flux de marchandises au sein de l’entreprise.
+Selon Baglin et al.
+(2016), l’efficacité de la gestion des stocks dépend principalement de la qualité du processus logistique mis en place, depuis la prévision des besoins jusqu’au contrôle des niveaux de stock.
+De même, Colin (2008) souligne que la gestion des stocks repose sur un ensemble coordonné de décisions et de procédures permettant d’éviter les ruptures et les surcoûts.
+De ce point de vue, on peut déduire qu’une bonne gestion des stocks est avant tout un bon processus de gestion des stocks.
+La Mauritanie des industries de fibre (MIF) implante à Nouakchott et disposant d’un certificat d’investissement au régime des PME est leader de la fabrication et de la commercialisation des sacs en polypropylène en Mauritanie, Avec une capacité de production dépassant 75 Million de sacs par an, une chaine de production intégrée allant des matières premières (PP granule) aux produits finis, et un personnel qualifié opérant en trois équipes.
+La MIF constitue un exemple représentatif des PME industrielles mauritaniennes confrontées à des défis complexe de gestionLes PME se trouvent fréquemment confrontées à la difficulté de définir un bon processus de gestion des stocks.
+D’après une étude, une proportion alarmante de PME cesse ses activités dans les cinq premières années suivant leur création.
+Les raisons souvent citées incluent l’accès limité au financement, la concurrence accrue, et principalement, la gestion inefficace des opérations commerciales.
+ L’étude menée par Ajala et al.
+(2023) met en avant que le manque de systèmes de contrôle interne solides dans les PME peut exacerber ces défis, rendant difficile l’anticipation et la gestion des risques financiers et opérationnels.
+Sans un cadre de contrôle adéquat, les PME peuvent faire face à des pertes significatives dues à des fraudes, à des erreurs de gestion et à une mauvaise utilisation des ressources.
+ Leur étude souligne également que les PME qui adoptent des systèmes de contrôle interne efficaces améliorent non seulement leurs chances de survie, mais sont également mieux préparées à faire face aux défis du marché.
+ A ce titre, l’audit apparait comme un outil essentiel d’analyse et d’amélioration.
+L’audit du processus de gestion des stocks permet d’apprécier l’efficacité des procédures mises en place, d’identifier les risques et les dysfonctionnements visant à renforcer le contrôle interne et la performance globale de l’organisation.
+Malgré l’existence de structure chargées de la gestion des stocks, plusieurs organisations continuent de rencontrer des difficultés liées a l’absence de procédures claires, a l’insuffisance du suivi et au manque de contrôle.
+Ces insuffisances peuvent avoir des conséquences négatives sur la performance et la crédibilité de l’institution, d ’où la question suivante ; Dans quelle mesure l’audit de processus de gestion des stocks peut-il contribuer à l’amélioration de la performance, la fiabilité de l’information comptable et la réduction des risques dans les PME ?
+Objective généralCe mémoire a pour objectif principal d’évaluer et d’analyser le processus de gestion des stocks afin d’identifier les dysfonctionnements, les risques et les insuffisances et proposer des recommandations d’améliorations à travers une démarche audit au sein de la Mauritanienne des industries de fibreObjectif spécifiqueÉvaluer l’efficacité du dispositif de contrôle interne lié à la gestion de stocks au sein de la MIFAnalyser les risques liés à la gestion stocks de la MIFProposer des recommandations pratiques et adaptées pour le bon fonctionnement de la MIFHypothèse de l’étudeH1 :
+L’absence de procédures formalisées des gestions des stocks augmente les risques d’erreur et de fraudes.
+H2 :
+Un système de contrôle interne faible entraine des écarts significatifs entre le stock physique et le stock comptable.
+H3 :
+La mise en place de recommandation issus de l’audit améliore la rentabilité de l’entreprise.
+Intérêt de l’étude  Ce travail présente un double intérêt, théorique et à la fois pratiquePour la théorie, cette étude contribue à l’approfondissement des connaissances relatives a la gestion des stocks et a l’audit du contrôle interne.
+Dans la pratique, cette étude présente un intérêt majeur pour les PME plus précisément la MIF dans la mesure où elle permet d’identifier les dysfonctionnements et les risque lies à la gestion des stocks et propose des recommandations concrètes et opérationnels visant à améliorer les pratiques de gestion et à renforcer le contrôle interne.
+La structure de mémoireCe mémoire est structure en deux parties :
+Première partie :
+Cadre conceptuel et théorique, cette partie revient sur la généralité de la gestion des stocks.
+Elle vise à poser les bases théoriques nécessaires à la compréhension du thème du mémoire et à situer la recherche dans son cadre scientifique.
+Deuxième partie :
+Cadre empirique, elle vise à confronter les fondements théoriques présentés dans la première partie aux réalités pratiques observées sur le terrain, à travers l’analyse du processus de gestion des stocks au sein de la MIF Première partie :
+Cadre conceptuel et théorique de la rechercheCette première partie a pour vocation d’établir les fondements concept et théorique sur lesquels repose l’ensemble de notre démarche de recherche.
+Elle s’articule autour de quatre sections complémentaires qui prise ensemble, permettant de construire une vision cohérant et structurée de la problématique étudiée.
+La première section s’attache explorer les origines et la nature des stock au sein des PME en définissant les concepts clés qui leur sont associes et en mettant en évidence les enjeux stratégiques, financières et opérationnels qu’il représente pour ces entreprises souvent aux ressources limitées.
+La deuxième section se concentre sur l’organisation et la sécurisation du processus de gestion des stocks.
+Elle examine les mécanismes de contrôle mise en place pour assurer une gestion efficiente, tout en identifiant les risques inhérents a ce processus.
+Qu’ils soient d’ordre organisationnel, humain ou systématique, susceptible de compromettre la fiabilité des informations et la continuité des opérations.
+La troisième section aborde la théorie de l’audit dans sa globalité, en présentant ces fondements, ses objectifs et ses méthodologies.
+Cette mise en perspective théorique est indispensable pour comprendre la logique et la rigueur qui sous-tendent tout mission d’audit.
+Enfin, la quatrièmes et dernière section opère un ancrage pratique en appliquant ce principe théorique a l’audit du processus de gestion des stocks dans les PME, permettant ainsi d’évaluer l’efficacité des dispositifs de contrôle interne et de proposer des pistes d’améliorations adaptées a ce type de structureChapitre 1 ; Cadre conceptuel de la rechercheCette première partie a pour vocation d’établir les fondements concept sur lesquels repose l’ensemble de notre démarche de recherche.
+Elle s’articule autour de deux sections complémentaires qui prise ensemble, permettant de construire une vision cohérente et structurée de la problématique étudiée.
+ La première section s’attache explorer les origines et la nature des stock au sein des PME en définissant les concepts clés qui leur sont associes et en mettant en évidence les enjeux stratégiques, financières et opérationnels qu’il représente pour ces entreprises souvent aux ressources limitées.
+ La deuxième section se concentre sur l’organisation et la sécurisation du processus de gestion des stocks.
+Elle examine les mécanismes de contrôle mise en place pour assurer une gestion efficiente, tout en identifiant les risques inhérents a ce processus.
+Qu’ils soient d’ordre organisationnel, humain ou systématique, susceptible de compromettre la fiabilité des informations et la continuité des opérations.
+Section 1 :
+Les stocks dans les PME :
+concepts et enjeuxDéfinition et nature des stocksLa définition du stockAvant d'aborder les théories de la gestion des stocks, il convient de définir la notion de stock elle-même.
+ Selon le Dictionnaire de l'Académie française (9e édition) au XVIIIE siècle.
+Mot anglais stock, issu du vieil anglais stocc, « tronc, souche ; bloc de bois » c’est un ensemble des biens, des produits appartenant à un commerce, à une entreprise qui sont entreposés dans un lieu, un contenant adapté dans l’attente de leur vente ou de leur utilisation.
+La constitution, le renouvellement d’un stock de marchandises.
+D’après (Éditions Larousse)(Larousse, s.
+ d.
+) le stock est un ensemble des marchandises, des matières ou fournitures, des déchets, des produits semi-ouvrés, des produits finis, des produits ou travaux en cours et des emballages commerciaux qui sont la propriété de l'entreprise.
+D’autre auteur donner leur avis, comme Gilles Lasnier qui le définit représentant de l’ensemble des biens détenus par une entreprise en attente d'utilisation ou de vente.
+Il comprend les matières premières, les produits en cours de fabrication et les produits finis.
+ Pour B.
+Colasse (2003), « le stock représente un capital dormant, dont la gestion optimale permet de libérer des ressources financières.
+ En d’autres termes, Le stock représente l’ensemble des biens détenus par une entreprise, destinés soit à la production, soit à la vente.
+Il comprend les matières premières, les produits semi-finis, les produits finis, les emballages, etc.
+Dans une entreprise industrielle, le stock est un élément stratégique car il est sensible à la détérioration.
+La nature du stock :
+La nature des stocks se définit par leur état dans le cycle d'exploitation, c'est-à-dire leur degré de transformation au moment où ils sont détenus par l'entreprise.
+La composition des stocks varie en fonction de la nature des activités de l'entreprise.
+On distingue ainsi plusieurs catégories :
+Stock de matières premières :
+Il s’agit des produits bruts ou semi-finis utilisés dans le processus de fabrication.
+Stock de produits finis :
+Il s’agit des produits qui ont été fabriqués et qui ont été fabriqués qui sont prêts à être vendus.
+Stock de produits semi finis :
+Ce stock englobe les ensembles prêts au montage, les rechanges et les accessoires fabriqués par l’entreprise pour la fabrication des produits finis ou pour la clientèleStock de maintenance :
+Ce stock regroupe les pièces de rechange pour les machines o outilles de travail.
+La présence de ce stock se justifie par le souci d’assurer au mieux la continuité et la sécurité de l’exploitation en éliminant le délai de dépannage dans l’attente de l’approvisionnement de la pièce nécessaire pour la répartition.
+Stock d’outils :
+Ce stock regroupe l’ensemble des outilles et outillages nécessaires à la fabrication.
+Les emballages :
+Ce stock est l’ensemble des matériaux utilisés pour contenir, protéger et conserver des produits pendant leur distribution, leur stockage et leur manutention.
+Les déchets :
+ Il s’agit des produits qui sont utilisés ou sont périmés.
+L’entreprise a donc moins de chance de les vendre.
+Le stock perd donc de sa valeur.
+Fonctions et rôle des stocks dans la PMEFonction des stocks dans la PMEPour les petites et moyennes entreprises, optimiser le profit et minimiser les coûts est un équilibre à trouver grâce à une organisation des stocks impeccable.
+Ces d’où l’importance de la fonction de stock.
+D’après Fabrice Mocellin (2011) un stock est avant tout une conséquence directe du délai que nous voulons donner à notre client.
+Il s’agit d’utiliser des stocks pour réguler les délais.
+En effet, la décision de stocker ou non des produits vient souvent du temps que l’on a pour réaliser telle ou telle action.
+ Cette théorie met l’accent sur la capacite de l’entreprise d’honore ces engagements pour déterminer sa capacite de stock et sa production.
+D’après Youness Daa (2014) La gestion de la production « à flux tendus » n’a pas fait disparaître complètement les stocks.
+Ceux-ci assurent en effet différentes fonctions dans l’entreprise :
+FONCTION DE RÉGULATIONLes délais d'approvisionnement et de production sont, par nature, intermittents ou irréguliers.
+La constitution d'un stock diminue le risque de rupture d'un programme de fabrication ou évite de manquer une vente, c'est-à-dire augmente la qualité du service rendu par l'entreprise.
+FONCTION ÉCONOMIQUEConstituer des stocks permet de profiter des remises accordées par les fournisseurs sur les achats en grande quantité.
+D'autre part, ces mêmes fournisseurs imposent souvent des quantités minimales de livraison, contraignant ainsi leurs clients à stocker.
+FONCTION DE SÉCURITÉLes stocks sont constitués pour permettre à l'entreprise de se protéger contre les variations aléatoires de la demande et les retards de livraison.
+FONCTION D'ANTICIPATIONLe stockage permet d'anticiper les hausses de prix des matières ou des produits.
+FONCTION TECHNIQUELe stockage préalable de certains produits est parfois nécessaire pour satisfaire les exigences techniques du processus de fabrication (par exemple, le bois doit être séché et les spiritueux doivent vieillir).
+Rôle des stocks dans la PMELes stocks jouent un rôle central pour la performance opérationnelle et financière d’une PME :
+ils assurent la continuité d’activité, régulent les flux et impactent directement la trésorerie et la rentabilité.
+D’âpres le Pr Ghayate Abdelouhad, le rôle du stock est de réguler le débit, entre les entrées et les sorties.
+De nombreuses raisons justifient l'existence des stocks de matières premières, de produits semi-finis ou Finis.
+Il peut s'agir de :
+Raisons économiques :
+La passation de commandes importantes permet de diminuer les coûts de transport.
+Le stock est une protection contre les chocs de la demande qui pourraient se transmettre à la production et au transport (il permet de répondre à une demande aléatoire, saisonnière).
+Le stock permet d'anticiper les variations de prix.
+ Constituer des stocks permet de profiter des remises accordées par les fournisseurs sur les achats en grande quantité.
+D'autre part, ces mêmes fournisseurs imposent souvent des quantités minimales de livraison, contraignant ainsi leurs clients à stocker.
+Raisons financières :
+La constitution de stocks permet de maintenir une certaine stabilité des cours des matières premières.
+Dans le cas d'une hausse des cours, l'entreprise ou l'organisme détenteur de stocks, mettra sur le marché une partie de ses réserves.
+Le stockage peut également être utilisé à des fins spéculatives (on emmagasine des produits en vue de les revendre plus chers).
+Raison technique :
+Amélioration de la qualité des produits (vin, boissons alcoolisées en générales).
+Raison commerciale :
+Le stock permet de faire face aux problèmes de délais de livraison.
+Le stock permet d'avoir des prix bas et une disponibilité immédiate de la marchandise.
+Classification des stocks :
+matières premières, produits finis, marchandisesEnjeux et défis de la gestion des stocks dans les PMEEnjeux de la gestion des stocks dans les PMEDodge et al.
+(1994) ont analysé les données recueillies par la Small Business Institutes (SBI s).
+Au total, 645 études de cas ayant trait à des PME issues de différents types de marché ont été analysées afin de dégager les problèmes fréquemment rencontrés dans ces entreprises.
+Les études de cas s'échelonnaient sur 13 années, soit de 1977 à 1990.
+La répartition des problèmes internes rencontrés est présentée à la figure.
+Source :
+ Dodge et al.
+(1994Si l'on se rapporte aux résultats de cette recherche, on est en mesure d'apprécier la variété de problèmes rencontrés par les PME au cours de la dernière décennie.
+Ainsi, la disponibilité du capital et les problèmes de liquidité sont mis en évidence, suivi de près par les problèmes d'ordre opérationnel (équipement/emplacement et contrôle des stocks).
+Les problèmes associés aux ressources humaines, au leadership, à la structure organisationnelle et au système comptable ferment ensuite la marche.
+L'importance accordée aux problèmes d'ordre opérationnel dans les PME a par ailleurs fait l'objet de l'enquête réalisée par Diorio et al.
+(1988) qui ont approfondi la problématique de la gestion des opérations (GOP) au sein des PME manufacturières québécoises.
+Leur article présente une revue de la littérature sur les problèmes associés à la gestion des matières.
+On y apprend que selon des études menées par d'Amboise et Gasse (1982, 1984), les PME manufacturières font face à des problèmes qui se rattachent à des délais de livraison longs et irréguliers, à une rareté des matériaux et des fournisseurs de même qu'à une variation dans la qualité des matières achetées.
+De plus, selon les travaux de Gardiner (1980), il semble que ces PME déplorent l'éloignement des fournisseurs et des problèmes de transport.
+Selon Larson et Clute (1979), les PME manufacturières observées auraient des problèmes financiers dus à une incapacité de contrôler les stocks (produits sur-stockés ou gaspillés).
+Finalement, Garblowsky (1984) indique que le contrôle des stocks des PME manufacturières est basé sur les jugements plutôt que sur les méthodes quantitatives et que l'emphase est placée sur les coûts à l'achat sans considération à l'égard des coûts de stockage.
+Défis de la gestion des stocks dans les PME     1.
+5 Impacts des stocks sur la performance et la rentabilité
