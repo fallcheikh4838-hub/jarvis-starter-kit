@@ -1,0 +1,258 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                String    @id @default(uuid())
+  email             String    @unique
+  phone             String?   @unique
+  passwordHash      String    @map("password_hash")
+  fullName          String    @map("full_name")
+  role              String    @default("user")
+  locale            String    @default("fr")
+  lastLoginAt       DateTime? @map("last_login_at")
+  emailVerifiedAt   DateTime? @map("email_verified_at")
+  createdAt         DateTime  @default(now()) @map("created_at")
+  updatedAt         DateTime  @updatedAt @map("updated_at")
+  deletedAt         DateTime? @map("deleted_at")
+
+  ownedTenants      Tenant[]       @relation("TenantOwner")
+  tenantMemberships TenantMember[]
+  stockMovements    StockMovement[]
+  sales             Sale[]         @relation("SaleSoldBy")
+  payments          Payment[]      @relation("PaymentReceivedBy")
+
+  @@map("users")
+}
+
+model Tenant {
+  id                    String    @id @default(uuid())
+  name                  String
+  slug                  String    @unique
+  ownerId               String    @map("owner_id")
+  settings              Json      @default("{}")
+  subscriptionPlan      String    @default("free") @map("subscription_plan")
+  subscriptionExpiresAt DateTime? @map("subscription_expires_at")
+  createdAt             DateTime  @default(now()) @map("created_at")
+  updatedAt             DateTime  @updatedAt @map("updated_at")
+  deletedAt             DateTime? @map("deleted_at")
+
+  owner            User              @relation("TenantOwner", fields: [ownerId], references: [id])
+  members          TenantMember[]
+  products         Product[]
+  productCategories ProductCategory[]
+  stockMovements   StockMovement[]
+  customers        Customer[]
+  sales            Sale[]
+  payments         Payment[]
+  syncEvents       SyncEvent[]
+
+  @@map("tenants")
+}
+
+model TenantMember {
+  id          String   @id @default(uuid())
+  tenantId    String   @map("tenant_id")
+  userId      String   @map("user_id")
+  role        String
+  permissions Json     @default("[]")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, userId])
+  @@map("tenant_members")
+}
+
+model ProductCategory {
+  id        String    @id @default(uuid())
+  tenantId  String    @map("tenant_id")
+  name      String
+  parentId  String?   @map("parent_id")
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  tenant   Tenant            @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  parent   ProductCategory?  @relation("CategoryParent", fields: [parentId], references: [id])
+  children ProductCategory[] @relation("CategoryParent")
+  products Product[]
+
+  @@unique([tenantId, name, parentId])
+  @@map("product_categories")
+}
+
+model Product {
+  id           String    @id @default(uuid())
+  tenantId     String    @map("tenant_id")
+  sku          String?
+  name         String
+  description  String?
+  categoryId   String?   @map("category_id")
+  unit         String    @default("unit")
+  hasStock     Boolean   @default(true) @map("has_stock")
+  imageUrl     String?   @map("image_url")
+  searchVector String?   @map("search_vector")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+  deletedAt    DateTime? @map("deleted_at")
+  version      Int       @default(1)
+
+  tenant         Tenant          @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  category       ProductCategory? @relation(fields: [categoryId], references: [id])
+  stockMovements StockMovement[]
+  saleItems      SaleItem[]
+
+  @@unique([tenantId, sku])
+  @@index([tenantId, deletedAt])
+  @@map("products")
+}
+
+model StockMovement {
+  id            String    @id @default(uuid())
+  tenantId      String    @map("tenant_id")
+  productId     String    @map("product_id")
+  type          String
+  quantity      Decimal   @db.Decimal(15, 3)
+  unitCost      Decimal?  @map("unit_cost") @db.Decimal(15, 2)
+  unitPrice     Decimal?  @map("unit_price") @db.Decimal(15, 2)
+  referenceType String?   @map("reference_type")
+  referenceId   String?   @map("reference_id")
+  notes         String?
+  performedBy   String?   @map("performed_by")
+  performedAt   DateTime  @default(now()) @map("performed_at")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  deletedAt     DateTime? @map("deleted_at")
+  version       Int       @default(1)
+
+  tenant  Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  product Product  @relation(fields: [productId], references: [id])
+  user    User?    @relation(fields: [performedBy], references: [id])
+
+  @@index([productId, performedAt])
+  @@index([tenantId, performedAt])
+  @@map("stock_movements")
+}
+
+model Customer {
+  id          String    @id @default(uuid())
+  tenantId    String    @map("tenant_id")
+  name        String
+  phone       String?
+  email       String?
+  address     String?
+  notes       String?
+  creditLimit Decimal   @default(0) @map("credit_limit") @db.Decimal(15, 2)
+  searchVector String?  @map("search_vector")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  deletedAt   DateTime? @map("deleted_at")
+  version     Int       @default(1)
+
+  tenant   Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  sales    Sale[]
+  payments Payment[]
+
+  @@index([tenantId, deletedAt])
+  @@map("customers")
+}
+
+model Sale {
+  id            String    @id @default(uuid())
+  tenantId      String    @map("tenant_id")
+  invoiceNumber String    @unique @map("invoice_number")
+  customerId    String?   @map("customer_id")
+  totalAmount   Decimal   @map("total_amount") @db.Decimal(15, 2)
+  paidAmount    Decimal   @default(0) @map("paid_amount") @db.Decimal(15, 2)
+  currency      String    @default("MRU")
+  status        String    @default("pending")
+  paymentMethod String?   @map("payment_method")
+  notes         String?
+  soldBy        String?   @map("sold_by")
+  soldAt        DateTime  @default(now()) @map("sold_at")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+  deletedAt     DateTime? @map("deleted_at")
+  version       Int       @default(1)
+
+  tenant   Tenant     @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  customer Customer?  @relation(fields: [customerId], references: [id])
+  soldByUser User?    @relation("SaleSoldBy", fields: [soldBy], references: [id])
+  items    SaleItem[]
+  payments Payment[]
+
+  @@index([tenantId, soldAt])
+  @@index([customerId, soldAt])
+  @@index([tenantId, status, soldAt])
+  @@map("sales")
+}
+
+model SaleItem {
+  id        String   @id @default(uuid())
+  saleId    String   @map("sale_id")
+  productId String   @map("product_id")
+  quantity  Decimal  @db.Decimal(15, 3)
+  unitPrice Decimal  @map("unit_price") @db.Decimal(15, 2)
+  unitCost  Decimal? @map("unit_cost") @db.Decimal(15, 2)
+  subtotal  Decimal  @db.Decimal(15, 2)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  sale    Sale    @relation(fields: [saleId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id])
+
+  @@index([saleId])
+  @@index([productId])
+  @@map("sale_items")
+}
+
+model Payment {
+  id         String   @id @default(uuid())
+  tenantId   String   @map("tenant_id")
+  saleId     String?  @map("sale_id")
+  customerId String?  @map("customer_id")
+  amount     Decimal  @db.Decimal(15, 2)
+  currency   String   @default("MRU")
+  method     String
+  reference  String?
+  notes      String?
+  receivedBy String?  @map("received_by")
+  receivedAt DateTime @default(now()) @map("received_at")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  tenant       Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  sale         Sale?     @relation(fields: [saleId], references: [id])
+  customer     Customer? @relation(fields: [customerId], references: [id])
+  receivedByUser User?   @relation("PaymentReceivedBy", fields: [receivedBy], references: [id])
+
+  @@index([saleId])
+  @@index([customerId, receivedAt])
+  @@index([tenantId, receivedAt])
+  @@map("payments")
+}
+
+model SyncEvent {
+  id                 String   @id @default(uuid())
+  tenantId           String   @map("tenant_id")
+  userId             String   @map("user_id")
+  entityType         String   @map("entity_type")
+  entityId           String   @map("entity_id")
+  operation          String
+  payload            Json
+  clientTimestamp    DateTime @map("client_timestamp")
+  serverTimestamp    DateTime @default(now()) @map("server_timestamp")
+  status             String   @default("pending")
+  conflictResolution Json?    @map("conflict_resolution")
+  createdAt          DateTime @default(now()) @map("created_at")
+
+  tenant Tenant @relation(fields: [tenantId], references: [id])
+
+  @@index([tenantId, status, serverTimestamp])
+  @@index([entityType, entityId])
+  @@map("sync_events")
+}
