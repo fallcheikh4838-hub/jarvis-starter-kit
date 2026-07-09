@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TIJARTI — Connexion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-card">
+      <div class="app-logo" style="margin-bottom: var(--space-2);">TIJARTI</div>
+      <p style="color: var(--muted); font-size: var(--text-sm); margin-bottom: var(--space-6);">
+        Gestion boutique moderne
+      </p>
+
+      <!-- Formulaire de connexion -->
+      <form id="loginForm" style="display: block;">
+        <h1 style="font-size: var(--text-xl); margin-bottom: var(--space-5);">Connexion</h1>
+
+        <div class="form-group">
+          <label for="loginEmail">Email</label>
+          <input
+            type="email"
+            id="loginEmail"
+            name="email"
+            class="input-field"
+            placeholder="votreemail@exemple.com"
+            required
+            autocomplete="email"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Mot de passe</label>
+          <input
+            type="password"
+            id="loginPassword"
+            name="password"
+            class="input-field"
+            placeholder="••••••••"
+            required
+            autocomplete="current-password"
+          />
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;" id="btnLogin">
+          Se connecter
+        </button>
+
+        <p style="text-align: center; margin-top: var(--space-4); font-size: var(--text-sm);">
+          Pas de compte ?
+          <a href="#" id="showRegister" style="color: var(--accent); font-weight: 600; text-decoration: none;">
+            S'inscrire
+          </a>
+        </p>
+      </form>
+
+      <!-- Formulaire d'inscription (caché par défaut) -->
+      <form id="registerForm" style="display: none;">
+        <h1 style="font-size: var(--text-xl); margin-bottom: var(--space-5);">Inscription</h1>
+
+        <div class="form-group">
+          <label for="registerName">Nom complet</label>
+          <input
+            type="text"
+            id="registerName"
+            name="full_name"
+            class="input-field"
+            placeholder="Votre nom"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="registerShop">Nom de la boutique</label>
+          <input
+            type="text"
+            id="registerShop"
+            name="shop_name"
+            class="input-field"
+            placeholder="Ma Boutique"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="registerEmail">Email</label>
+          <input
+            type="email"
+            id="registerEmail"
+            name="email"
+            class="input-field"
+            placeholder="votreemail@exemple.com"
+            required
+            autocomplete="email"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="registerPassword">Mot de passe</label>
+          <input
+            type="password"
+            id="registerPassword"
+            name="password"
+            class="input-field"
+            placeholder="••••••••"
+            required
+            minlength="8"
+            autocomplete="new-password"
+          />
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;" id="btnRegister">
+          Créer mon compte
+        </button>
+
+        <p style="text-align: center; margin-top: var(--space-4); font-size: var(--text-sm);">
+          Déjà inscrit ?
+          <a href="#" id="showLogin" style="color: var(--accent); font-weight: 600; text-decoration: none;">
+            Se connecter
+          </a>
+        </p>
+      </form>
+
+      <!-- Message d'erreur -->
+      <div id="errorMessage" style="display: none; margin-top: var(--space-4); padding: var(--space-3); background: var(--danger-light); border-radius: var(--radius-md); color: var(--danger); font-size: var(--text-sm);"></div>
+    </div>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/ui.js"></script>
+
+  <script>
+    // Toggle entre login et register
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+    const showRegisterBtn = document.getElementById('showRegister');
+    const showLoginBtn = document.getElementById('showLogin');
+    const errorMessage = document.getElementById('errorMessage');
+
+    function showError(message) {
+      errorMessage.textContent = message;
+      errorMessage.style.display = 'block';
+      setTimeout(() => {
+        errorMessage.style.display = 'none';
+      }, 5000);
+    }
+
+    function setLoading(buttonId, loading) {
+      const btn = document.getElementById(buttonId);
+      if (loading) {
+        btn.disabled = true;
+        btn.textContent = 'Chargement...';
+      } else {
+        btn.disabled = false;
+        btn.textContent = buttonId === 'btnLogin' ? 'Se connecter' : 'Créer mon compte';
+      }
+    }
+
+    showRegisterBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      loginForm.style.display = 'none';
+      registerForm.style.display = 'block';
+      errorMessage.style.display = 'none';
+    });
+
+    showLoginBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      registerForm.style.display = 'none';
+      loginForm.style.display = 'block';
+      errorMessage.style.display = 'none';
+    });
+
+    // Soumettre formulaire de connexion
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      setLoading('btnLogin', true);
+
+      const formData = new FormData(e.target);
+      const email = formData.get('email');
+      const password = formData.get('password');
+
+      try {
+        const result = await Auth.login(email, password);
+
+        if (result.success) {
+          window.location.href = '/app.html';
+        } else {
+          showError(result.error || 'Identifiants incorrects');
+          setLoading('btnLogin', false);
+        }
+      } catch (error) {
+        showError('Erreur de connexion. Vérifiez votre connexion internet.');
+        setLoading('btnLogin', false);
+      }
+    });
+
+    // Soumettre formulaire d'inscription
+    registerForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      setLoading('btnRegister', true);
+
+      const formData = new FormData(e.target);
+      const userData = {
+        full_name: formData.get('full_name'),
+        email: formData.get('email'),
+        password: formData.get('password'),
+        tenant_name: formData.get('shop_name')
+      };
+
+      try {
+        const result = await Auth.register(userData);
+
+        if (result.success) {
+          window.location.href = '/app.html';
+        } else {
+          showError(result.error || 'Erreur lors de l\'inscription');
+          setLoading('btnRegister', false);
+        }
+      } catch (error) {
+        showError('Erreur d\'inscription. Vérifiez votre connexion internet.');
+        setLoading('btnRegister', false);
+      }
+    });
+
+    // Redirection si déjà connecté
+    if (Auth.isAuthenticated()) {
+      window.location.href = '/app.html';
+    }
+  </script>
+</body>
+</html>

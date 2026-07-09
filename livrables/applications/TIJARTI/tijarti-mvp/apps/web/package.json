@@ -1,0 +1,23 @@
+{
+  "name": "tijarti-web",
+  "version": "1.0.0",
+  "description": "TIJARTI Web Frontend - Application de gestion boutique",
+  "scripts": {
+    "start": "npx live-server --port=3000 --cors --no-browser --ignore=node_modules",
+    "dev": "npx live-server --port=3000 --cors --open",
+    "serve": "npx http-server -p 3000 --cors"
+  },
+  "keywords": [
+    "tijarti",
+    "boutique",
+    "pos",
+    "inventory",
+    "mauritania"
+  ],
+  "author": "Cheikh",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2",
+    "http-server": "^14.1.1"
+  }
+}

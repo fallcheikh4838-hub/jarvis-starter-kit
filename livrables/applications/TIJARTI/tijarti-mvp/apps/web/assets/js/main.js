@@ -1,0 +1,115 @@
+// Point d'entrée principal de l'application
+
+document.addEventListener('DOMContentLoaded', async () => {
+  // Vérifier authentification
+  if (!Auth.isAuthenticated()) {
+    window.location.href = '/index.html';
+    return;
+  }
+
+  // Initialiser la détection online/offline
+  initOnlineDetection();
+
+  // Initialiser la navigation
+  initNavigation();
+
+  // Initialiser les quick actions
+  initQuickActions();
+
+  // Initialiser le bouton logout
+  initLogout();
+
+  // Charger le dashboard par défaut
+  await Dashboard.init();
+});
+
+function initOnlineDetection() {
+  if (!navigator.onLine) {
+    UI.showOfflineBanner();
+  }
+}
+
+function initNavigation() {
+  const navItems = document.querySelectorAll('.nav-item');
+
+  navItems.forEach(item => {
+    item.addEventListener('click', async () => {
+      const screenId = item.dataset.screen;
+
+      // Changer d'écran
+      UI.showScreen(screenId);
+
+      // Charger les données de l'écran
+      try {
+        switch (screenId) {
+          case 'screenAccueil':
+            await Dashboard.init();
+            break;
+
+          case 'screenProduits':
+            await Products.init();
+            break;
+
+          case 'screenClients':
+            await Customers.init();
+            break;
+
+          case 'screenStock':
+            await Inventory.init();
+            break;
+
+          case 'screenParametres':
+            // Pas de chargement nécessaire
+            break;
+        }
+      } catch (error) {
+        console.error('Erreur chargement écran:', error);
+        UI.showToast('Erreur lors du chargement', 'error');
+      }
+    });
+  });
+}
+
+function initQuickActions() {
+  const quickActions = document.querySelectorAll('.quick-action-btn');
+
+  quickActions.forEach(btn => {
+    const action = btn.dataset.action;
+
+    btn.addEventListener('click', () => {
+      switch (action) {
+        case 'new-sale':
+          // TODO: Ouvrir modale caisse/POS
+          UI.showToast('Fonctionnalité en développement: Nouvelle vente');
+          break;
+
+        case 'adjust-stock':
+          // Aller vers l'écran stock
+          UI.showScreen('screenStock');
+          Inventory.init();
+          break;
+
+        case 'new-customer':
+          // TODO: Ouvrir modale nouveau client
+          UI.showToast('Fonctionnalité en développement: Nouveau client');
+          break;
+
+        case 'reports':
+          UI.showToast('Fonctionnalité à venir: Rapports');
+          break;
+      }
+    });
+  });
+}
+
+function initLogout() {
+  const logoutBtn = document.getElementById('btnLogout');
+  if (logoutBtn) {
+    logoutBtn.addEventListener('click', async () => {
+      const confirm = window.confirm('Êtes-vous sûr de vouloir vous déconnecter ?');
+      if (confirm) {
+        await Auth.logout();
+      }
+    });
+  }
+}
