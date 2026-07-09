@@ -1,10 +1,13 @@
 // Point d'entrée principal de l'application
 
 document.addEventListener('DOMContentLoaded', async () => {
-  // Vérifier authentification
-  if (!Auth.isAuthenticated()) {
-    window.location.href = '/index.html';
-    return;
+  // En mode mock, pas besoin d'auth
+  if (typeof MOCK_MODE === 'undefined' || !MOCK_MODE) {
+    // Vérifier authentification seulement en mode API réel
+    if (!Auth.isAuthenticated()) {
+      window.location.href = '/index.html';
+      return;
+    }
   }
 
   // Initialiser la détection online/offline
