@@ -6,12 +6,27 @@ const Inventory = {
     this.currentSearch = searchQuery;
 
     try {
+      // Mode mock
+      if (typeof MOCK_MODE !== 'undefined' && MOCK_MODE) {
+        let stockItems = MOCK_DATA.stockLevels;
+
+        // Filtrer par recherche
+        if (searchQuery) {
+          stockItems = stockItems.filter(item =>
+            item.product_name.toLowerCase().includes(searchQuery.toLowerCase())
+          );
+        }
+
+        this.renderStock(stockItems);
+        return;
+      }
+
+      // Mode API réel
       const response = await api.get(`${CONFIG.ENDPOINTS.INVENTORY}/stock-levels`);
 
       if (response.success) {
         let stockItems = response.data;
 
-        // Filtrer par recherche si nécessaire
         if (searchQuery) {
           stockItems = stockItems.filter(item =>
             item.product_name.toLowerCase().includes(searchQuery.toLowerCase())

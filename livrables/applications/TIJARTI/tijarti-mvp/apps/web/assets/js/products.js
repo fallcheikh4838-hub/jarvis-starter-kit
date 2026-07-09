@@ -6,15 +6,29 @@ const Products = {
     this.currentSearch = searchQuery;
 
     try {
+      // Mode mock
+      if (typeof MOCK_MODE !== 'undefined' && MOCK_MODE) {
+        let products = MOCK_DATA.products;
+
+        // Filtrer par recherche
+        if (searchQuery) {
+          products = products.filter(p =>
+            p.name.toLowerCase().includes(searchQuery.toLowerCase())
+          );
+        }
+
+        this.renderProducts(products);
+        return;
+      }
+
+      // Mode API réel
       let response;
 
       if (searchQuery) {
-        // Recherche
         response = await api.get(`${CONFIG.ENDPOINTS.PRODUCTS}/search`, {
           q: searchQuery
         });
       } else {
-        // Liste complète
         response = await api.get(CONFIG.ENDPOINTS.PRODUCTS, {
           limit: CONFIG.PAGINATION.DEFAULT_PAGE_SIZE
         });

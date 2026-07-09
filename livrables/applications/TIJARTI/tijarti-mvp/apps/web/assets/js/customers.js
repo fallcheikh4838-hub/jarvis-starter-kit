@@ -6,15 +6,30 @@ const Customers = {
     this.currentSearch = searchQuery;
 
     try {
+      // Mode mock
+      if (typeof MOCK_MODE !== 'undefined' && MOCK_MODE) {
+        let customers = MOCK_DATA.customers;
+
+        // Filtrer par recherche
+        if (searchQuery) {
+          customers = customers.filter(c =>
+            c.full_name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            c.phone.includes(searchQuery)
+          );
+        }
+
+        this.renderCustomers(customers);
+        return;
+      }
+
+      // Mode API réel
       let response;
 
       if (searchQuery) {
-        // Recherche
         response = await api.get(`${CONFIG.ENDPOINTS.CUSTOMERS}/search`, {
           q: searchQuery
         });
       } else {
-        // Liste complète
         response = await api.get(CONFIG.ENDPOINTS.CUSTOMERS, {
           limit: CONFIG.PAGINATION.DEFAULT_PAGE_SIZE
         });
