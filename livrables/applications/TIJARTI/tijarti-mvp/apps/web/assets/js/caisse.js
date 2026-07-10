@@ -13,8 +13,21 @@ const Caisse = {
 
   async loadData() {
     try {
-      this.products = await API.get('/products') || [];
-      this.customers = await API.get('/customers') || [];
+      // Mode mock
+      if (typeof MOCK_MODE !== 'undefined' && MOCK_MODE) {
+        this.products = MOCK_DATA.products || [];
+        this.customers = MOCK_DATA.customers || [];
+      } else {
+        // Mode API réel
+        const productsResponse = await api.get(CONFIG.ENDPOINTS.PRODUCTS);
+        const customersResponse = await api.get(CONFIG.ENDPOINTS.CUSTOMERS);
+
+        this.products = productsResponse.success ? productsResponse.data : [];
+        this.customers = customersResponse.success ? customersResponse.data : [];
+      }
+
+      console.log('Produits chargés:', this.products.length);
+      console.log('Clients chargés:', this.customers.length);
 
       if (this.products.length === 0) {
         console.warn('Aucun produit chargé');
