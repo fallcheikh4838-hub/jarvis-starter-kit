@@ -192,16 +192,17 @@ const Caisse = {
   },
 
   showCustomerSelect() {
-    const customerList = this.customers.map(c =>
-      `<div class="square-customer-item" onclick="Caisse.selectCustomer(${c.id})">
-        <div class="square-customer-avatar">${c.name.charAt(0)}</div>
+    const customerList = this.customers.map(c => {
+      const customerName = c.name || c.full_name || 'Client';
+      return `<div class="square-customer-item" onclick="Caisse.selectCustomer(${c.id})">
+        <div class="square-customer-avatar">${customerName.charAt(0)}</div>
         <div class="square-customer-info">
-          <div class="square-customer-name">${c.name}</div>
+          <div class="square-customer-name">${customerName}</div>
           <div class="square-customer-phone">${c.phone || ''}</div>
         </div>
         ${c.credit_balance > 0 ? `<div class="square-customer-credit">${c.credit_balance.toLocaleString()} MRU</div>` : ''}
-      </div>`
-    ).join('');
+      </div>`;
+    }).join('');
 
     // Afficher une modale simple avec la liste des clients
     const modalHTML = `
@@ -241,12 +242,13 @@ const Caisse = {
     if (!customer) return;
 
     this.selectedCustomer = customer;
+    const customerName = customer.name || customer.full_name || 'Client';
     document.getElementById('caisseCustomerBadge').innerHTML = `
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
         <circle cx="12" cy="7" r="4"></circle>
       </svg>
-      <span>${customer.name}</span>
+      <span>${customerName}</span>
       ${customer.credit_balance > 0 ? `<span class="square-customer-credit-inline">${customer.credit_balance.toLocaleString()} MRU</span>` : ''}
       <button class="square-btn-change" onclick="Caisse.showCustomerSelect()">Changer</button>
     `;
