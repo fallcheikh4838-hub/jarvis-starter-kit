@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Propositions de Design - TIJARTI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 40px 20px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      color: white;
+      margin-bottom: 50px;
+    }
+
+    .header h1 {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .header p {
+      font-size: 18px;
+      opacity: 0.95;
+    }
+
+    .section {
+      margin-bottom: 60px;
+    }
+
+    .section-title {
+      color: white;
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .section-description {
+      color: white;
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 16px;
+      opacity: 0.9;
+      line-height: 1.6;
+    }
+
+    .design-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    .design-card {
+      background: white;
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+      position: relative;
+    }
+
+    .design-label {
+      position: absolute;
+      top: -15px;
+      left: 30px;
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      color: white;
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+    }
+
+    .design-card h3 {
+      font-size: 22px;
+      margin-bottom: 20px;
+      color: #111827;
+      padding-top: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .form-label .required {
+      color: #ef4444;
+    }
+
+    .form-label .info {
+      font-weight: 400;
+      color: #6b7280;
+      font-size: 13px;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid #e5e7eb;
+      border-radius: 10px;
+      font-size: 15px;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.2s;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .form-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px;
+      background: #f9fafb;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .checkbox-group:hover {
+      background: #f3f4f6;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+    }
+
+    .checkbox-group label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #374151;
+      cursor: pointer;
+    }
+
+    .info-box {
+      background: #dbeafe;
+      border-left: 4px solid #3b82f6;
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-top: 8px;
+    }
+
+    .info-box p {
+      font-size: 13px;
+      color: #1e40af;
+      line-height: 1.5;
+    }
+
+    .warning-box {
+      background: #fef3c7;
+      border-left: 4px solid #f59e0b;
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-top: 8px;
+      display: none;
+    }
+
+    .warning-box p {
+      font-size: 13px;
+      color: #92400e;
+      line-height: 1.5;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+      border-bottom: 2px solid #e5e7eb;
+    }
+
+    .tab {
+      padding: 12px 24px;
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: #6b7280;
+      font-weight: 500;
+      cursor: pointer;
+      font-size: 15px;
+      transition: all 0.2s;
+      margin-bottom: -2px;
+    }
+
+    .tab.active {
+      border-bottom-color: #3b82f6;
+      color: #3b82f6;
+      font-weight: 600;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 12px;
+      background: #f3f4f6;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #6b7280;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+
+    .tag.success {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .tag.warning {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .tag.danger {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      background: #f3f4f6;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .badge.primary {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .badge.success {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .summary-box {
+      background: #f9fafb;
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+
+    .summary-box h4 {
+      font-size: 16px;
+      margin-bottom: 14px;
+      color: #111827;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .summary-row:last-child {
+      border-bottom: none;
+      padding-top: 14px;
+      margin-top: 4px;
+      border-top: 2px solid #3b82f6;
+    }
+
+    .summary-row .label {
+      font-size: 14px;
+      color: #6b7280;
+    }
+
+    .summary-row .value {
+      font-size: 16px;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .summary-row:last-child .label {
+      font-size: 16px;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .summary-row:last-child .value {
+      font-size: 20px;
+      color: #3b82f6;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary {
+      background: #f3f4f6;
+      color: #374151;
+    }
+
+    .btn-secondary:hover {
+      background: #e5e7eb;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      color: white;
+      box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5);
+    }
+
+    .comparison-table {
+      background: white;
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+      overflow-x: auto;
+    }
+
+    .comparison-table table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .comparison-table th {
+      background: #f9fafb;
+      padding: 16px;
+      text-align: left;
+      font-weight: 600;
+      color: #111827;
+      border-bottom: 2px solid #e5e7eb;
+    }
+
+    .comparison-table td {
+      padding: 16px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .comparison-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .checkmark {
+      color: #10b981;
+      font-size: 20px;
+    }
+
+    .cross {
+      color: #ef4444;
+      font-size: 20px;
+    }
+
+    .credit-gauge {
+      margin: 20px 0;
+    }
+
+    .gauge-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .gauge-bar {
+      width: 100%;
+      height: 12px;
+      background: #e5e7eb;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .gauge-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #10b981, #059669);
+      border-radius: 10px;
+      transition: width 0.3s;
+    }
+
+    .gauge-info {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #6b7280;
+    }
+
+    @media (max-width: 768px) {
+      .design-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row, .form-row-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1>🎨 Propositions de Design Sophistiqués</h1>
+      <p>Formulaires Produits & Clients - Refonte TIJARTI MVP</p>
+    </div>
+
+    <!-- Section 1: Formulaire Produit Amélioré -->
+    <div class="section">
+      <h2 class="section-title">📦 Formulaire Produit - Avec Gestion Crédit Fournisseur</h2>
+      <p class="section-description">
+        Intégration complète de la gestion des crédits fournisseurs, conditions de paiement, et traçabilité des achats.
+        Reflète la réalité comptable avec support des fournisseurs multiples et historique des transactions.
+      </p>
+
+      <div class="design-grid">
+        <!-- Design 1: Formulaire Produit Complet -->
+        <div class="design-card">
+          <div class="design-label">Option 1 - Complet</div>
+          <h3>Nouveau Produit (Version Comptable)</h3>
+
+          <div class="tabs">
+            <button class="tab active" onclick="switchProductTab(1)">Informations de base</button>
+            <button class="tab" onclick="switchProductTab(2)">Achat & Fournisseur</button>
+            <button class="tab" onclick="switchProductTab(3)">Stock initial</button>
+          </div>
+
+          <!-- Onglet 1: Informations de base -->
+          <div id="productTab1" class="tab-content">
+            <div class="form-group">
+              <label class="form-label">
+                Nom du produit <span class="required">*</span>
+              </label>
+              <input type="text" class="form-input" placeholder="Ex: Pain complet" id="productName" value="Pain complet">
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Catégorie</label>
+                <select class="form-select">
+                  <option value="">Sélectionner</option>
+                  <option>Épicerie</option>
+                  <option selected>Boulangerie</option>
+                  <option>Boissons</option>
+                  <option>Hygiène</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Unité de mesure</label>
+                <select class="form-select">
+                  <option selected>Unité</option>
+                  <option>Kilogramme (kg)</option>
+                  <option>Litre</option>
+                  <option>Boîte</option>
+                  <option>Sachet</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">
+                  Prix de vente (MRU) <span class="required">*</span>
+                </label>
+                <input type="number" class="form-input" placeholder="0" id="sellingPrice" value="25">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">
+                  Code-barre / SKU
+                  <span class="info">(optionnel)</span>
+                </label>
+                <input type="text" class="form-input" placeholder="Ex: 123456789">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Description</label>
+              <textarea class="form-textarea" placeholder="Description détaillée du produit...">Pain traditionnel complet, fabriqué quotidiennement</textarea>
+            </div>
+          </div>
+
+          <!-- Onglet 2: Achat & Fournisseur -->
+          <div id="productTab2" class="tab-content" style="display: none;">
+            <div class="form-group">
+              <label class="form-label">
+                Fournisseur principal
+              </label>
+              <select class="form-select">
+                <option value="">Aucun fournisseur</option>
+                <option selected>Boulangerie Al Baraka</option>
+                <option>Grossiste Mauritanien</option>
+                <option>Importateur Sénégalais</option>
+                <option>+ Ajouter un nouveau fournisseur</option>
+              </select>
+            </div>
+
+            <div class="info-box">
+              <p><strong>💡 Pourquoi un fournisseur ?</strong> Permet de suivre vos dettes fournisseurs et d'automatiser la comptabilité des achats à crédit.</p>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">
+                  Prix d'achat unitaire (MRU)
+                </label>
+                <input type="number" class="form-input" placeholder="0" id="costPrice" value="15">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">
+                  Marge bénéficiaire
+                  <span class="info">(calculée auto)</span>
+                </label>
+                <input type="text" class="form-input" id="marginDisplay" value="10 MRU (66%)" disabled style="background: #d1fae5; color: #065f46; font-weight: 600;">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="checkbox-group">
+                <input type="checkbox" id="creditPurchase" checked>
+                <label for="creditPurchase">Cet achat sera effectué à crédit</label>
+              </div>
+            </div>
+
+            <div class="form-group" id="creditTerms">
+              <label class="form-label">
+                Conditions de crédit fournisseur
+              </label>
+              <select class="form-select">
+                <option>Paiement comptant</option>
+                <option>Net 7 jours</option>
+                <option>Net 15 jours</option>
+                <option selected>Net 30 jours</option>
+                <option>Net 45 jours</option>
+                <option>Net 60 jours</option>
+              </select>
+            </div>
+
+            <div class="warning-box" id="creditWarning" style="display: block;">
+              <p><strong>⚠️ Crédit fournisseur activé</strong><br>
+              Le montant de l'achat sera ajouté à votre dette envers ce fournisseur. La date d'échéance sera calculée automatiquement selon les conditions choisies.</p>
+            </div>
+          </div>
+
+          <!-- Onglet 3: Stock Initial -->
+          <div id="productTab3" class="tab-content" style="display: none;">
+            <div class="form-group">
+              <label class="form-label">
+                Quantité en stock initial
+              </label>
+              <input type="number" class="form-input" placeholder="0" id="stockQuantity" value="50">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">
+                Seuil d'alerte stock bas
+              </label>
+              <input type="number" class="form-input" placeholder="10" value="10">
+            </div>
+
+            <div class="info-box">
+              <p>Vous recevrez une alerte lorsque le stock descend en dessous de cette quantité.</p>
+            </div>
+
+            <div class="summary-box">
+              <h4>📊 Récapitulatif de la transaction</h4>
+              <div class="summary-row">
+                <span class="label">Produit</span>
+                <span class="value" id="summaryProduct">Pain complet</span>
+              </div>
+              <div class="summary-row">
+                <span class="label">Quantité achetée</span>
+                <span class="value" id="summaryQuantity">50 unités</span>
+              </div>
+              <div class="summary-row">
+                <span class="label">Prix d'achat unitaire</span>
+                <span class="value" id="summaryCost">15 MRU</span>
+              </div>
+              <div class="summary-row">
+                <span class="label">Prix de vente unitaire</span>
+                <span class="value" id="summarySelling">25 MRU</span>
+              </div>
+              <div class="summary-row">
+                <span class="label">Marge unitaire</span>
+                <span class="value"><span class="tag success">+10 MRU (66%)</span></span>
+              </div>
+              <div class="summary-row">
+                <span class="label">Total de l'achat</span>
+                <span class="value" id="summaryTotal">750 MRU</span>
+              </div>
+              <div class="summary-row">
+                <span class="label">Mode de paiement</span>
+                <span class="value"><span class="tag warning">À crédit (Net 30 jours)</span></span>
+              </div>
+              <div class="summary-row">
+                <span class="label">Fournisseur</span>
+                <span class="value">Boulangerie Al Baraka</span>
+              </div>
+              <div class="summary-row">
+                <span class="label">Dette fournisseur après achat</span>
+                <span class="value">750 MRU</span>
+              </div>
+            </div>
+
+            <div class="btn-group">
+              <button class="btn btn-secondary">Annuler</button>
+              <button class="btn btn-primary">Enregistrer le produit</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Design 2: Version simplifiée avec expansion -->
+        <div class="design-card">
+          <div class="design-label">Option 2 - Progressif (Recommandé)</div>
+          <h3>Formulaire Progressif</h3>
+
+          <div class="form-group">
+            <label class="form-label">
+              Nom du produit <span class="required">*</span>
+            </label>
+            <input type="text" class="form-input" placeholder="Ex: Pain complet">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Catégorie</label>
+              <select class="form-select">
+                <option value="">Sélectionner</option>
+                <option>Épicerie</option>
+                <option>Boulangerie</option>
+                <option>Boissons</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Unité</label>
+              <select class="form-select">
+                <option>Unité</option>
+                <option>Kilogramme</option>
+                <option>Litre</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">
+                Prix de vente (MRU) <span class="required">*</span>
+              </label>
+              <input type="number" class="form-input" placeholder="0">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">
+                Stock initial
+              </label>
+              <input type="number" class="form-input" placeholder="0">
+            </div>
+          </div>
+
+          <!-- Section extensible -->
+          <div style="border-top: 2px dashed #e5e7eb; margin: 24px 0; padding-top: 20px;">
+            <div style="text-align: center; margin-bottom: 16px;">
+              <button id="toggleAdvanced" style="background: none; border: 2px solid #3b82f6; color: #3b82f6; padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 14px;" onclick="toggleAdvancedSection()">
+                ➕ Ajouter info. d'achat & fournisseur (optionnel)
+              </button>
+            </div>
+
+            <div id="advancedSection" style="display: none;">
+              <div class="form-group">
+                <label class="form-label">Fournisseur principal</label>
+                <select class="form-select">
+                  <option value="">Aucun fournisseur</option>
+                  <option>Boulangerie Al Baraka</option>
+                  <option>Grossiste Mauritanien</option>
+                  <option>+ Ajouter un nouveau fournisseur</option>
+                </select>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Prix d'achat unitaire (MRU)</label>
+                  <input type="number" class="form-input" placeholder="0">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Conditions de paiement</label>
+                  <select class="form-select">
+                    <option>Paiement comptant</option>
+                    <option>Net 7 jours</option>
+                    <option>Net 15 jours</option>
+                    <option>Net 30 jours</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="checkbox-group">
+                  <input type="checkbox" id="creditPurchase2">
+                  <label for="creditPurchase2">Achat à crédit</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-box" id="advancedInfo">
+              <p><strong>💡 Conseil :</strong> Renseignez les informations d'achat et fournisseur pour suivre vos crédits fournisseurs et automatiser votre comptabilité. Vous pouvez les ajouter maintenant ou plus tard.</p>
+            </div>
+          </div>
+
+          <div class="btn-group">
+            <button class="btn btn-secondary">Annuler</button>
+            <button class="btn btn-primary">Enregistrer le produit</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 2: Formulaire Client Amélioré -->
+    <div class="section">
+      <h2 class="section-title">👤 Formulaire Client - Gestion Complète</h2>
+      <p class="section-description">
+        Formulaire client sophistiqué avec gestion de crédit, historique, documents, et alertes automatiques.
+        Adapté aux réalités du commerce mauritanien avec suivi rigoureux des créances.
+      </p>
+
+      <div class="design-grid">
+        <!-- Design Client 1 -->
+        <div class="design-card">
+          <div class="design-label">Client - Option 1</div>
+          <h3>Nouveau Client (Complet)</h3>
+
+          <div class="form-group">
+            <label class="form-label">
+              Nom complet <span class="required">*</span>
+            </label>
+            <input type="text" class="form-input" placeholder="Ex: Fatou Diop">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">
+                Téléphone <span class="required">*</span>
+              </label>
+              <input type="tel" class="form-input" placeholder="+222 XX XX XX XX">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">
+                Type de client
+              </label>
+              <select class="form-select">
+                <option>Particulier</option>
+                <option>Professionnel</option>
+                <option>Revendeur</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              Email (optionnel)
+            </label>
+            <input type="email" class="form-input" placeholder="email@exemple.com">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              Adresse complète
+            </label>
+            <textarea class="form-textarea" placeholder="Quartier, rue, ville..."></textarea>
+          </div>
+
+          <div style="border-top: 2px solid #e5e7eb; margin: 24px 0; padding-top: 24px;">
+            <h4 style="font-size: 16px; font-weight: 600; color: #111827; margin-bottom: 16px;">
+              💳 Gestion du crédit
+            </h4>
+
+            <div class="form-group">
+              <div class="checkbox-group">
+                <input type="checkbox" id="allowCredit">
+                <label for="allowCredit">Autoriser ce client à acheter à crédit</label>
+              </div>
+            </div>
+
+            <div id="creditSection" style="display: none;">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">
+                    Limite de crédit (MRU)
+                  </label>
+                  <input type="number" class="form-input" placeholder="0">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">
+                    Délai de paiement
+                  </label>
+                  <select class="form-select">
+                    <option>7 jours</option>
+                    <option>15 jours</option>
+                    <option>30 jours</option>
+                    <option>45 jours</option>
+                    <option>60 jours</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="warning-box" id="creditWarning2">
+                <p><strong>⚠️ Limite de crédit</strong><br>
+                Le client ne pourra pas acheter à crédit si sa dette dépasse cette limite. Des alertes automatiques seront envoyées à l'approche de la limite.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              Notes internes
+            </label>
+            <textarea class="form-textarea" placeholder="Informations complémentaires, remarques..."></textarea>
+          </div>
+
+          <div class="btn-group">
+            <button class="btn btn-secondary">Annuler</button>
+            <button class="btn btn-primary">Créer le client</button>
+          </div>
+        </div>
+
+        <!-- Design Client 2: Avec badges et indicateurs -->
+        <div class="design-card">
+          <div class="design-label">Client - Option 2 (Recommandé)</div>
+          <h3>Fiche Client Visuelle</h3>
+
+          <div class="form-group">
+            <label class="form-label">
+              Nom complet <span class="required">*</span>
+            </label>
+            <input type="text" class="form-input" placeholder="Ex: Fatou Diop" value="Fatou Diop">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">
+                Téléphone <span class="required">*</span>
+              </label>
+              <input type="tel" class="form-input" placeholder="+222 XX XX XX XX" value="+222 45 67 89 12">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">
+                Type de client
+              </label>
+              <select class="form-select">
+                <option selected>Particulier</option>
+                <option>Professionnel</option>
+                <option>Revendeur</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="background: #f9fafb; border-radius: 10px; padding: 20px; margin: 20px 0;">
+            <h4 style="font-size: 15px; font-weight: 600; color: #111827; margin-bottom: 12px;">
+              Statut actuel
+            </h4>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <span class="badge success">
+                <span style="font-size: 18px;">✓</span>
+                Client fiable
+              </span>
+              <span class="badge primary">
+                <span style="font-size: 18px;">💳</span>
+                Crédit activé
+              </span>
+              <span class="badge">
+                <span style="font-size: 18px;">📊</span>
+                15 achats
+              </span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">
+                Limite de crédit (MRU)
+              </label>
+              <input type="number" class="form-input" placeholder="0" value="5000">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">
+                Dette actuelle
+                <span class="info">(calculée auto)</span>
+              </label>
+              <input type="text" class="form-input" value="1,250 MRU (25%)" disabled style="background: #d1fae5; color: #065f46; font-weight: 600;">
+            </div>
+          </div>
+
+          <!-- Jauge visuelle de crédit -->
+          <div class="credit-gauge">
+            <div class="gauge-header">
+              <span style="font-size: 13px; font-weight: 600; color: #374151;">Utilisation du crédit</span>
+              <span style="font-size: 13px; font-weight: 600; color: #065f46;">25% utilisé</span>
+            </div>
+            <div class="gauge-bar">
+              <div class="gauge-fill" style="width: 25%;"></div>
+            </div>
+            <div class="gauge-info">
+              1,250 MRU utilisés sur 5,000 MRU autorisés
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">
+                Délai de paiement
+              </label>
+              <select class="form-select">
+                <option>7 jours</option>
+                <option>15 jours</option>
+                <option selected>30 jours</option>
+                <option>45 jours</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">
+                Seuil d'alerte (%)
+              </label>
+              <input type="number" class="form-input" placeholder="80" value="80">
+            </div>
+          </div>
+
+          <div class="info-box">
+            <p><strong>🔔 Alertes automatiques :</strong> Vous serez notifié lorsque le client atteint 80% de sa limite de crédit, et lorsqu'une échéance de paiement approche.</p>
+          </div>
+
+          <div class="btn-group">
+            <button class="btn btn-secondary">Annuler</button>
+            <button class="btn btn-primary">Enregistrer les modifications</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 3: Tableau Comparatif -->
+    <div class="section">
+      <h2 class="section-title">📊 Tableau Comparatif des Options</h2>
+
+      <div class="comparison-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Fonctionnalité</th>
+              <th>Version Actuelle</th>
+              <th>Option 1 (Complet)</th>
+              <th>Option 2 (Progressif)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Gestion crédit fournisseur</strong></td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="checkmark">✓</span></td>
+              <td><span class="checkmark">✓</span> (optionnel)</td>
+            </tr>
+            <tr>
+              <td><strong>Conditions de paiement</strong></td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="checkmark">✓</span></td>
+              <td><span class="checkmark">✓</span></td>
+            </tr>
+            <tr>
+              <td><strong>Calcul marge automatique</strong></td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="checkmark">✓</span></td>
+              <td><span class="checkmark">✓</span></td>
+            </tr>
+            <tr>
+              <td><strong>Gestion fournisseurs</strong></td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="checkmark">✓</span></td>
+              <td><span class="checkmark">✓</span></td>
+            </tr>
+            <tr>
+              <td><strong>Récapitulatif transaction</strong></td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="checkmark">✓</span></td>
+              <td><span class="cross">✗</span></td>
+            </tr>
+            <tr>
+              <td><strong>Simplicité d'utilisation</strong></td>
+              <td><span class="tag">Basique</span></td>
+              <td><span class="tag warning">Complexe</span></td>
+              <td><span class="tag success">Équilibré</span></td>
+            </tr>
+            <tr>
+              <td><strong>Complet pour comptabilité</strong></td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="checkmark">✓</span></td>
+              <td><span class="checkmark">✓</span></td>
+            </tr>
+            <tr>
+              <td><strong>Adapté débutants</strong></td>
+              <td><span class="checkmark">✓</span></td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="checkmark">✓</span></td>
+            </tr>
+            <tr>
+              <td><strong>Alertes intelligentes</strong></td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="checkmark">✓</span></td>
+              <td><span class="checkmark">✓</span></td>
+            </tr>
+            <tr>
+              <td><strong>Design moderne</strong></td>
+              <td><span class="tag">Correct</span></td>
+              <td><span class="tag success">Excellent</span></td>
+              <td><span class="tag success">Excellent</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div style="text-align: center; color: white; margin-top: 60px; padding-bottom: 40px;">
+      <h3 style="font-size: 24px; margin-bottom: 16px;">🎯 Ma Recommandation</h3>
+      <p style="font-size: 16px; line-height: 1.6; max-width: 800px; margin: 0 auto; opacity: 0.95;">
+        <strong>Option 2 (Progressif)</strong> est le meilleur compromis. Elle offre toutes les fonctionnalités avancées
+        (crédit fournisseur, conditions de paiement, etc.) tout en restant accessible. Les utilisateurs débutants peuvent
+        utiliser le formulaire basique, tandis que les utilisateurs avancés peuvent déployer les options avancées selon leurs besoins.
+        <br><br>
+        <span class="badge" style="background: white; color: #667eea; font-size: 14px; margin-top: 12px; display: inline-flex;">
+          💡 Design moderne + Fonctionnalités complètes + Expérience utilisateur optimale
+        </span>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // Switch product tabs
+    function switchProductTab(tabNum) {
+      document.querySelectorAll('.tab').forEach((tab, index) => {
+        tab.classList.toggle('active', index + 1 === tabNum);
+      });
+
+      for (let i = 1; i <= 3; i++) {
+        const content = document.getElementById(`productTab${i}`);
+        if (content) {
+          content.style.display = i === tabNum ? 'block' : 'none';
+        }
+      }
+    }
+
+    // Toggle advanced section
+    function toggleAdvancedSection() {
+      const section = document.getElementById('advancedSection');
+      const info = document.getElementById('advancedInfo');
+      const btn = document.getElementById('toggleAdvanced');
+
+      if (section.style.display === 'none') {
+        section.style.display = 'block';
+        info.style.display = 'none';
+        btn.textContent = '➖ Masquer info. d\'achat & fournisseur';
+      } else {
+        section.style.display = 'none';
+        info.style.display = 'block';
+        btn.textContent = '➕ Ajouter info. d\'achat & fournisseur (optionnel)';
+      }
+    }
+
+    // Credit purchase checkbox
+    document.getElementById('creditPurchase')?.addEventListener('change', function(e) {
+      document.getElementById('creditTerms').style.display = e.target.checked ? 'block' : 'none';
+      document.getElementById('creditWarning').style.display = e.target.checked ? 'block' : 'none';
+    });
+
+    // Allow credit checkbox
+    document.getElementById('allowCredit')?.addEventListener('change', function(e) {
+      document.getElementById('creditSection').style.display = e.target.checked ? 'block' : 'none';
+      document.getElementById('creditWarning2').style.display = e.target.checked ? 'block' : 'none';
+    });
+
+    // Calculate margin
+    function updateMargin() {
+      const selling = parseFloat(document.getElementById('sellingPrice')?.value) || 0;
+      const cost = parseFloat(document.getElementById('costPrice')?.value) || 0;
+      const margin = selling - cost;
+      const marginPercent = cost > 0 ? ((margin / cost) * 100).toFixed(0) : 0;
+
+      const display = document.getElementById('marginDisplay');
+      if (display) {
+        display.value = `${margin} MRU (${marginPercent}%)`;
+      }
+    }
+
+    // Update summary
+    function updateSummary() {
+      const productName = document.getElementById('productName')?.value || 'Pain complet';
+      const stockQty = parseFloat(document.getElementById('stockQuantity')?.value) || 50;
+      const costPrice = parseFloat(document.getElementById('costPrice')?.value) || 15;
+      const sellingPrice = parseFloat(document.getElementById('sellingPrice')?.value) || 25;
+      const totalCost = stockQty * costPrice;
+
+      document.getElementById('summaryProduct').textContent = productName;
+      document.getElementById('summaryQuantity').textContent = `${stockQty} unités`;
+      document.getElementById('summaryCost').textContent = `${costPrice} MRU`;
+      document.getElementById('summarySelling').textContent = `${sellingPrice} MRU`;
+      document.getElementById('summaryTotal').textContent = `${totalCost} MRU`;
+    }
+
+    // Event listeners
+    document.getElementById('sellingPrice')?.addEventListener('input', updateMargin);
+    document.getElementById('costPrice')?.addEventListener('input', () => {
+      updateMargin();
+      updateSummary();
+    });
+    document.getElementById('stockQuantity')?.addEventListener('input', updateSummary);
+    document.getElementById('productName')?.addEventListener('input', updateSummary);
+
+    // Initial calculations
+    updateMargin();
+    updateSummary();
+  </script>
+</body>
+</html>

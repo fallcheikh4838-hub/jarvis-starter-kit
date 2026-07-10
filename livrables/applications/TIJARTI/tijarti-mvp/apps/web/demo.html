@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TIJARTI — Accès Direct Démo</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 32px;
+      color: #1a202c;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      color: #718096;
+      font-size: 16px;
+      margin-bottom: 32px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 16px 32px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 18px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
+    }
+
+    .info {
+      margin-top: 32px;
+      padding: 16px;
+      background: #f7fafc;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #4a5568;
+    }
+
+    .info strong {
+      color: #2d3748;
+    }
+
+    .loading {
+      margin-top: 20px;
+      color: #718096;
+      font-size: 14px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid #e2e8f0;
+      border-top-color: #667eea;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🚀 TIJARTI</h1>
+    <p class="subtitle">Mode Démo - Accès Direct</p>
+
+    <a href="#" class="btn" id="startBtn">Démarrer l'Application</a>
+
+    <div class="info">
+      <strong>Mode Démo Activé</strong><br>
+      Aucune connexion requise<br>
+      Données de démonstration préchargées<br>
+      <br>
+      8 produits • 6 clients • 5 ventes
+    </div>
+
+    <div class="loading" id="loading" style="display: none;">
+      <span class="spinner"></span>
+      Préparation de l'application...
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('startBtn').addEventListener('click', function(e) {
+      e.preventDefault();
+
+      // Afficher le loading
+      document.getElementById('loading').style.display = 'block';
+
+      // Créer les tokens factices dans localStorage
+      localStorage.setItem('tijarti_access_token', 'demo-token-' + Date.now());
+      localStorage.setItem('tijarti_tenant_id', 'demo-tenant-1');
+      localStorage.setItem('tijarti_user', JSON.stringify({
+        id: 1,
+        email: 'demo@tijarti.com',
+        full_name: 'Utilisateur Démo'
+      }));
+
+      console.log('🎭 Mode démo : Authentification factice créée');
+      console.log('✅ Tokens stockés dans localStorage');
+      console.log('🚀 Redirection vers l\'application...');
+
+      // Redirection après un petit délai pour l'effet visuel
+      setTimeout(function() {
+        window.location.href = '/app.html';
+      }, 800);
+    });
+
+    // Message dans la console
+    console.log('%c🎭 TIJARTI - MODE DÉMO', 'background: #667eea; color: white; font-size: 16px; padding: 8px 16px; border-radius: 4px; font-weight: bold;');
+    console.log('%cℹ️ Cette page crée automatiquement les tokens nécessaires', 'color: #667eea; font-size: 12px;');
+    console.log('%c✅ Aucune inscription requise', 'color: #48bb78; font-size: 12px; font-weight: bold;');
+  </script>
+</body>
+</html>

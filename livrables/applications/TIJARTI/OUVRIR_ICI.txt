@@ -1,0 +1,42 @@
+========================================
+     TIJARTI - ACCÈS SANS SÉCURITÉ
+========================================
+
+OUVRIR CETTE URL DANS TON NAVIGATEUR :
+
+    http://localhost:3000/demo.html
+
+
+PUIS :
+
+    1. Cliquer sur le bouton bleu
+    2. Attendre 1 seconde
+    3. L'application s'ouvre !
+
+
+AUCUNE INSCRIPTION NÉCESSAIRE
+AUCUN MOT DE PASSE
+AUCUNE SÉCURITÉ
+
+
+========================================
+
+Si ça ne marche pas :
+
+    1. Appuyer sur F12
+    2. Aller dans "Console"
+    3. Copier ce code :
+
+localStorage.setItem('tijarti_access_token', 'demo-token-' + Date.now());
+localStorage.setItem('tijarti_tenant_id', 'demo-tenant-1');
+localStorage.setItem('tijarti_user', '{"id":1,"email":"demo@tijarti.com","full_name":"Utilisateur Démo"}');
+window.location.href = '/app.html';
+
+    4. Appuyer sur Entrée
+
+
+========================================
+
+AIDE : Lire ACCES_SIMPLIFIE.md
+
+========================================

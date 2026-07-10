@@ -7,6 +7,54 @@
 
 ---
 
+## 2026-07-10
+
+### Tests Complets de TIJARTI MVP + Accès Direct Sans Inscription
+- **Contexte:** Session de tests techniques approfondie sur l'application TIJARTI MVP (application de gestion boutique)
+- **Travail effectué:** Analyse complète du code source (~3000 lignes), validation de la logique métier de 11 modules JavaScript, vérification des données mock, test des scénarios utilisateur (logique)
+- **Documents créés:**
+  - `TESTS_MANUELS.md` (320 lignes) - Guide détaillé pour tests dans navigateur avec checklist complète
+  - `RAPPORT_TESTS_TECHNIQUES.md` (850 lignes) - Analyse technique exhaustive avec validation logique métier
+  - `PROCHAINES_ETAPES.md` (500 lignes) - Roadmap priorisée avec instructions détaillées
+  - `RESUME_SESSION_TESTS.md` (280 lignes) - Vue d'ensemble rapide de la session
+- **Résultats:** Application techniquement solide, 0 bugs bloquants, 4 bugs mineurs identifiés, mode démo fonctionnel
+- **État actuel:** Prêt pour tests manuels dans navigateur. Backend non testé (Docker/PostgreSQL non disponibles sur machine)
+- **Prochaines étapes immédiates:**
+  1. Tests manuels dans navigateur (30-45 min)
+  2. Installer Docker Desktop et démarrer backend API (1-2h)
+  3. Tester avec backend réel (MOCK_MODE=false)
+  4. Corriger 4 bugs mineurs identifiés
+  5. Ajouter tests automatisés Playwright (4-6h)
+- **Modules TIJARTI vérifiés:**
+  - ✅ Authentification (JWT, login/register/logout)
+  - ✅ Dashboard (KPIs: CA 45k MRU, 12 ventes, crédit 8.5k, 3 alertes stock)
+  - ✅ Produits (8 produits mock, recherche temps réel, CRUD)
+  - ✅ Clients (6 clients mock, badges crédit colorés selon limite)
+  - ✅ Caisse/POS (panier, calcul total, validation crédit, 3 modes paiement)
+  - ✅ Stock/Inventaire (8 lignes, valeur totale 253k MRU, alertes automatiques)
+  - ✅ Navigation entre écrans (6 écrans fonctionnels)
+- **Bugs identifiés (tous mineurs):**
+  1. Gestion erreur API si backend down
+  2. Pagination manquante (>100 produits)
+  3. Bouton "Encaisser" actif même panier vide
+  4. Message d'erreur disparaît trop vite (5s)
+- **Points forts TIJARTI:**
+  - Architecture modulaire et maintenable
+  - Mode mock bien implémenté pour dev sans backend
+  - Données réalistes (contexte africain, MRU, noms locaux)
+  - Logique métier correcte (calculs, validations crédit)
+  - Interface complète (11 modules JS, ~2600 lignes)
+- **Relevance pour mémoire M2:** Projet démontre application pratique concepts audit/contrôle gestion (suivi stock, crédit, rapports), peut servir d'exemple "Outils numériques d'audit" dans section méthodologie
+- **Modification accès direct (après session tests):**
+  - 2 fichiers modifiés : `index.html` et `main.js`
+  - Redirection automatique vers application en mode démo (bypass inscription)
+  - Création automatique tokens factices dans localStorage
+  - 3 nouveaux documents créés : `ACCES_DIRECT_DEMO.md`, `GUIDE_RAPIDE.md`, `SESSION_COMPLETE.md`
+  - Total final : 8 documents (~3080 lignes) + 2 fichiers modifiés
+  - Résultat : Accès direct à http://localhost:3000 sans inscription, application charge immédiatement avec données mock
+
+---
+
 ## 2026-06-24
 
 ### Veille stratégique audit & IA - Insights majeurs

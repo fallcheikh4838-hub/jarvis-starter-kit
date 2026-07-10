@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Démo Formulaires - TIJARTI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8fafc;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+      padding: 20px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      background: white;
+      padding: 4px;
+      border-radius: 10px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .tab {
+      flex: 1;
+      padding: 12px;
+      background: none;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 500;
+      color: #64748b;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab.active {
+      background: #3b82f6;
+      color: white;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .success-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      background: #d1fae5;
+      color: #065f46;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-left: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>✅ Formulaires Modifiés - Vérification</h1>
+      <p style="color: #64748b; margin-top: 8px;">Voici les nouveaux formulaires que j'ai créés pour toi</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('produit')">📦 Formulaire Produit</button>
+      <button class="tab" onclick="showTab('client')">👤 Formulaire Client</button>
+    </div>
+
+    <!-- FORMULAIRE PRODUIT -->
+    <div id="tabProduit" class="tab-content active">
+      <div style="background: white; border-radius: 16px; padding: 30px; margin-bottom: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.15);">
+        <h3 style="margin: 0 0 20px 0; font-size: 22px; font-weight: 700; color: #111827;">
+          Nouveau Produit <span class="success-badge">✓ Modifié</span>
+        </h3>
+
+        <div style="display: grid; gap: 20px;">
+          <div>
+            <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">
+              Nom du produit <span style="color: #ef4444;">*</span>
+            </label>
+            <input type="text" id="productName" placeholder="Ex: Pain complet"
+              style="width: 100%; padding: 14px 16px; border: 2px solid #e5e7eb; border-radius: 10px; font-size: 15px; font-family: 'Inter', sans-serif; transition: all 0.2s;"
+              onfocus="this.style.borderColor='#3b82f6'; this.style.boxShadow='0 0 0 3px rgba(59, 130, 246, 0.1)'"
+              onblur="this.style.borderColor='#e5e7eb'; this.style.boxShadow='none'" />
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div>
+              <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">Catégorie</label>
+              <select style="width: 100%; padding: 14px 16px; border: 2px solid #e5e7eb; border-radius: 10px; font-size: 15px; font-family: 'Inter', sans-serif;">
+                <option>Sélectionner</option>
+                <option>Épicerie</option>
+                <option>Boulangerie</option>
+                <option>Boissons</option>
+              </select>
+            </div>
+
+            <div>
+              <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">Unité</label>
+              <select style="width: 100%; padding: 14px 16px; border: 2px solid #e5e7eb; border-radius: 10px; font-size: 15px; font-family: 'Inter', sans-serif;">
+                <option>Unité</option>
+                <option>Kilogramme (kg)</option>
+                <option>Litre</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div>
+              <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">
+                Prix de vente (MRU) <span style="color: #ef4444;">*</span>
+              </label>
+              <input type="number" id="sellingPrice" placeholder="0" value="25"
+                style="width: 100%; padding: 14px 16px; border: 2px solid #e5e7eb; border-radius: 10px; font-size: 15px; font-family: 'Inter', sans-serif;"
+                oninput="calculateMargin()" />
+            </div>
+
+            <div>
+              <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">Stock initial</label>
+              <input type="number" placeholder="0" value="50"
+                style="width: 100%; padding: 14px 16px; border: 2px solid #e5e7eb; border-radius: 10px; font-size: 15px; font-family: 'Inter', sans-serif;" />
+            </div>
+          </div>
+
+          <!-- Section extensible -->
+          <div style="border-top: 2px dashed #e5e7eb; margin: 24px 0; padding-top: 20px;">
+            <div style="text-align: center; margin-bottom: 16px;">
+              <button id="toggleBtn" onclick="toggleAdvanced()" type="button"
+                style="background: none; border: 2px solid #3b82f6; color: #3b82f6; padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 14px; transition: all 0.2s;"
+                onmouseover="this.style.background='#3b82f6'; this.style.color='white'"
+                onmouseout="this.style.background='none'; this.style.color='#3b82f6'">
+                ➕ Ajouter info. d'achat & fournisseur (optionnel)
+              </button>
+            </div>
+
+            <div id="advancedSection" style="display: none;">
+              <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">Fournisseur principal</label>
+                <select style="width: 100%; padding: 14px 16px; border: 2px solid #e5e7eb; border-radius: 10px; font-size: 15px; font-family: 'Inter', sans-serif;">
+                  <option>Aucun fournisseur</option>
+                  <option>Boulangerie Al Baraka</option>
+                  <option>Grossiste Mauritanien</option>
+                  <option>Importateur Sénégalais</option>
+                </select>
+              </div>
+
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px;">
+                <div>
+                  <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">Prix d'achat unitaire (MRU)</label>
+                  <input type="number" id="costPrice" placeholder="0" value="15"
+                    style="width: 100%; padding: 14px 16px; border: 2px solid #e5e7eb; border-radius: 10px; font-size: 15px; font-family: 'Inter', sans-serif;"
+                    oninput="calculateMargin()" />
+                </div>
+
+                <div>
+                  <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">
+                    Marge <span style="font-weight: 400; color: #6b7280; font-size: 13px;">(calculée auto)</span>
+                  </label>
+                  <input type="text" id="marginDisplay" placeholder="0 MRU (0%)" value="10 MRU (66%)" disabled
+                    style="width: 100%; padding: 14px 16px; border: 2px solid #e5e7eb; border-radius: 10px; font-size: 15px; font-family: 'Inter', sans-serif; background: #d1fae5; color: #065f46; font-weight: 600;" />
+                </div>
+              </div>
+
+              <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">Conditions de paiement</label>
+                <select style="width: 100%; padding: 14px 16px; border: 2px solid #e5e7eb; border-radius: 10px; font-size: 15px; font-family: 'Inter', sans-serif;">
+                  <option>Paiement comptant</option>
+                  <option>Net 7 jours</option>
+                  <option>Net 15 jours</option>
+                  <option selected>Net 30 jours</option>
+                  <option>Net 45 jours</option>
+                </select>
+              </div>
+
+              <div style="display: flex; align-items: center; gap: 10px; padding: 14px; background: #f9fafb; border-radius: 10px;">
+                <input type="checkbox" style="width: 20px; height: 20px; cursor: pointer;">
+                <label style="font-size: 14px; font-weight: 500; color: #374151;">Achat à crédit</label>
+              </div>
+            </div>
+
+            <div id="advancedInfo" style="background: #dbeafe; border-left: 4px solid #3b82f6; padding: 14px 16px; border-radius: 8px; margin-top: 8px;">
+              <p style="font-size: 13px; color: #1e40af; line-height: 1.5; margin: 0;">
+                <strong>💡 Conseil :</strong> Renseignez les informations d'achat et fournisseur pour suivre vos crédits fournisseurs et automatiser votre comptabilité.
+              </p>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 12px; margin-top: 8px;">
+            <button type="button"
+              style="flex: 1; padding: 14px; background: #f3f4f6; color: #374151; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer;">
+              Annuler
+            </button>
+            <button type="button"
+              style="flex: 1; padding: 14px; background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); color: white; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);">
+              Enregistrer le produit
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORMULAIRE CLIENT -->
+    <div id="tabClient" class="tab-content">
+      <div style="background: white; border-radius: 16px; padding: 30px; margin-bottom: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.15);">
+        <h3 style="margin: 0 0 20px 0; font-size: 22px; font-weight: 700; color: #111827;">
+          Nouveau Client <span class="success-badge">✓ Modifié</span>
+        </h3>
+
+        <div style="display: grid; gap: 20px;">
+          <div>
+            <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">
+              Nom complet <span style="color: #ef4444;">*</span>
+            </label>
+            <input type="text" placeholder="Ex: Fatou Diop"
+              style="width: 100%; padding: 14px 16px; border: 2px solid #e5e7eb; border-radius: 10px; font-size: 15px; font-family: 'Inter', sans-serif; transition: all 0.2s;"
+              onfocus="this.style.borderColor='#3b82f6'; this.style.boxShadow='0 0 0 3px rgba(59, 130, 246, 0.1)'"
+              onblur="this.style.borderColor='#e5e7eb'; this.style.boxShadow='none'" />
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div>
+              <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">
+                Téléphone <span style="color: #ef4444;">*</span>
+              </label>
+              <input type="tel" placeholder="+222 XX XX XX XX"
+                style="width: 100%; padding: 14px 16px; border: 2px solid #e5e7eb; border-radius: 10px; font-size: 15px; font-family: 'Inter', sans-serif;" />
+            </div>
+
+            <div>
+              <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">Type de client</label>
+              <select style="width: 100%; padding: 14px 16px; border: 2px solid #e5e7eb; border-radius: 10px; font-size: 15px; font-family: 'Inter', sans-serif;">
+                <option>Particulier</option>
+                <option>Professionnel</option>
+                <option>Revendeur</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Section Crédit -->
+          <div style="border-top: 2px solid #e5e7eb; margin: 24px 0; padding-top: 24px;">
+            <h4 style="font-size: 16px; font-weight: 600; color: #111827; margin-bottom: 16px;">💳 Gestion du crédit</h4>
+
+            <div style="display: flex; align-items: center; gap: 10px; padding: 14px; background: #f9fafb; border-radius: 10px; cursor: pointer; margin-bottom: 20px;"
+              onclick="toggleCredit()">
+              <input type="checkbox" id="allowCredit" style="width: 20px; height: 20px; cursor: pointer;" onclick="event.stopPropagation()">
+              <label for="allowCredit" style="font-size: 14px; font-weight: 500; color: #374151; cursor: pointer; flex: 1;">Autoriser ce client à acheter à crédit</label>
+            </div>
+
+            <div id="creditSection" style="display: none;">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px;">
+                <div>
+                  <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">Limite de crédit (MRU)</label>
+                  <input type="number" placeholder="0" value="5000"
+                    style="width: 100%; padding: 14px 16px; border: 2px solid #e5e7eb; border-radius: 10px; font-size: 15px; font-family: 'Inter', sans-serif;" />
+                </div>
+
+                <div>
+                  <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">Délai de paiement</label>
+                  <select style="width: 100%; padding: 14px 16px; border: 2px solid #e5e7eb; border-radius: 10px; font-size: 15px; font-family: 'Inter', sans-serif;">
+                    <option>7 jours</option>
+                    <option>15 jours</option>
+                    <option selected>30 jours</option>
+                    <option>45 jours</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Jauge visuelle -->
+              <div style="margin: 20px 0;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                  <span style="font-size: 13px; font-weight: 600; color: #374151;">Utilisation du crédit</span>
+                  <span style="font-size: 13px; font-weight: 600; color: #10b981;">0% utilisé</span>
+                </div>
+                <div style="width: 100%; height: 12px; background: #e5e7eb; border-radius: 10px; overflow: hidden;">
+                  <div style="width: 0%; height: 100%; background: linear-gradient(90deg, #10b981, #059669); border-radius: 10px;"></div>
+                </div>
+                <div style="margin-top: 8px; font-size: 12px; color: #6b7280;">
+                  0 MRU utilisés sur 5,000 MRU autorisés
+                </div>
+              </div>
+
+              <div style="background: #dbeafe; border-left: 4px solid #3b82f6; padding: 14px 16px; border-radius: 8px;">
+                <p style="font-size: 13px; color: #1e40af; line-height: 1.5; margin: 0;">
+                  <strong>🔔 Alertes automatiques :</strong> Vous serez notifié lorsque le client atteint le seuil d'alerte de sa limite de crédit.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Notes -->
+          <div>
+            <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">Notes internes</label>
+            <textarea placeholder="Informations complémentaires..." rows="3"
+              style="width: 100%; padding: 14px 16px; border: 2px solid #e5e7eb; border-radius: 10px; font-size: 15px; font-family: 'Inter', sans-serif; resize: vertical; min-height: 80px;"></textarea>
+          </div>
+
+          <div style="display: flex; gap: 12px; margin-top: 8px;">
+            <button type="button"
+              style="flex: 1; padding: 14px; background: #f3f4f6; color: #374151; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer;">
+              Annuler
+            </button>
+            <button type="button"
+              style="flex: 1; padding: 14px; background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); color: white; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);">
+              Créer le client
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showTab(tab) {
+      // Update tabs
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      event.target.classList.add('active');
+
+      // Update content
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      if (tab === 'produit') {
+        document.getElementById('tabProduit').classList.add('active');
+      } else {
+        document.getElementById('tabClient').classList.add('active');
+      }
+    }
+
+    function toggleAdvanced() {
+      const section = document.getElementById('advancedSection');
+      const info = document.getElementById('advancedInfo');
+      const btn = document.getElementById('toggleBtn');
+
+      if (section.style.display === 'none') {
+        section.style.display = 'block';
+        info.style.display = 'none';
+        btn.textContent = '➖ Masquer info. d\'achat & fournisseur';
+      } else {
+        section.style.display = 'none';
+        info.style.display = 'block';
+        btn.textContent = '➕ Ajouter info. d\'achat & fournisseur (optionnel)';
+      }
+    }
+
+    function toggleCredit() {
+      const checkbox = document.getElementById('allowCredit');
+      const section = document.getElementById('creditSection');
+
+      checkbox.checked = !checkbox.checked;
+      section.style.display = checkbox.checked ? 'block' : 'none';
+    }
+
+    function calculateMargin() {
+      const selling = parseFloat(document.getElementById('sellingPrice').value) || 0;
+      const cost = parseFloat(document.getElementById('costPrice').value) || 0;
+      const margin = selling - cost;
+      const marginPercent = cost > 0 ? ((margin / cost) * 100).toFixed(0) : 0;
+
+      const display = document.getElementById('marginDisplay');
+      display.value = `${margin} MRU (${marginPercent}%)`;
+
+      if (margin > 0) {
+        display.style.background = '#d1fae5';
+        display.style.color = '#065f46';
+      } else if (margin < 0) {
+        display.style.background = '#fee2e2';
+        display.style.color = '#991b1b';
+      } else {
+        display.style.background = '#f9fafb';
+        display.style.color = '#374151';
+      }
+    }
+  </script>
+</body>
+</html>

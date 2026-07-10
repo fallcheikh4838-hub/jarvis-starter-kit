@@ -1,12 +1,24 @@
 // Point d'entrée principal de l'application
 
 document.addEventListener('DOMContentLoaded', async () => {
-  // En mode mock, pas besoin d'auth
+  // En mode mock, pas besoin d'auth - accès direct
   if (typeof MOCK_MODE === 'undefined' || !MOCK_MODE) {
     // Vérifier authentification seulement en mode API réel
     if (!Auth.isAuthenticated()) {
       window.location.href = '/index.html';
       return;
+    }
+  } else {
+    // Mode mock : créer des tokens factices pour éviter les erreurs
+    if (!Auth.isAuthenticated()) {
+      localStorage.setItem('tijarti_access_token', 'demo-token-' + Date.now());
+      localStorage.setItem('tijarti_tenant_id', 'demo-tenant-1');
+      localStorage.setItem('tijarti_user', JSON.stringify({
+        id: 1,
+        email: 'demo@tijarti.com',
+        full_name: 'Utilisateur Démo'
+      }));
+      console.log('🎭 Mode démo : Authentification automatique activée');
     }
   }
 

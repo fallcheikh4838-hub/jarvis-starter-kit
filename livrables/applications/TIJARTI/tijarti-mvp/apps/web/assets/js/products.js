@@ -88,171 +88,157 @@ const Products = {
   },
 
   showAddForm(autoOpenNew = false) {
-    // Créer une interface à onglets pour gérer les produits
-    // autoOpenNew = true ouvre automatiquement l'onglet Nouveau produit
+    // Formulaire progressif Option 2 - Version sophistiquée
     const formHTML = `
-      <div style="background: white; border-radius: 12px; padding: 24px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);" id="productFormContainer">
-        <h3 style="margin: 0 0 20px 0; font-size: 18px; font-weight: 600;">Gestion Produits</h3>
+      <div style="background: white; border-radius: 16px; padding: 30px; margin-bottom: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.15);" id="productFormContainer">
+        <h3 style="margin: 0 0 20px 0; font-size: 22px; font-weight: 700; color: #111827;">Nouveau Produit</h3>
 
-        <!-- Onglets -->
-        <div style="display: flex; gap: 8px; margin-bottom: 24px; border-bottom: 2px solid #e5e7eb;">
-          <button onclick="Products.switchTab('existing')" id="tabExisting"
-            style="padding: 12px 24px; background: none; border: none; border-bottom: 3px solid ${autoOpenNew ? 'transparent' : '#3b82f6'}; color: ${autoOpenNew ? '#6b7280' : '#3b82f6'}; font-weight: ${autoOpenNew ? '500' : '600'}; cursor: pointer; margin-bottom: -2px;">
-            Produit existant
-          </button>
-          <button onclick="Products.switchTab('new')" id="tabNew"
-            style="padding: 12px 24px; background: none; border: none; border-bottom: 3px solid ${autoOpenNew ? '#3b82f6' : 'transparent'}; color: ${autoOpenNew ? '#3b82f6' : '#6b7280'}; font-weight: ${autoOpenNew ? '600' : '500'}; cursor: pointer; margin-bottom: -2px;">
-            Nouveau produit
-          </button>
-        </div>
+        <div style="display: grid; gap: 20px;">
+          <div>
+            <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">
+              Nom du produit <span style="color: #ef4444;">*</span>
+            </label>
+            <input type="text" id="newProductName" placeholder="Ex: Pain complet"
+              style="width: 100%; padding: 14px 16px; border: 2px solid #e5e7eb; border-radius: 10px; font-size: 15px; font-family: 'Inter', sans-serif; transition: all 0.2s;"
+              onfocus="this.style.borderColor='#3b82f6'; this.style.boxShadow='0 0 0 3px rgba(59, 130, 246, 0.1)'"
+              onblur="this.style.borderColor='#e5e7eb'; this.style.boxShadow='none'" />
+          </div>
 
-        <!-- Contenu Onglet 1: Produit existant -->
-        <div id="contentExisting" style="display: ${autoOpenNew ? 'none' : 'block'};">
-          <div style="display: grid; gap: 16px;">
-            <!-- Sélection du produit -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
             <div>
-              <label style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 500; color: #374151;">Sélectionner un produit *</label>
-              <select id="existingProductSelect" onchange="Products.onProductSelected()"
-                style="width: 100%; padding: 12px; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 14px;">
-                <option value="">-- Choisir un produit --</option>
+              <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">Catégorie</label>
+              <select id="newProductCategory"
+                style="width: 100%; padding: 14px 16px; border: 2px solid #e5e7eb; border-radius: 10px; font-size: 15px; font-family: 'Inter', sans-serif; transition: all 0.2s;"
+                onfocus="this.style.borderColor='#3b82f6'; this.style.boxShadow='0 0 0 3px rgba(59, 130, 246, 0.1)'"
+                onblur="this.style.borderColor='#e5e7eb'; this.style.boxShadow='none'">
+                <option value="">Sélectionner</option>
+                <option value="Épicerie">Épicerie</option>
+                <option value="Boulangerie">Boulangerie</option>
+                <option value="Boissons">Boissons</option>
+                <option value="Hygiène">Hygiène</option>
+                <option value="Fruits & Légumes">Fruits & Légumes</option>
               </select>
             </div>
 
-            <!-- Info produit sélectionné -->
-            <div id="selectedProductInfo" style="display: none; background: #f9fafb; padding: 12px; border-radius: 8px; font-size: 13px;">
-              <div style="color: #6b7280;">Stock actuel: <span id="currentStock" style="font-weight: 600; color: #111827;">-</span></div>
-              <div style="color: #6b7280; margin-top: 4px;">Prix actuel: <span id="currentPrice" style="font-weight: 600; color: #111827;">-</span> MRU</div>
-            </div>
-
-            <!-- Action à effectuer -->
-            <div id="actionSection" style="display: none;">
-              <label style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 500; color: #374151;">Action à effectuer *</label>
-              <select id="productAction" onchange="Products.onActionSelected()"
-                style="width: 100%; padding: 12px; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 14px;">
-                <option value="">-- Choisir une action --</option>
-                <option value="restock">➕ Réapprovisionner (achat/réception)</option>
-                <option value="adjust">🔧 Corriger le stock (erreur de comptage)</option>
-                <option value="loss">⚠️ Déclarer une perte/dégradation</option>
-                <option value="price">💰 Modifier le prix de vente</option>
+            <div>
+              <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">Unité</label>
+              <select id="newProductUnit"
+                style="width: 100%; padding: 14px 16px; border: 2px solid #e5e7eb; border-radius: 10px; font-size: 15px; font-family: 'Inter', sans-serif; transition: all 0.2s;"
+                onfocus="this.style.borderColor='#3b82f6'; this.style.boxShadow='0 0 0 3px rgba(59, 130, 246, 0.1)'"
+                onblur="this.style.borderColor='#e5e7eb'; this.style.boxShadow='none'">
+                <option value="unité">Unité</option>
+                <option value="kg">Kilogramme (kg)</option>
+                <option value="litre">Litre</option>
+                <option value="boîte">Boîte</option>
+                <option value="sachet">Sachet</option>
               </select>
             </div>
+          </div>
 
-            <!-- Formulaire selon l'action -->
-            <div id="actionForm" style="display: none;">
-              <!-- Formulaire Réapprovisionner -->
-              <div id="formRestock" style="display: none;">
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px;">
-                  <div>
-                    <label style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 500; color: #374151;">Quantité à ajouter *</label>
-                    <input type="number" id="restockQuantity" placeholder="0" min="1"
-                      style="width: 100%; padding: 12px; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 14px;" />
-                  </div>
-                  <div>
-                    <label style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 500; color: #374151;">Prix d'achat unitaire (optionnel)</label>
-                    <input type="number" id="restockPrice" placeholder="0" min="0"
-                      style="width: 100%; padding: 12px; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 14px;" />
-                  </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div>
+              <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">
+                Prix de vente (MRU) <span style="color: #ef4444;">*</span>
+              </label>
+              <input type="number" id="newProductPrice" placeholder="0" min="0"
+                style="width: 100%; padding: 14px 16px; border: 2px solid #e5e7eb; border-radius: 10px; font-size: 15px; font-family: 'Inter', sans-serif; transition: all 0.2s;"
+                onfocus="this.style.borderColor='#3b82f6'; this.style.boxShadow='0 0 0 3px rgba(59, 130, 246, 0.1)'"
+                onblur="this.style.borderColor='#e5e7eb'; this.style.boxShadow='none'" />
+            </div>
+
+            <div>
+              <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">Stock initial</label>
+              <input type="number" id="newProductStock" placeholder="0" min="0"
+                style="width: 100%; padding: 14px 16px; border: 2px solid #e5e7eb; border-radius: 10px; font-size: 15px; font-family: 'Inter', sans-serif; transition: all 0.2s;"
+                onfocus="this.style.borderColor='#3b82f6'; this.style.boxShadow='0 0 0 3px rgba(59, 130, 246, 0.1)'"
+                onblur="this.style.borderColor='#e5e7eb'; this.style.boxShadow='none'" />
+            </div>
+          </div>
+
+          <!-- Section extensible pour achat & fournisseur -->
+          <div style="border-top: 2px dashed #e5e7eb; margin: 24px 0; padding-top: 20px;">
+            <div style="text-align: center; margin-bottom: 16px;">
+              <button id="toggleAdvanced" onclick="Products.toggleAdvancedSection()" type="button"
+                style="background: none; border: 2px solid #3b82f6; color: #3b82f6; padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 14px; transition: all 0.2s;"
+                onmouseover="this.style.background='#3b82f6'; this.style.color='white'"
+                onmouseout="this.style.background='none'; this.style.color='#3b82f6'">
+                ➕ Ajouter info. d'achat & fournisseur (optionnel)
+              </button>
+            </div>
+
+            <div id="advancedSection" style="display: none;">
+              <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">Fournisseur principal</label>
+                <select id="newProductSupplier"
+                  style="width: 100%; padding: 14px 16px; border: 2px solid #e5e7eb; border-radius: 10px; font-size: 15px; font-family: 'Inter', sans-serif; transition: all 0.2s;"
+                  onfocus="this.style.borderColor='#3b82f6'; this.style.boxShadow='0 0 0 3px rgba(59, 130, 246, 0.1)'"
+                  onblur="this.style.borderColor='#e5e7eb'; this.style.boxShadow='none'">
+                  <option value="">Aucun fournisseur</option>
+                  <option value="boulangerie">Boulangerie Al Baraka</option>
+                  <option value="grossiste">Grossiste Mauritanien</option>
+                  <option value="importateur">Importateur Sénégalais</option>
+                </select>
+              </div>
+
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px;">
+                <div>
+                  <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">Prix d'achat unitaire (MRU)</label>
+                  <input type="number" id="newProductCost" placeholder="0" min="0" oninput="Products.updateMargin()"
+                    style="width: 100%; padding: 14px 16px; border: 2px solid #e5e7eb; border-radius: 10px; font-size: 15px; font-family: 'Inter', sans-serif; transition: all 0.2s;"
+                    onfocus="this.style.borderColor='#3b82f6'; this.style.boxShadow='0 0 0 3px rgba(59, 130, 246, 0.1)'"
+                    onblur="this.style.borderColor='#e5e7eb'; this.style.boxShadow='none'" />
+                </div>
+
+                <div>
+                  <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">
+                    Marge <span style="font-weight: 400; color: #6b7280; font-size: 13px;">(calculée auto)</span>
+                  </label>
+                  <input type="text" id="marginDisplay" placeholder="0 MRU (0%)" disabled
+                    style="width: 100%; padding: 14px 16px; border: 2px solid #e5e7eb; border-radius: 10px; font-size: 15px; font-family: 'Inter', sans-serif; background: #f9fafb; color: #374151; font-weight: 600;" />
                 </div>
               </div>
 
-              <!-- Formulaire Corriger -->
-              <div id="formAdjust" style="display: none; margin-top: 16px;">
-                <label style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 500; color: #374151;">Nouveau stock correct *</label>
-                <input type="number" id="adjustQuantity" placeholder="0" min="0"
-                  style="width: 100%; padding: 12px; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 14px;" />
-                <div style="font-size: 12px; color: #6b7280; margin-top: 4px;">Entrez la quantité réelle après recomptage</div>
+              <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">Conditions de paiement</label>
+                <select id="newProductPaymentTerms"
+                  style="width: 100%; padding: 14px 16px; border: 2px solid #e5e7eb; border-radius: 10px; font-size: 15px; font-family: 'Inter', sans-serif; transition: all 0.2s;"
+                  onfocus="this.style.borderColor='#3b82f6'; this.style.boxShadow='0 0 0 3px rgba(59, 130, 246, 0.1)'"
+                  onblur="this.style.borderColor='#e5e7eb'; this.style.boxShadow='none'">
+                  <option value="cash">Paiement comptant</option>
+                  <option value="7">Net 7 jours</option>
+                  <option value="15">Net 15 jours</option>
+                  <option value="30">Net 30 jours</option>
+                  <option value="45">Net 45 jours</option>
+                  <option value="60">Net 60 jours</option>
+                </select>
               </div>
 
-              <!-- Formulaire Perte -->
-              <div id="formLoss" style="display: none; margin-top: 16px;">
-                <label style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 500; color: #374151;">Quantité perdue *</label>
-                <input type="number" id="lossQuantity" placeholder="0" min="1"
-                  style="width: 100%; padding: 12px; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 14px;" />
-                <div style="font-size: 12px; color: #ef4444; margin-top: 4px;">Cette quantité sera déduite du stock</div>
+              <div style="display: flex; align-items: center; gap: 10px; padding: 14px; background: #f9fafb; border-radius: 10px; cursor: pointer; transition: all 0.2s;"
+                onmouseover="this.style.background='#f3f4f6'" onmouseout="this.style.background='#f9fafb'">
+                <input type="checkbox" id="creditPurchase" style="width: 20px; height: 20px; cursor: pointer;">
+                <label for="creditPurchase" style="font-size: 14px; font-weight: 500; color: #374151; cursor: pointer;">Achat à crédit</label>
               </div>
+            </div>
 
-              <!-- Formulaire Prix -->
-              <div id="formPrice" style="display: none; margin-top: 16px;">
-                <label style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 500; color: #374151;">Nouveau prix de vente (MRU) *</label>
-                <input type="number" id="newPrice" placeholder="0" min="0"
-                  style="width: 100%; padding: 12px; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 14px;" />
-              </div>
-
-              <!-- Boutons d'action -->
-              <div style="display: flex; gap: 12px; margin-top: 20px;">
-                <button onclick="Products.hideAddForm()"
-                  style="flex: 1; padding: 12px; background: #f3f4f6; border: none; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer;">
-                  Annuler
-                </button>
-                <button onclick="Products.submitExistingProductAction()"
-                  style="flex: 1; padding: 12px; background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer;">
-                  Valider
-                </button>
-              </div>
+            <div id="advancedInfo" style="background: #dbeafe; border-left: 4px solid #3b82f6; padding: 14px 16px; border-radius: 8px; margin-top: 8px;">
+              <p style="font-size: 13px; color: #1e40af; line-height: 1.5; margin: 0;">
+                <strong>💡 Conseil :</strong> Renseignez les informations d'achat et fournisseur pour suivre vos crédits fournisseurs et automatiser votre comptabilité.
+              </p>
             </div>
           </div>
-        </div>
 
-        <!-- Contenu Onglet 2: Nouveau produit -->
-        <div id="contentNew" style="display: ${autoOpenNew ? 'block' : 'none'};">
-          <div style="display: grid; gap: 16px;">
-            <div>
-              <label style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 500; color: #374151;">Nom du produit *</label>
-              <input type="text" id="newProductName" placeholder="Ex: Pain complet"
-                style="width: 100%; padding: 12px; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 14px;" required />
-            </div>
-
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
-              <div>
-                <label style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 500; color: #374151;">Catégorie</label>
-                <select id="newProductCategory"
-                  style="width: 100%; padding: 12px; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 14px;">
-                  <option value="">Sélectionner</option>
-                  <option value="Épicerie">Épicerie</option>
-                  <option value="Boulangerie">Boulangerie</option>
-                  <option value="Boissons">Boissons</option>
-                  <option value="Hygiène">Hygiène</option>
-                  <option value="Fruits & Légumes">Fruits & Légumes</option>
-                </select>
-              </div>
-
-              <div>
-                <label style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 500; color: #374151;">Unité</label>
-                <select id="newProductUnit"
-                  style="width: 100%; padding: 12px; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 14px;">
-                  <option value="unité">Unité</option>
-                  <option value="kg">Kilogramme (kg)</option>
-                  <option value="litre">Litre</option>
-                  <option value="boîte">Boîte</option>
-                  <option value="sachet">Sachet</option>
-                </select>
-              </div>
-            </div>
-
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
-              <div>
-                <label style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 500; color: #374151;">Prix de vente (MRU) *</label>
-                <input type="number" id="newProductPrice" placeholder="0" min="0"
-                  style="width: 100%; padding: 12px; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 14px;" required />
-              </div>
-
-              <div>
-                <label style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 500; color: #374151;">Stock initial</label>
-                <input type="number" id="newProductStock" placeholder="0" min="0"
-                  style="width: 100%; padding: 12px; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 14px;" />
-              </div>
-            </div>
-
-            <div style="display: flex; gap: 12px; margin-top: 8px;">
-              <button onclick="Products.hideAddForm()"
-                style="flex: 1; padding: 12px; background: #f3f4f6; border: none; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer;">
-                Annuler
-              </button>
-              <button onclick="Products.submitNewProduct()"
-                style="flex: 1; padding: 12px; background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer;">
-                Enregistrer
-              </button>
-            </div>
+          <div style="display: flex; gap: 12px; margin-top: 8px;">
+            <button onclick="Products.hideAddForm()" type="button"
+              style="flex: 1; padding: 14px; background: #f3f4f6; color: #374151; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.2s;"
+              onmouseover="this.style.background='#e5e7eb'" onmouseout="this.style.background='#f3f4f6'">
+              Annuler
+            </button>
+            <button onclick="Products.submitNewProduct()" type="button"
+              style="flex: 1; padding: 14px; background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); color: white; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4); transition: all 0.2s;"
+              onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 20px rgba(59, 130, 246, 0.5)'"
+              onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(59, 130, 246, 0.4)'">
+              Enregistrer le produit
+            </button>
           </div>
         </div>
       </div>
@@ -270,176 +256,64 @@ const Products = {
       div.innerHTML = formHTML;
       container.insertBefore(div, container.firstChild);
 
-      // Charger la liste des produits dans le select
-      this.loadProductsIntoSelect();
-
-      // Si autoOpenNew, focus sur le champ Nom du produit
-      if (autoOpenNew) {
-        setTimeout(() => {
-          const nameInput = document.getElementById('newProductName');
-          if (nameInput) {
-            nameInput.focus();
-            nameInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          }
-        }, 200);
-      }
-    }
-  },
-
-  switchTab(tab) {
-    // Mettre à jour les onglets
-    const tabExisting = document.getElementById('tabExisting');
-    const tabNew = document.getElementById('tabNew');
-    const contentExisting = document.getElementById('contentExisting');
-    const contentNew = document.getElementById('contentNew');
-
-    if (tab === 'existing') {
-      tabExisting.style.borderBottom = '3px solid #3b82f6';
-      tabExisting.style.color = '#3b82f6';
-      tabExisting.style.fontWeight = '600';
-      tabNew.style.borderBottom = '3px solid transparent';
-      tabNew.style.color = '#6b7280';
-      tabNew.style.fontWeight = '500';
-      contentExisting.style.display = 'block';
-      contentNew.style.display = 'none';
-    } else {
-      tabNew.style.borderBottom = '3px solid #3b82f6';
-      tabNew.style.color = '#3b82f6';
-      tabNew.style.fontWeight = '600';
-      tabExisting.style.borderBottom = '3px solid transparent';
-      tabExisting.style.color = '#6b7280';
-      tabExisting.style.fontWeight = '500';
-      contentNew.style.display = 'block';
-      contentExisting.style.display = 'none';
-      // Focus sur le champ nom
+      // Focus sur le champ Nom du produit
       setTimeout(() => {
-        document.getElementById('newProductName')?.focus();
-      }, 100);
+        const nameInput = document.getElementById('newProductName');
+        if (nameInput) {
+          nameInput.focus();
+          nameInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // Ajouter listener pour calcul de marge en temps réel
+        const priceInput = document.getElementById('newProductPrice');
+        if (priceInput) {
+          priceInput.addEventListener('input', () => this.updateMargin());
+        }
+      }, 200);
     }
   },
 
-  loadProductsIntoSelect() {
-    const select = document.getElementById('existingProductSelect');
-    if (!select) return;
+  toggleAdvancedSection() {
+    const section = document.getElementById('advancedSection');
+    const info = document.getElementById('advancedInfo');
+    const btn = document.getElementById('toggleAdvanced');
 
-    const products = typeof MOCK_MODE !== 'undefined' && MOCK_MODE ? MOCK_DATA.products : [];
+    if (!section || !info || !btn) return;
 
-    select.innerHTML = '<option value="">-- Choisir un produit --</option>' +
-      products.map(p => `<option value="${p.id}">${p.name} (Stock: ${p.stock_quantity} ${p.unit})</option>`).join('');
-  },
-
-  onProductSelected() {
-    const select = document.getElementById('existingProductSelect');
-    const productId = parseInt(select?.value);
-
-    if (!productId) {
-      document.getElementById('selectedProductInfo').style.display = 'none';
-      document.getElementById('actionSection').style.display = 'none';
-      document.getElementById('actionForm').style.display = 'none';
-      return;
-    }
-
-    const products = typeof MOCK_MODE !== 'undefined' && MOCK_MODE ? MOCK_DATA.products : [];
-    const product = products.find(p => p.id === productId);
-
-    if (product) {
-      document.getElementById('currentStock').textContent = `${product.stock_quantity} ${product.unit}`;
-      document.getElementById('currentPrice').textContent = product.price;
-      document.getElementById('selectedProductInfo').style.display = 'block';
-      document.getElementById('actionSection').style.display = 'block';
+    if (section.style.display === 'none') {
+      section.style.display = 'block';
+      info.style.display = 'none';
+      btn.textContent = '➖ Masquer info. d\'achat & fournisseur';
+    } else {
+      section.style.display = 'none';
+      info.style.display = 'block';
+      btn.textContent = '➕ Ajouter info. d\'achat & fournisseur (optionnel)';
     }
   },
 
-  onActionSelected() {
-    const action = document.getElementById('productAction')?.value;
+  updateMargin() {
+    const sellingPrice = parseFloat(document.getElementById('newProductPrice')?.value) || 0;
+    const costPrice = parseFloat(document.getElementById('newProductCost')?.value) || 0;
+    const margin = sellingPrice - costPrice;
+    const marginPercent = costPrice > 0 ? ((margin / costPrice) * 100).toFixed(0) : 0;
 
-    // Cacher tous les formulaires
-    document.getElementById('formRestock').style.display = 'none';
-    document.getElementById('formAdjust').style.display = 'none';
-    document.getElementById('formLoss').style.display = 'none';
-    document.getElementById('formPrice').style.display = 'none';
-    document.getElementById('actionForm').style.display = 'none';
-
-    if (!action) return;
-
-    // Afficher le bon formulaire
-    document.getElementById('actionForm').style.display = 'block';
-    const formId = 'form' + action.charAt(0).toUpperCase() + action.slice(1);
-    document.getElementById(formId).style.display = 'block';
-  },
-
-  async submitExistingProductAction() {
-    const productId = parseInt(document.getElementById('existingProductSelect')?.value);
-    const action = document.getElementById('productAction')?.value;
-
-    if (!productId || !action) {
-      UI.showToast('Sélectionnez un produit et une action', 'error');
-      return;
-    }
-
-    const products = typeof MOCK_MODE !== 'undefined' && MOCK_MODE ? MOCK_DATA.products : [];
-    const product = products.find(p => p.id === productId);
-
-    if (!product) {
-      UI.showToast('Produit introuvable', 'error');
-      return;
-    }
-
-    try {
-      UI.showLoader();
-
-      if (action === 'restock') {
-        const qty = parseInt(document.getElementById('restockQuantity')?.value);
-        if (!qty || qty <= 0) {
-          UI.showToast('Quantité invalide', 'error');
-          UI.hideLoader();
-          return;
-        }
-        product.stock_quantity += qty;
-        UI.showToast(`+${qty} ${product.unit} ajoutés au stock`, 'success');
-
-      } else if (action === 'adjust') {
-        const newQty = parseInt(document.getElementById('adjustQuantity')?.value);
-        if (isNaN(newQty) || newQty < 0) {
-          UI.showToast('Quantité invalide', 'error');
-          UI.hideLoader();
-          return;
-        }
-        const diff = newQty - product.stock_quantity;
-        product.stock_quantity = newQty;
-        UI.showToast(`Stock corrigé (${diff > 0 ? '+' : ''}${diff})`, 'success');
-
-      } else if (action === 'loss') {
-        const qty = parseInt(document.getElementById('lossQuantity')?.value);
-        if (!qty || qty <= 0) {
-          UI.showToast('Quantité invalide', 'error');
-          UI.hideLoader();
-          return;
-        }
-        product.stock_quantity -= qty;
-        UI.showToast(`-${qty} ${product.unit} (perte déclarée)`, 'success');
-
-      } else if (action === 'price') {
-        const newPrice = parseInt(document.getElementById('newPrice')?.value);
-        if (!newPrice || newPrice <= 0) {
-          UI.showToast('Prix invalide', 'error');
-          UI.hideLoader();
-          return;
-        }
-        product.price = newPrice;
-        UI.showToast('Prix mis à jour', 'success');
+    const display = document.getElementById('marginDisplay');
+    if (display) {
+      display.value = `${margin} MRU (${marginPercent}%)`;
+      // Changer la couleur selon la marge
+      if (margin > 0) {
+        display.style.background = '#d1fae5';
+        display.style.color = '#065f46';
+      } else if (margin < 0) {
+        display.style.background = '#fee2e2';
+        display.style.color = '#991b1b';
+      } else {
+        display.style.background = '#f9fafb';
+        display.style.color = '#374151';
       }
-
-      this.hideAddForm();
-      await this.loadProducts();
-
-    } catch (error) {
-      console.error('Erreur:', error);
-      UI.showToast('Erreur lors de l\'opération', 'error');
-    } finally {
-      UI.hideLoader();
     }
   },
+
 
   hideAddForm() {
     const form = document.getElementById('productAddForm');

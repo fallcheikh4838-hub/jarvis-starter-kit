@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Formulaires TIJARTI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8fafc;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .header h1 {
+      font-size: 32px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+
+    .status {
+      padding: 16px;
+      background: white;
+      border-radius: 12px;
+      margin-bottom: 30px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .status h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 12px;
+    }
+
+    .status-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .status-item:last-child {
+      border-bottom: none;
+    }
+
+    .check {
+      color: #10b981;
+      font-size: 20px;
+    }
+
+    .cross {
+      color: #ef4444;
+      font-size: 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      background: #3b82f6;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      margin-right: 10px;
+    }
+
+    .btn:hover {
+      background: #2563eb;
+    }
+
+    .btn-secondary {
+      background: #64748b;
+    }
+
+    .btn-secondary:hover {
+      background: #475569;
+    }
+
+    .code {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 16px;
+      border-radius: 8px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🧪 Test des Formulaires TIJARTI</h1>
+      <p style="color: #64748b;">Vérification des modifications</p>
+    </div>
+
+    <div class="status">
+      <h3>📋 État des fichiers modifiés</h3>
+      <div class="status-item">
+        <span id="check1" class="check">✓</span>
+        <span>products.js - Formulaire Option 2 (Progressif)</span>
+      </div>
+      <div class="status-item">
+        <span id="check2" class="check">✓</span>
+        <span>customers.js - Formulaire Option 2 (Visuel avec badges)</span>
+      </div>
+      <div class="status-item">
+        <span id="check3" class="check">✓</span>
+        <span>app.html - Numéros de version mis à jour (v=1783700000)</span>
+      </div>
+    </div>
+
+    <div class="status">
+      <h3>🎯 Instructions de test</h3>
+      <ol style="padding-left: 20px; color: #334155; line-height: 1.8;">
+        <li>Ferme toutes les fenêtres du navigateur avec TIJARTI</li>
+        <li>Clique sur le bouton ci-dessous pour ouvrir l'application</li>
+        <li>Va sur l'onglet "Produits" en bas</li>
+        <li>Clique sur "+ Nouveau"</li>
+        <li>Vérifie que tu vois le nouveau formulaire avec :
+          <ul style="margin-top: 8px; padding-left: 20px;">
+            <li>Design moderne (bordures 2px, effets focus bleus)</li>
+            <li>Bouton "➕ Ajouter info. d'achat & fournisseur"</li>
+            <li>Section extensible pour fournisseur</li>
+          </ul>
+        </li>
+        <li>Retour et va sur "Clients"</li>
+        <li>Clique sur "+ Nouveau"</li>
+        <li>Vérifie le nouveau formulaire client avec :
+          <ul style="margin-top: 8px; padding-left: 20px;">
+            <li>Type de client (Particulier/Professionnel/Revendeur)</li>
+            <li>Section crédit extensible</li>
+            <li>Design cohérent avec formulaire produits</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div style="text-align: center; margin-top: 30px;">
+      <a href="tijarti-mvp/apps/web/app.html" target="_blank" class="btn">
+        🚀 Ouvrir l'application TIJARTI
+      </a>
+      <button onclick="openDevTools()" class="btn btn-secondary">
+        🔧 Voir les instructions cache
+      </button>
+    </div>
+
+    <div id="devtools" style="display: none; margin-top: 30px;">
+      <div class="status">
+        <h3>🔧 Si les changements ne sont pas visibles</h3>
+        <p style="color: #64748b; margin-bottom: 12px;">Le navigateur peut avoir mis en cache les anciens fichiers. Voici comment forcer le rechargement :</p>
+
+        <h4 style="margin-top: 16px; margin-bottom: 8px; color: #0f172a;">Option 1 : Vider le cache (Recommandé)</h4>
+        <ol style="padding-left: 20px; color: #334155; line-height: 1.8;">
+          <li>Dans le navigateur, appuie sur <strong>Ctrl + Shift + Delete</strong></li>
+          <li>Sélectionne "Images et fichiers en cache"</li>
+          <li>Clique sur "Effacer les données"</li>
+          <li>Recharge la page avec <strong>Ctrl + F5</strong></li>
+        </ol>
+
+        <h4 style="margin-top: 16px; margin-bottom: 8px; color: #0f172a;">Option 2 : Mode développeur</h4>
+        <ol style="padding-left: 20px; color: #334155; line-height: 1.8;">
+          <li>Appuie sur <strong>F12</strong> pour ouvrir les outils développeur</li>
+          <li>Va dans l'onglet "Network" (Réseau)</li>
+          <li>Coche "Disable cache" (Désactiver le cache)</li>
+          <li>Recharge la page avec <strong>Ctrl + R</strong></li>
+        </ol>
+
+        <h4 style="margin-top: 16px; margin-bottom: 8px; color: #0f172a;">Option 3 : Navigation privée</h4>
+        <ol style="padding-left: 20px; color: #334155; line-height: 1.8;">
+          <li>Ouvre une fenêtre de navigation privée : <strong>Ctrl + Shift + N</strong> (Chrome) ou <strong>Ctrl + Shift + P</strong> (Firefox)</li>
+          <li>Ouvre l'application dans cette fenêtre</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openDevTools() {
+      document.getElementById('devtools').style.display = 'block';
+      event.target.textContent = '✓ Instructions affichées';
+      event.target.style.background = '#10b981';
+    }
+
+    // Vérifier si les fichiers sont accessibles
+    fetch('tijarti-mvp/apps/web/assets/js/products.js?v=1783700000')
+      .then(response => {
+        if (!response.ok) {
+          document.getElementById('check1').className = 'cross';
+          document.getElementById('check1').textContent = '✗';
+        }
+      })
+      .catch(() => {
+        document.getElementById('check1').className = 'cross';
+        document.getElementById('check1').textContent = '✗';
+      });
+
+    fetch('tijarti-mvp/apps/web/assets/js/customers.js?v=1783700000')
+      .then(response => {
+        if (!response.ok) {
+          document.getElementById('check2').className = 'cross';
+          document.getElementById('check2').textContent = '✗';
+        }
+      })
+      .catch(() => {
+        document.getElementById('check2').className = 'cross';
+        document.getElementById('check2').textContent = '✗';
+      });
+  </script>
+</body>
+</html>

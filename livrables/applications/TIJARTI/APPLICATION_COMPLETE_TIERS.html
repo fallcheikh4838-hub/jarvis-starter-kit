@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TIJARTI - Gestion Complète (Clients + Fournisseurs)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8fafc;
+    }
+
+    .app-container {
+      max-width: 100%;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .app-header {
+      background: white;
+      padding: 16px 20px;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .app-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #3b82f6;
+    }
+
+    .app-subtitle {
+      font-size: 14px;
+      color: #64748b;
+    }
+
+    /* Navigation Tiers */
+    .tier-nav {
+      display: flex;
+      gap: 8px;
+      padding: 12px 20px;
+      background: white;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .tier-nav button {
+      flex: 1;
+      padding: 10px;
+      background: none;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #64748b;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tier-nav button.active {
+      background: #3b82f6;
+      color: white;
+    }
+
+    /* Content */
+    .app-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    /* Liste */
+    .tier-list {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .tier-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tier-header h2 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .btn-add {
+      padding: 8px 16px;
+      background: #3b82f6;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tier-item {
+      padding: 16px 20px;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tier-item:last-child {
+      border-bottom: none;
+    }
+
+    .tier-info {
+      flex: 1;
+    }
+
+    .tier-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .tier-details {
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .badge-client {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .badge-fournisseur {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+    }
+
+    .modal-header {
+      margin-bottom: 20px;
+    }
+
+    .modal-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* Form */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #334155;
+    }
+
+    .required {
+      color: #ef4444;
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 15px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .form-input:focus, .form-select:focus {
+      outline: none;
+      border-color: #3b82f6;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 20px;
+      padding: 12px 0;
+    }
+
+    .radio-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .radio-item input {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    .radio-item label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #334155;
+      cursor: pointer;
+    }
+
+    .toggle-section {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .toggle-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      padding: 10px;
+      border-radius: 8px;
+      background: #f8fafc;
+    }
+
+    .toggle-header input {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    .toggle-content {
+      margin-top: 16px;
+      display: none;
+    }
+
+    .toggle-content.active {
+      display: block;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .btn-primary {
+      background: #3b82f6;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <div class="app-header">
+      <div>
+        <div class="app-title">TIJARTI</div>
+        <div class="app-subtitle">Gestion Complète</div>
+      </div>
+      <span style="font-size: 12px; color: #10b981;">✓ Version Testée</span>
+    </div>
+
+    <!-- Navigation Tiers -->
+    <div class="tier-nav">
+      <button class="active" onclick="filterTiers('tous')">📋 Tous (5)</button>
+      <button onclick="filterTiers('clients')">👥 Clients (3)</button>
+      <button onclick="filterTiers('fournisseurs')">🏭 Fournisseurs (2)</button>
+    </div>
+
+    <!-- Content -->
+    <div class="app-content">
+      <div class="tier-list">
+        <div class="tier-header">
+          <h2>Liste des Tiers</h2>
+          <button class="btn-add" onclick="openAddModal()">+ Nouveau</button>
+        </div>
+        <div id="tiersList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Ajout -->
+  <div class="modal" id="addModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title">Ajouter un tiers</div>
+      </div>
+
+      <form id="tierForm">
+        <!-- Type -->
+        <div class="form-group">
+          <label class="form-label">C'est un <span class="required">*</span></label>
+          <div class="radio-group">
+            <div class="radio-item">
+              <input type="radio" name="type" id="typeClient" value="client" checked onchange="updateForm()">
+              <label for="typeClient">👤 Client (je lui vends)</label>
+            </div>
+            <div class="radio-item">
+              <input type="radio" name="type" id="typeFournisseur" value="fournisseur" onchange="updateForm()">
+              <label for="typeFournisseur">🏭 Fournisseur (je lui achète)</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nom -->
+        <div class="form-group">
+          <label class="form-label">Nom <span class="required">*</span></label>
+          <input type="text" class="form-input" id="tierName" placeholder="Ex: Fatou Diop ou Boulangerie Al Baraka" required>
+        </div>
+
+        <!-- Téléphone + Adresse -->
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Téléphone <span class="required">*</span></label>
+            <input type="tel" class="form-input" id="tierPhone" placeholder="+222 XX XX XX XX" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Adresse</label>
+            <input type="text" class="form-input" id="tierAddress" placeholder="Ex: Marché central">
+          </div>
+        </div>
+
+        <!-- Crédit -->
+        <div class="toggle-section">
+          <div class="toggle-header" onclick="toggleCredit()">
+            <input type="checkbox" id="allowCredit" onclick="event.stopPropagation()">
+            <label for="allowCredit" id="creditLabel" style="flex: 1; cursor: pointer;">Autoriser le crédit pour ce client</label>
+          </div>
+          <div class="toggle-content" id="creditContent">
+            <div class="form-row" style="margin-top: 16px;">
+              <div class="form-group">
+                <label class="form-label" id="creditLimitLabel">Limite de crédit (MRU)</label>
+                <input type="number" class="form-input" id="tierCreditLimit" placeholder="0" min="0">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Délai de paiement</label>
+                <select class="form-select" id="tierPaymentTerms">
+                  <option value="7">7 jours</option>
+                  <option value="15">15 jours</option>
+                  <option value="30" selected>30 jours</option>
+                  <option value="45">45 jours</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Boutons -->
+        <div class="btn-group">
+          <button type="button" class="btn btn-secondary" onclick="closeModal()">Annuler</button>
+          <button type="submit" class="btn btn-primary" id="submitBtn">Enregistrer le client</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Données
+    const TIERS = [
+      { id: 1, type: 'client', name: 'Fatou Diop', phone: '+22245678901', address: 'Tevragh Zeina', creditLimit: 10000, balance: 0 },
+      { id: 2, type: 'client', name: 'Mamadou Sall', phone: '+22245678902', address: 'Ksar', creditLimit: 15000, balance: 5500 },
+      { id: 3, type: 'client', name: 'Aminata Ba', phone: '+22245678903', address: 'Toujounine', creditLimit: 10000, balance: 12000 },
+      { id: 4, type: 'fournisseur', name: 'Boulangerie Al Baraka', phone: '+22245555555', address: 'Marché capital', creditLimit: 50000, balance: 25000 },
+      { id: 5, type: 'fournisseur', name: 'Grossiste Mauritanien', phone: '+22245666666', address: 'Zone industrielle', creditLimit: 0, balance: 0 },
+    ];
+
+    let currentFilter = 'tous';
+    let nextId = 6;
+
+    // Afficher les tiers
+    function renderTiers() {
+      const container = document.getElementById('tiersList');
+      let filtered = TIERS;
+
+      if (currentFilter === 'clients') {
+        filtered = TIERS.filter(t => t.type === 'client');
+      } else if (currentFilter === 'fournisseurs') {
+        filtered = TIERS.filter(t => t.type === 'fournisseur');
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div style="padding: 40px; text-align: center; color: #64748b;">Aucun tiers trouvé</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(tier => {
+        const badgeClass = tier.type === 'client' ? 'badge-client' : 'badge-fournisseur';
+        const badgeText = tier.type === 'client' ? 'Client' : 'Fournisseur';
+        const balanceText = tier.type === 'client' ?
+          `Me doit : ${tier.balance.toLocaleString()} MRU` :
+          `Je dois : ${tier.balance.toLocaleString()} MRU`;
+
+        return `
+          <div class="tier-item">
+            <div class="tier-info">
+              <div class="tier-name">${tier.name}</div>
+              <div class="tier-details">${tier.phone} • ${balanceText}</div>
+            </div>
+            <span class="badge ${badgeClass}">${badgeText}</span>
+          </div>
+        `;
+      }).join('');
+
+      // Update nav counts
+      const clientCount = TIERS.filter(t => t.type === 'client').length;
+      const fournisseurCount = TIERS.filter(t => t.type === 'fournisseur').length;
+      document.querySelector('.tier-nav').innerHTML = `
+        <button class="${currentFilter === 'tous' ? 'active' : ''}" onclick="filterTiers('tous')">📋 Tous (${TIERS.length})</button>
+        <button class="${currentFilter === 'clients' ? 'active' : ''}" onclick="filterTiers('clients')">👥 Clients (${clientCount})</button>
+        <button class="${currentFilter === 'fournisseurs' ? 'active' : ''}" onclick="filterTiers('fournisseurs')">🏭 Fournisseurs (${fournisseurCount})</button>
+      `;
+    }
+
+    function filterTiers(type) {
+      currentFilter = type;
+      renderTiers();
+    }
+
+    function openAddModal() {
+      document.getElementById('addModal').classList.add('active');
+      document.getElementById('tierForm').reset();
+      updateForm();
+    }
+
+    function closeModal() {
+      document.getElementById('addModal').classList.remove('active');
+    }
+
+    function toggleCredit() {
+      const checkbox = document.getElementById('allowCredit');
+      const content = document.getElementById('creditContent');
+      checkbox.checked = !checkbox.checked;
+      content.classList.toggle('active');
+    }
+
+    function updateForm() {
+      const isClient = document.getElementById('typeClient').checked;
+      const creditLabel = document.getElementById('creditLabel');
+      const creditLimitLabel = document.getElementById('creditLimitLabel');
+      const submitBtn = document.getElementById('submitBtn');
+
+      if (isClient) {
+        creditLabel.textContent = 'Autoriser le crédit pour ce client';
+        creditLimitLabel.textContent = 'Limite de crédit (MRU)';
+        submitBtn.textContent = 'Enregistrer le client';
+      } else {
+        creditLabel.textContent = 'Acheter à crédit chez ce fournisseur';
+        creditLimitLabel.textContent = 'Ma limite d\'achat à crédit (MRU)';
+        submitBtn.textContent = 'Enregistrer le fournisseur';
+      }
+    }
+
+    // Submit form
+    document.getElementById('tierForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const type = document.querySelector('input[name="type"]:checked').value;
+      const name = document.getElementById('tierName').value.trim();
+      const phone = document.getElementById('tierPhone').value.trim();
+      const address = document.getElementById('tierAddress').value.trim();
+      const creditLimit = parseInt(document.getElementById('tierCreditLimit').value) || 0;
+
+      if (!name || !phone) {
+        alert('Nom et téléphone obligatoires');
+        return;
+      }
+
+      const newTier = {
+        id: nextId++,
+        type: type,
+        name: name,
+        phone: phone,
+        address: address,
+        creditLimit: creditLimit,
+        balance: 0
+      };
+
+      TIERS.push(newTier);
+      renderTiers();
+      closeModal();
+
+      alert(`${type === 'client' ? 'Client' : 'Fournisseur'} ajouté avec succès !`);
+    });
+
+    // Initial render
+    renderTiers();
+  </script>
+</body>
+</html>

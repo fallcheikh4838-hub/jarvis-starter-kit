@@ -458,8 +458,9 @@
 
 .square-cart-items {
   flex: 1;
-  margin-bottom: 20px;
+  margin-bottom: 12px;
   min-height: 200px;
+  overflow-y: auto;
 }
 
 .square-empty-cart {
@@ -658,7 +659,8 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
-  margin-bottom: 20px;
+  margin-top: auto;
+  flex-shrink: 0;
 }
 
 .square-action-btn {
@@ -697,18 +699,20 @@
 .square-checkout-panel {
   background: white;
   border-left: 1px solid #e5e7eb;
-  padding: 24px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
+  gap: 12px;
   overflow-y: auto;
+  height: 100%;
 }
 
 /* Totaux */
 .square-totals {
   background: #f9fafb;
   border-radius: 12px;
-  padding: 20px;
-  margin-bottom: 24px;
+  padding: 12px 16px;
+  flex-shrink: 0;
 }
 
 .square-subtotal-line,
@@ -746,7 +750,7 @@
 
 /* Paiement */
 .square-payment-section {
-  margin-bottom: 32px;
+  flex-shrink: 0;
 }
 
 .square-payment-title {
@@ -1178,4 +1182,206 @@
     border-left: none;
     border-top: 1px solid #e5e7eb;
   }
+}
+
+/* ================================================================
+   DROPDOWNS SOPHISTIQUÉS - Client & Paiement
+   ================================================================ */
+
+.square-client-section,
+.square-payment-section-new {
+  margin-bottom: 20px;
+}
+
+.square-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.square-select-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.square-select {
+  width: 100%;
+  height: 50px;
+  padding: 0 40px 0 16px;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #1f2937;
+  background: white;
+  cursor: pointer;
+  transition: all 200ms;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+.square-select:hover {
+  border-color: #d1d5db;
+  background: #f9fafb;
+}
+
+.square-select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.square-select-icon {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: #9ca3af;
+  transition: all 200ms;
+}
+
+.square-select:focus + .square-select-icon {
+  color: #3b82f6;
+}
+
+/* Style des options */
+.square-select option {
+  padding: 12px;
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .square-select {
+    height: 48px;
+    font-size: 14px;
+  }
+
+  .square-label {
+    font-size: 12px;
+  }
+}
+
+/* ================================================================
+   DESIGN CLIENT ÉLÉGANT MINIMALISTE
+   ================================================================ */
+
+.client-select-elegant {
+  position: relative;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.client-select-elegant-trigger {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: white;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 200ms;
+}
+
+.client-select-elegant-trigger:hover {
+  border-color: #3b82f6;
+  background: #f9fafb;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.1);
+}
+
+.client-avatar-elegant {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.client-info-elegant {
+  flex: 1;
+  min-width: 0;
+}
+
+.client-name-elegant {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.client-credit-elegant {
+  font-size: 12px;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.client-credit-elegant.has-credit {
+  color: #ef4444;
+  font-weight: 600;
+}
+
+.select-icon-elegant {
+  color: #9ca3af;
+  flex-shrink: 0;
+  transition: transform 200ms;
+}
+
+.client-select-elegant-trigger:hover .select-icon-elegant {
+  color: #3b82f6;
+  transform: translateY(2px);
+}
+
+/* Dropdown liste des clients */
+.client-dropdown-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 4px;
+  background: white;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  max-height: 320px;
+  overflow-y: auto;
+  z-index: 100;
+}
+
+.client-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: background 150ms;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.client-dropdown-item:last-child {
+  border-bottom: none;
+}
+
+.client-dropdown-item:hover {
+  background: #f9fafb;
+}
+
+.client-dropdown-item:active {
+  background: #f3f4f6;
 }

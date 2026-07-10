@@ -90,13 +90,41 @@ const Caisse = {
 
         <!-- Colonne 2 : Panier -->
         <div class="square-cart-panel">
-          <div class="square-customer-badge" id="caisseCustomerBadge">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-              <circle cx="12" cy="7" r="4"></circle>
-            </svg>
-            <span>Client anonyme</span>
-            <button class="square-btn-change" onclick="Caisse.showCustomerSelect()">Changer</button>
+          <!-- Sélection Client - Design Élégant -->
+          <div class="client-select-elegant" id="caisseClientSelectContainer">
+            <div class="client-select-elegant-trigger" onclick="Caisse.toggleClientDropdown()">
+              <div class="client-avatar-elegant">CA</div>
+              <div class="client-info-elegant">
+                <div class="client-name-elegant">Client anonyme</div>
+                <div class="client-credit-elegant">Sélectionner un client</div>
+              </div>
+              <svg class="select-icon-elegant" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+            <div class="client-dropdown-list" id="caisseClientDropdownList" style="display: none;">
+              <div class="client-dropdown-item" onclick="Caisse.selectCustomer(null)">
+                <div class="client-avatar-elegant">CA</div>
+                <div class="client-info-elegant">
+                  <div class="client-name-elegant">Client anonyme</div>
+                  <div class="client-credit-elegant">Aucun crédit</div>
+                </div>
+              </div>
+              ${this.customers.map(c => {
+                const initials = c.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+                const creditText = c.credit_balance > 0 ? `${c.credit_balance.toLocaleString()} MRU` : 'Aucun crédit';
+                const creditClass = c.credit_balance > 0 ? 'has-credit' : '';
+                return `
+                  <div class="client-dropdown-item" onclick="Caisse.selectCustomer(${c.id})">
+                    <div class="client-avatar-elegant">${initials}</div>
+                    <div class="client-info-elegant">
+                      <div class="client-name-elegant">${c.name}</div>
+                      <div class="client-credit-elegant ${creditClass}">${creditText}</div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
           </div>
 
           <div class="square-cart-items" id="caisseCartItems">
@@ -140,7 +168,6 @@ const Caisse = {
           </div>
 
           <div class="square-payment-section">
-            <div class="square-payment-title">Mode de paiement</div>
             <div class="square-payment-grid">
               <button class="square-payment-tile active" data-method="cash" onclick="Caisse.selectPayment('cash')">
                 <div class="payment-icon">
@@ -212,69 +239,82 @@ const Caisse = {
     `).join('');
   },
 
-  showCustomerSelect() {
-    const customerList = this.customers.map(c =>
-      `<div class="square-customer-item" onclick="Caisse.selectCustomer(${c.id}); document.querySelector('.modal-overlay').remove();" style="padding: 12px; cursor: pointer; border-bottom: 1px solid #e5e7eb; display: flex; align-items: center; gap: 12px;">
-        <div style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 16px;">${c.name.charAt(0)}</div>
-        <div style="flex: 1;">
-          <div style="font-weight: 600; font-size: 14px;">${c.name}</div>
-          <div style="font-size: 12px; color: #6b7280;">${c.phone || ''}</div>
-        </div>
-        ${c.credit_balance > 0 ? `<div style="font-size: 13px; font-weight: 600; color: #ef4444;">${c.credit_balance.toLocaleString()} MRU</div>` : ''}
-      </div>`
-    ).join('');
+  toggleClientDropdown() {
+    const dropdown = document.getElementById('caisseClientDropdownList');
+    if (!dropdown) return;
 
-    // Afficher une modale simple avec la liste des clients
-    const modalHTML = `
-      <div class="modal-overlay" onclick="this.remove()">
-        <div class="modal-container" onclick="event.stopPropagation()" style="max-width: 500px;">
-          <div class="modal-header">
-            <div class="modal-title">Sélectionner un client</div>
-            <button class="modal-close" onclick="this.closest('.modal-overlay').remove()">×</button>
-          </div>
-          <div class="modal-body">
-            <div onclick="Caisse.selectCustomer(null); this.closest('.modal-overlay').remove();" style="padding: 12px; cursor: pointer; border-bottom: 1px solid var(--border);">
-              <strong>Client anonyme</strong>
-            </div>
-            ${customerList}
-          </div>
-        </div>
-      </div>
-    `;
-    document.body.insertAdjacentHTML('beforeend', modalHTML);
+    const isVisible = dropdown.style.display === 'block';
+    dropdown.style.display = isVisible ? 'none' : 'block';
+
+    // Fermer au clic extérieur
+    if (!isVisible) {
+      setTimeout(() => {
+        const closeOnClickOutside = (e) => {
+          if (!e.target.closest('.client-select-elegant')) {
+            dropdown.style.display = 'none';
+            document.removeEventListener('click', closeOnClickOutside);
+          }
+        };
+        document.addEventListener('click', closeOnClickOutside);
+      }, 10);
+    }
   },
 
   selectCustomer(customerId) {
-    if (!customerId) {
+    // Fermer le dropdown
+    const dropdown = document.getElementById('caisseClientDropdownList');
+    if (dropdown) dropdown.style.display = 'none';
+
+    // Convertir en nombre si c'est une string
+    const id = customerId ? parseInt(customerId) : null;
+
+    const trigger = document.querySelector('.client-select-elegant-trigger');
+    if (!trigger) return;
+
+    if (!id) {
       this.selectedCustomer = null;
-      document.getElementById('caisseCustomerBadge').innerHTML = `
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-          <circle cx="12" cy="7" r="4"></circle>
+      console.log('✅ Client sélectionné : Anonyme');
+
+      // Réinitialiser l'affichage
+      trigger.innerHTML = `
+        <div class="client-avatar-elegant">CA</div>
+        <div class="client-info-elegant">
+          <div class="client-name-elegant">Client anonyme</div>
+          <div class="client-credit-elegant">Sélectionner un client</div>
+        </div>
+        <svg class="select-icon-elegant" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="6 9 12 15 18 9"></polyline>
         </svg>
-        <span>Client anonyme</span>
-        <button class="square-btn-change" onclick="Caisse.showCustomerSelect()">Changer</button>
       `;
       return;
     }
 
-    const customer = this.customers.find(c => c.id === customerId);
-    if (!customer) return;
+    const customer = this.customers.find(c => c.id === id);
+    if (!customer) {
+      console.warn('⚠️ Client non trouvé:', id);
+      return;
+    }
 
     this.selectedCustomer = customer;
-    document.getElementById('caisseCustomerBadge').innerHTML = `
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-        <circle cx="12" cy="7" r="4"></circle>
-      </svg>
-      <span>${customer.name}</span>
-      ${customer.credit_balance > 0 ? `<span style="margin-left: 8px; font-size: 12px; color: #ef4444; font-weight: 600;">${customer.credit_balance.toLocaleString()} MRU</span>` : ''}
-      <button class="square-btn-change" onclick="Caisse.showCustomerSelect()">Changer</button>
-    `;
+    console.log('✅ Client sélectionné:', customer.name, `(Crédit: ${customer.credit_balance} MRU)`);
 
-    // Fermer la modale
-    const modal = document.querySelector('.modal-overlay');
-    if (modal) modal.remove();
+    // Mettre à jour l'affichage élégant
+    const initials = customer.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+    const creditText = customer.credit_balance > 0
+      ? `${customer.credit_balance.toLocaleString()} MRU crédit`
+      : 'Aucun crédit';
+    const creditClass = customer.credit_balance > 0 ? 'has-credit' : '';
+
+    trigger.innerHTML = `
+      <div class="client-avatar-elegant">${initials}</div>
+      <div class="client-info-elegant">
+        <div class="client-name-elegant">${customer.name}</div>
+        <div class="client-credit-elegant ${creditClass}">${creditText}</div>
+      </div>
+      <svg class="select-icon-elegant" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="6 9 12 15 18 9"></polyline>
+      </svg>
+    `;
   },
 
   addToCart(productId) {
@@ -450,9 +490,27 @@ const Caisse = {
   },
 
   async checkout() {
+    // Validation 1 : Panier vide
     if (this.cart.length === 0) {
-      UI.showToast('Panier vide', 'error');
+      UI.showToast('❌ Panier vide', 'error');
       return;
+    }
+
+    // Calcul du total
+    const total = this.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+    // Validation 2 : Paiement à crédit
+    if (this.selectedPaymentMethod === 'credit') {
+      if (!this.selectedCustomer) {
+        UI.showToast('❌ Veuillez sélectionner un client pour le paiement à crédit', 'error');
+        return;
+      }
+
+      const newBalance = this.selectedCustomer.credit_balance + total;
+      if (newBalance > this.selectedCustomer.credit_limit) {
+        UI.showToast(`❌ Limite de crédit dépassée ! Limite : ${this.selectedCustomer.credit_limit.toLocaleString()} MRU`, 'error');
+        return;
+      }
     }
 
     const paymentMap = {
@@ -468,40 +526,70 @@ const Caisse = {
         product_id: item.id,
         quantity: item.quantity,
         unit_price: item.price
-      }))
+      })),
+      total_amount: total
     };
 
     try {
       const btn = document.getElementById('caisseCheckoutBtn');
+      const originalHTML = btn.innerHTML;
+
       btn.disabled = true;
-      btn.textContent = 'Traitement...';
+      btn.innerHTML = '<span>Traitement...</span>';
 
-      await API.post('/sales', saleData);
+      // Mode mock
+      if (typeof MOCK_MODE !== 'undefined' && MOCK_MODE) {
+        // Simuler un délai
+        await new Promise(resolve => setTimeout(resolve, 800));
 
-      UI.showToast('Vente enregistrée avec succès', 'success');
+        // Si paiement à crédit, mettre à jour le solde du client
+        if (this.selectedPaymentMethod === 'credit' && this.selectedCustomer) {
+          const customer = this.customers.find(c => c.id === this.selectedCustomer.id);
+          if (customer) {
+            customer.credit_balance += total;
+            console.log(`✅ Crédit mis à jour: ${customer.name} → ${customer.credit_balance} MRU`);
+          }
+        }
+
+        UI.showToast(`✅ Vente enregistrée : ${total.toLocaleString()} MRU`, 'success');
+      } else {
+        // Mode API réel
+        await api.post(CONFIG.ENDPOINTS.SALES, saleData);
+        UI.showToast('✅ Vente enregistrée avec succès', 'success');
+      }
 
       // Réinitialiser
       this.cart = [];
       this.selectedCustomer = null;
       this.selectedPaymentMethod = 'cash';
+
       this.renderCart();
-      this.selectCustomer(null);
-      this.selectPayment('cash');
+
+      // Réinitialiser le select client
+      const clientSelect = document.getElementById('caisseClientSelect');
+      if (clientSelect) clientSelect.value = '';
+
+      // Réinitialiser les boutons de paiement
+      document.querySelectorAll('.square-payment-tile').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      const cashBtn = document.querySelector('[data-method="cash"]');
+      if (cashBtn) cashBtn.classList.add('active');
 
       btn.disabled = false;
-      btn.textContent = 'Encaisser';
+      btn.innerHTML = originalHTML;
 
       // Rafraîchir les produits pour mettre à jour les stocks
       await this.loadData();
       this.renderProducts();
 
     } catch (error) {
-      console.error('Erreur checkout:', error);
-      UI.showToast('Erreur lors de l\'enregistrement', 'error');
+      console.error('❌ Erreur checkout:', error);
+      UI.showToast('❌ Erreur lors de l\'enregistrement', 'error');
 
       const btn = document.getElementById('caisseCheckoutBtn');
       btn.disabled = false;
-      btn.textContent = 'Encaisser';
+      btn.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Encaisser</span>';
     }
   }
 };

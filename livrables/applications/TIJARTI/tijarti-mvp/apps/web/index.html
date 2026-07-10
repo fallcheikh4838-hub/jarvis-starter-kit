@@ -132,11 +132,27 @@
   </div>
 
   <script src="assets/js/config.js"></script>
+  <script src="assets/js/mock-data.js"></script>
   <script src="assets/js/api.js"></script>
   <script src="assets/js/auth.js"></script>
   <script src="assets/js/ui.js"></script>
 
   <script>
+    // En mode MOCK, redirection automatique vers l'application
+    if (typeof MOCK_MODE !== 'undefined' && MOCK_MODE) {
+      console.log('🎭 Mode démo détecté : Redirection automatique vers l\'application');
+      // Créer tokens factices
+      localStorage.setItem('tijarti_access_token', 'demo-token-' + Date.now());
+      localStorage.setItem('tijarti_tenant_id', 'demo-tenant-1');
+      localStorage.setItem('tijarti_user', JSON.stringify({
+        id: 1,
+        email: 'demo@tijarti.com',
+        full_name: 'Utilisateur Démo'
+      }));
+      // Redirection immédiate
+      window.location.href = '/app.html';
+    }
+
     // Toggle entre login et register
     const loginForm = document.getElementById('loginForm');
     const registerForm = document.getElementById('registerForm');
