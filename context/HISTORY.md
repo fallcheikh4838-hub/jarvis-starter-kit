@@ -9,6 +9,25 @@
 
 ## 2026-07-10
 
+### Refonte TIJARTI : Gestion Tiers (Clients + Fournisseurs)
+- **Insight majeur :** Application doit gérer CLIENTS + FOURNISSEURS (pas seulement clients), car c'est la vraie réalité comptable
+- **Feedback utilisateur :** Les formulaires proposés étaient trop complexes (12 champs, jauges, badges), besoin de simplicité
+- **Solution :** Création approche "Tiers" avec formulaire unifié ultra-simple (5 champs essentiels)
+- **Travail effectué :**
+  - Modification `products.js` : Formulaire Option 2 (progressif) avec section fournisseur extensible
+  - Modification `customers.js` : Formulaire Option 2 (visuel) avec gestion crédit et badges
+  - Création de 22 fichiers de documentation (MD et HTML) : designs, approches, démos
+  - Application standalone complète et testée : `APPLICATION_COMPLETE_TIERS.html`
+- **Fonctionnalités principales :**
+  - Navigation à 3 onglets : Tous / Clients / Fournisseurs
+  - Radio button "Client ou Fournisseur" dans le formulaire
+  - Texte adaptatif selon le type (crédit client vs dette fournisseur)
+  - Formulaire simple : Nom, Téléphone, Adresse, Section crédit optionnelle
+- **État actuel :** Application démo fonctionnelle à 100%, modifications dans app principale nécessitent vidage cache navigateur
+- **Prochaine étape :** Intégrer l'approche Tiers dans l'application principale TIJARTI avec données mock enrichies
+
+---
+
 ### Tests Complets de TIJARTI MVP + Accès Direct Sans Inscription
 - **Contexte:** Session de tests techniques approfondie sur l'application TIJARTI MVP (application de gestion boutique)
 - **Travail effectué:** Analyse complète du code source (~3000 lignes), validation de la logique métier de 11 modules JavaScript, vérification des données mock, test des scénarios utilisateur (logique)
