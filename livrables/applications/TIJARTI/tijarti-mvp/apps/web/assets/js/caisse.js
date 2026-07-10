@@ -15,8 +15,23 @@ const Caisse = {
     try {
       // Mode mock
       if (typeof MOCK_MODE !== 'undefined' && MOCK_MODE) {
-        this.products = MOCK_DATA.products || [];
-        this.customers = MOCK_DATA.customers || [];
+        // Normaliser les données MOCK pour correspondre au format attendu
+        this.products = (MOCK_DATA.products || []).map(p => ({
+          id: p.id,
+          name: p.name,
+          selling_price: p.price || p.selling_price,
+          current_stock: p.stock_quantity !== undefined ? p.stock_quantity : p.current_stock,
+          unit: p.unit,
+          category: p.category
+        }));
+
+        this.customers = (MOCK_DATA.customers || []).map(c => ({
+          id: c.id,
+          name: c.full_name || c.name,
+          phone: c.phone,
+          credit_balance: c.credit_balance || 0,
+          credit_limit: c.credit_limit || 0
+        }));
       } else {
         // Mode API réel
         const productsResponse = await api.get(CONFIG.ENDPOINTS.PRODUCTS);
@@ -26,17 +41,23 @@ const Caisse = {
         this.customers = customersResponse.success ? customersResponse.data : [];
       }
 
-      console.log('Produits chargés:', this.products.length);
-      console.log('Clients chargés:', this.customers.length);
+      console.log('✅ Produits chargés:', this.products.length);
+      console.log('✅ Clients chargés:', this.customers.length);
+      if (this.products.length > 0) {
+        console.log('Premier produit:', this.products[0]);
+      }
+      if (this.customers.length > 0) {
+        console.log('Premier client:', this.customers[0]);
+      }
 
       if (this.products.length === 0) {
-        console.warn('Aucun produit chargé');
+        console.warn('⚠️ Aucun produit chargé');
       }
       if (this.customers.length === 0) {
-        console.warn('Aucun client chargé');
+        console.warn('⚠️ Aucun client chargé');
       }
     } catch (error) {
-      console.error('Erreur chargement données caisse:', error);
+      console.error('❌ Erreur chargement données caisse:', error);
       this.products = [];
       this.customers = [];
       UI.showToast('Erreur de chargement', 'error');
@@ -192,17 +213,16 @@ const Caisse = {
   },
 
   showCustomerSelect() {
-    const customerList = this.customers.map(c => {
-      const customerName = c.name || c.full_name || 'Client';
-      return `<div class="square-customer-item" onclick="Caisse.selectCustomer(${c.id})">
-        <div class="square-customer-avatar">${customerName.charAt(0)}</div>
-        <div class="square-customer-info">
-          <div class="square-customer-name">${customerName}</div>
-          <div class="square-customer-phone">${c.phone || ''}</div>
+    const customerList = this.customers.map(c =>
+      `<div class="square-customer-item" onclick="Caisse.selectCustomer(${c.id}); document.querySelector('.modal-overlay').remove();" style="padding: 12px; cursor: pointer; border-bottom: 1px solid #e5e7eb; display: flex; align-items: center; gap: 12px;">
+        <div style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 16px;">${c.name.charAt(0)}</div>
+        <div style="flex: 1;">
+          <div style="font-weight: 600; font-size: 14px;">${c.name}</div>
+          <div style="font-size: 12px; color: #6b7280;">${c.phone || ''}</div>
         </div>
-        ${c.credit_balance > 0 ? `<div class="square-customer-credit">${c.credit_balance.toLocaleString()} MRU</div>` : ''}
-      </div>`;
-    }).join('');
+        ${c.credit_balance > 0 ? `<div style="font-size: 13px; font-weight: 600; color: #ef4444;">${c.credit_balance.toLocaleString()} MRU</div>` : ''}
+      </div>`
+    ).join('');
 
     // Afficher une modale simple avec la liste des clients
     const modalHTML = `
@@ -242,14 +262,13 @@ const Caisse = {
     if (!customer) return;
 
     this.selectedCustomer = customer;
-    const customerName = customer.name || customer.full_name || 'Client';
     document.getElementById('caisseCustomerBadge').innerHTML = `
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
         <circle cx="12" cy="7" r="4"></circle>
       </svg>
-      <span>${customerName}</span>
-      ${customer.credit_balance > 0 ? `<span class="square-customer-credit-inline">${customer.credit_balance.toLocaleString()} MRU</span>` : ''}
+      <span>${customer.name}</span>
+      ${customer.credit_balance > 0 ? `<span style="margin-left: 8px; font-size: 12px; color: #ef4444; font-weight: 600;">${customer.credit_balance.toLocaleString()} MRU</span>` : ''}
       <button class="square-btn-change" onclick="Caisse.showCustomerSelect()">Changer</button>
     `;
 
