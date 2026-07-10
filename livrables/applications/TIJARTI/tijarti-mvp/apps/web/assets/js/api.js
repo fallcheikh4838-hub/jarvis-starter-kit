@@ -3,6 +3,7 @@ class APIClient {
   constructor() {
     this.baseURL = CONFIG.API_URL;
     this.headers = { 'Content-Type': 'application/json' };
+    this.useMockData = typeof MOCK_MODE !== 'undefined' && MOCK_MODE;
   }
 
   getAuthHeaders() {
@@ -15,7 +16,201 @@ class APIClient {
     };
   }
 
+  // Simuler un délai réseau pour le mode mock
+  async mockDelay(ms = 300) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+  }
+
+  // Retourner des données mockées selon l'endpoint
+  async getMockData(endpoint, method, body) {
+    await this.mockDelay();
+
+    // POST /auth/login
+    if (endpoint.includes('/auth/login') && method === 'POST') {
+      return {
+        success: true,
+        data: {
+          tokens: {
+            access_token: 'mock-access-token-' + Date.now(),
+            refresh_token: 'mock-refresh-token-' + Date.now()
+          },
+          user: {
+            id: 1,
+            email: body.email,
+            full_name: 'Utilisateur Démo',
+            tenantMemberships: [{
+              tenant_id: 'demo-tenant-1',
+              role: 'owner'
+            }]
+          }
+        }
+      };
+    }
+
+    // POST /auth/register
+    if (endpoint.includes('/auth/register') && method === 'POST') {
+      return {
+        success: true,
+        data: {
+          tokens: {
+            access_token: 'mock-access-token-' + Date.now(),
+            refresh_token: 'mock-refresh-token-' + Date.now()
+          },
+          user: {
+            id: 1,
+            email: body.email,
+            full_name: body.full_name || 'Utilisateur Démo',
+            tenantMemberships: [{
+              tenant_id: 'demo-tenant-1',
+              role: 'owner'
+            }]
+          }
+        }
+      };
+    }
+
+    // POST /auth/logout
+    if (endpoint.includes('/auth/logout') && method === 'POST') {
+      return { success: true, message: 'Déconnecté' };
+    }
+
+    // GET /products
+    if (endpoint.includes('/products') && method === 'GET') {
+      return MOCK_DATA.products.map(p => ({
+        id: p.id,
+        name: p.name,
+        selling_price: p.price,
+        current_stock: p.stock_quantity,
+        unit: p.unit,
+        category: p.category
+      }));
+    }
+
+    // GET /customers
+    if (endpoint.includes('/customers') && method === 'GET') {
+      return MOCK_DATA.customers.map(c => ({
+        id: c.id,
+        name: c.full_name,
+        phone: c.phone,
+        credit_balance: c.credit_balance,
+        credit_limit: c.credit_limit
+      }));
+    }
+
+    // GET /sales/stats
+    if (endpoint.includes('/sales/stats')) {
+      return {
+        total_revenue: MOCK_DATA.stats.revenue,
+        total_sales: MOCK_DATA.stats.salesCount,
+        average_sale: Math.round(MOCK_DATA.stats.revenue / MOCK_DATA.stats.salesCount)
+      };
+    }
+
+    // GET /sales
+    if (endpoint.includes('/sales') && method === 'GET') {
+      return MOCK_DATA.recentSales;
+    }
+
+    // GET /inventory
+    if (endpoint.includes('/inventory')) {
+      return MOCK_DATA.stockLevels;
+    }
+
+    // POST /products (créer produit)
+    if (endpoint.includes('/products') && method === 'POST') {
+      const newProduct = {
+        id: Math.max(0, ...MOCK_DATA.products.map(p => p.id)) + 1,
+        name: body.name,
+        selling_price: body.selling_price,
+        current_stock: 0,
+        unit: body.unit,
+        category: { name: 'Épicerie' }
+      };
+      MOCK_DATA.products.push({
+        id: newProduct.id,
+        name: body.name,
+        price: body.selling_price,
+        stock_quantity: 0,
+        unit: body.unit,
+        category: { name: 'Épicerie' }
+      });
+      return newProduct;
+    }
+
+    // POST /customers (créer client)
+    if (endpoint.includes('/customers') && method === 'POST') {
+      const newCustomer = {
+        id: Math.max(0, ...MOCK_DATA.customers.map(c => c.id)) + 1,
+        name: body.name,
+        phone: body.phone,
+        credit_balance: 0,
+        credit_limit: body.credit_limit || 0
+      };
+      MOCK_DATA.customers.push({
+        id: newCustomer.id,
+        full_name: body.name,
+        phone: body.phone,
+        credit_balance: 0,
+        credit_limit: body.credit_limit || 0
+      });
+      return newCustomer;
+    }
+
+    // POST /sales (créer vente)
+    if (endpoint.includes('/sales') && method === 'POST') {
+      const total = body.items.reduce((sum, item) => sum + (item.unit_price * item.quantity), 0);
+      const newSale = {
+        id: Math.max(0, ...MOCK_DATA.recentSales.map(s => s.id)) + 1,
+        customer_name: body.customer_id ? MOCK_DATA.customers.find(c => c.id === body.customer_id)?.full_name : 'Client anonyme',
+        total_amount: total,
+        created_at: new Date().toISOString(),
+        items: body.items
+      };
+      MOCK_DATA.recentSales.unshift(newSale);
+
+      // Mettre à jour les stats
+      MOCK_DATA.stats.revenue += total;
+      MOCK_DATA.stats.salesCount++;
+
+      return newSale;
+    }
+
+    // POST /inventory/movements (ajustement stock)
+    if (endpoint.includes('/inventory/movements') && method === 'POST') {
+      const product = MOCK_DATA.products.find(p => p.id === body.product_id);
+      if (product) {
+        if (body.type === 'purchase' || body.type === 'adjustment' || body.type === 'return') {
+          product.stock_quantity += body.quantity;
+        } else if (body.type === 'loss') {
+          product.stock_quantity -= body.quantity;
+        }
+
+        // Mettre à jour stockLevels
+        const stockLevel = MOCK_DATA.stockLevels.find(s => s.product_id === body.product_id);
+        if (stockLevel) {
+          stockLevel.quantity = product.stock_quantity;
+          stockLevel.total_value = product.stock_quantity * stockLevel.unit_price;
+        }
+      }
+      return { success: true, message: 'Stock ajusté' };
+    }
+
+    return { message: 'Endpoint non mockée' };
+  }
+
   async request(endpoint, options = {}) {
+    // Mode mock : retourner données mockées
+    if (this.useMockData) {
+      try {
+        const data = await this.getMockData(endpoint, options.method || 'GET', options.body ? JSON.parse(options.body) : null);
+        return data;
+      } catch (error) {
+        console.error('Mock data error:', error);
+        throw error;
+      }
+    }
+
+    // Mode normal : appeler API réelle
     const url = `${this.baseURL}${endpoint}`;
     const config = {
       ...options,
@@ -114,4 +309,5 @@ class APIClient {
 }
 
 // Instance globale
-const api = new APIClient();
+const API = new APIClient();
+const api = API; // Alias pour compatibilité

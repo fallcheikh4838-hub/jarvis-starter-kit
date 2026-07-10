@@ -1,0 +1,602 @@
+/* ================================================================
+   TIJARTI - CSS RESPONSIVE MOBILE & TABLETTE
+   Optimisation complète pour tous les écrans
+   ================================================================ */
+
+/* ================================================================
+   TABLETTE (iPad, tablettes Android) - 768px à 1024px
+   ================================================================ */
+
+@media (max-width: 1024px) {
+  /* Dashboard KPIs - 2 colonnes sur tablette */
+  .grid-kpi {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: var(--space-4);
+  }
+
+  /* Actions rapides - 2 colonnes */
+  .quick-actions {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: var(--space-3);
+  }
+
+  /* Écran Caisse - Adaptation tablette */
+  .square-body {
+    grid-template-columns: 1fr 380px !important;
+  }
+
+  .square-products-panel {
+    padding: 16px;
+  }
+
+  .square-products-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 10px;
+  }
+
+  /* Modes de paiement sur tablette */
+  .square-payment-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 10px;
+  }
+
+  .square-payment-tile {
+    height: 100px !important;
+    padding: 14px 10px !important;
+  }
+
+  .payment-icon {
+    width: 48px !important;
+    height: 48px !important;
+  }
+
+  .payment-icon svg {
+    width: 30px !important;
+    height: 30px !important;
+  }
+
+  .payment-label {
+    font-size: 13px !important;
+  }
+}
+
+/* ================================================================
+   MOBILE (Smartphones) - Moins de 768px
+   ================================================================ */
+
+@media (max-width: 768px) {
+  /* Header mobile */
+  .app-header {
+    padding: 0 var(--space-4) !important;
+    height: 60px !important;
+  }
+
+  .app-logo {
+    font-size: 20px !important;
+  }
+
+  .app-shop-name {
+    font-size: 13px !important;
+  }
+
+  .app-status {
+    font-size: 11px !important;
+  }
+
+  /* Navigation bas - Optimisée mobile */
+  .app-nav {
+    height: 70px !important;
+    padding: 8px 0 !important;
+  }
+
+  .nav-item {
+    padding: 6px 8px !important;
+    gap: 4px !important;
+  }
+
+  .nav-icon {
+    width: 22px !important;
+    height: 22px !important;
+  }
+
+  .nav-item span {
+    font-size: 11px !important;
+  }
+
+  /* Content mobile - Plus d'espace */
+  .app-content {
+    padding: var(--space-4) !important;
+  }
+
+  /* Dashboard Hero */
+  .dashboard-hero {
+    padding: var(--space-4) !important;
+    margin-bottom: var(--space-4) !important;
+  }
+
+  .hero-greeting {
+    font-size: 22px !important;
+  }
+
+  .hero-date {
+    font-size: 14px !important;
+  }
+
+  /* Dashboard KPIs - 1 colonne sur petit mobile */
+  .grid-kpi {
+    grid-template-columns: 1fr !important;
+    gap: var(--space-3);
+  }
+
+  .kpi-card {
+    padding: var(--space-4) !important;
+  }
+
+  .kpi-label {
+    font-size: 12px !important;
+  }
+
+  .kpi-value {
+    font-size: 28px !important;
+  }
+
+  .kpi-unit {
+    font-size: 13px !important;
+  }
+
+  /* Actions rapides - 2 colonnes mobile */
+  .quick-actions {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: var(--space-3);
+  }
+
+  .quick-action-btn {
+    padding: var(--space-4) !important;
+    min-height: 90px !important;
+  }
+
+  .quick-action-icon {
+    width: 28px !important;
+    height: 28px !important;
+  }
+
+  .quick-action-label {
+    font-size: 13px !important;
+  }
+
+  /* Section titles */
+  .section-title {
+    font-size: 14px !important;
+    margin-bottom: var(--space-3) !important;
+  }
+
+  /* ================================================================
+     ÉCRAN CAISSE - MODE MOBILE
+     ================================================================ */
+
+  .square-body {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+  }
+
+  /* Produits - En haut sur mobile */
+  .square-products-panel {
+    display: block !important;
+    border-right: none !important;
+    border-bottom: 1px solid #e5e7eb !important;
+    padding: var(--space-4) !important;
+    max-height: 40vh !important;
+    overflow-y: auto !important;
+  }
+
+  .square-search-input {
+    height: 44px !important;
+    font-size: 15px !important;
+  }
+
+  .square-products-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+  }
+
+  .square-product-tile {
+    min-height: 100px !important;
+    padding: 12px !important;
+  }
+
+  .square-product-tile-name {
+    font-size: 13px !important;
+  }
+
+  .square-product-tile-price {
+    font-size: 14px !important;
+  }
+
+  .square-product-tile-icon {
+    width: 40px !important;
+    height: 40px !important;
+  }
+
+  .square-product-tile-icon svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  /* Panier - Au milieu sur mobile */
+  .square-cart-panel {
+    flex: 1 !important;
+    padding: var(--space-4) !important;
+    overflow-y: auto !important;
+  }
+
+  .square-customer-badge {
+    padding: 12px !important;
+    font-size: 13px !important;
+  }
+
+  .square-cart-item {
+    padding: 12px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .square-cart-item-name {
+    font-size: 14px !important;
+  }
+
+  .square-qty-btn {
+    width: 32px !important;
+    height: 32px !important;
+    font-size: 16px !important;
+  }
+
+  .square-qty-input {
+    width: 50px !important;
+    height: 32px !important;
+    font-size: 14px !important;
+  }
+
+  /* Checkout panel - En bas fixe sur mobile */
+  .square-checkout-panel {
+    position: sticky !important;
+    bottom: 0 !important;
+    background: white !important;
+    border-left: none !important;
+    border-top: 2px solid #e5e7eb !important;
+    padding: var(--space-4) !important;
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08) !important;
+    z-index: 10 !important;
+  }
+
+  .square-totals {
+    padding: var(--space-4) !important;
+    margin-bottom: var(--space-4) !important;
+  }
+
+  .square-subtotal-line,
+  .square-tax-line {
+    font-size: 13px !important;
+    padding: 6px 0 !important;
+  }
+
+  .square-total-line {
+    font-size: 18px !important;
+    padding-top: 12px !important;
+    margin-top: 12px !important;
+  }
+
+  .square-total-line span:last-child {
+    font-size: 20px !important;
+  }
+
+  /* Modes de paiement mobile */
+  .square-payment-section {
+    margin-bottom: var(--space-4) !important;
+  }
+
+  .square-payment-title {
+    font-size: 11px !important;
+    margin-bottom: 12px !important;
+  }
+
+  .square-payment-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 8px !important;
+  }
+
+  .square-payment-tile {
+    height: 90px !important;
+    padding: 10px 8px !important;
+    border-radius: 10px !important;
+  }
+
+  .payment-icon {
+    width: 44px !important;
+    height: 44px !important;
+  }
+
+  .payment-icon svg {
+    width: 28px !important;
+    height: 28px !important;
+  }
+
+  .payment-label {
+    font-size: 12px !important;
+  }
+
+  /* Bouton Encaisser mobile */
+  .square-btn-primary {
+    height: 56px !important;
+    font-size: 16px !important;
+    border-radius: 12px !important;
+  }
+
+  .square-btn-primary svg {
+    width: 22px !important;
+    height: 22px !important;
+  }
+
+  /* ================================================================
+     PRODUITS, CLIENTS, STOCK - MOBILE
+     ================================================================ */
+
+  .search-wrapper {
+    margin-bottom: var(--space-4) !important;
+  }
+
+  .search-input {
+    height: 44px !important;
+    font-size: 15px !important;
+    padding: 0 var(--space-4) 0 44px !important;
+  }
+
+  /* Cartes produits mobile */
+  .products-list {
+    gap: var(--space-3) !important;
+  }
+
+  .product-card {
+    padding: var(--space-4) !important;
+  }
+
+  .product-name {
+    font-size: 15px !important;
+  }
+
+  .product-category,
+  .product-stock {
+    font-size: 12px !important;
+  }
+
+  .product-price {
+    font-size: 16px !important;
+  }
+
+  /* Cartes clients mobile */
+  .customer-card {
+    gap: var(--space-3) !important;
+  }
+
+  .customer-row {
+    padding: var(--space-4) !important;
+  }
+
+  .customer-name {
+    font-size: 15px !important;
+  }
+
+  .customer-phone {
+    font-size: 12px !important;
+  }
+
+  .credit-badge {
+    font-size: 12px !important;
+    padding: 6px 10px !important;
+  }
+
+  /* Activité récente mobile */
+  .activity-item {
+    padding: var(--space-4) !important;
+  }
+
+  .activity-title {
+    font-size: 14px !important;
+  }
+
+  .activity-meta {
+    font-size: 12px !important;
+  }
+
+  .activity-amount {
+    font-size: 15px !important;
+  }
+
+  /* ================================================================
+     MODALES - MOBILE
+     ================================================================ */
+
+  .modal-overlay {
+    padding: 0 !important;
+  }
+
+  .modal-container {
+    max-width: 100% !important;
+    width: 100% !important;
+    height: 100vh !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    max-height: 100vh !important;
+  }
+
+  .modal-header {
+    padding: var(--space-4) !important;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .modal-title {
+    font-size: 18px !important;
+  }
+
+  .modal-body {
+    padding: var(--space-4) !important;
+    max-height: calc(100vh - 140px) !important;
+    overflow-y: auto !important;
+  }
+
+  .modal-footer {
+    padding: var(--space-4) !important;
+    border-top: 1px solid var(--border);
+    gap: var(--space-3) !important;
+  }
+
+  /* Formulaires dans modales mobile */
+  .form-group {
+    margin-bottom: var(--space-4) !important;
+  }
+
+  .form-label {
+    font-size: 13px !important;
+    margin-bottom: 8px !important;
+  }
+
+  .form-input {
+    height: 44px !important;
+    font-size: 15px !important;
+    padding: 0 var(--space-4) !important;
+  }
+
+  textarea.form-input {
+    padding: var(--space-3) !important;
+    min-height: 80px !important;
+  }
+
+  .form-row {
+    flex-direction: column !important;
+    gap: var(--space-4) !important;
+  }
+
+  /* Boutons mobile */
+  .btn {
+    height: 48px !important;
+    font-size: 15px !important;
+    padding: 0 var(--space-5) !important;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    width: 100% !important;
+  }
+
+  /* ================================================================
+     UTILITAIRES MOBILE
+     ================================================================ */
+
+  /* Scroll optimisé tactile */
+  .app-content,
+  .modal-body,
+  .square-products-panel,
+  .square-cart-panel {
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior: contain !important;
+  }
+
+  /* Touch target minimum 44px */
+  button,
+  a,
+  .nav-item,
+  .quick-action-btn,
+  .square-payment-tile {
+    min-height: 44px !important;
+    min-width: 44px !important;
+  }
+
+  /* Désactiver le zoom sur les inputs */
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* ================================================================
+   TRÈS PETIT MOBILE - Moins de 375px
+   ================================================================ */
+
+@media (max-width: 375px) {
+  .app-logo {
+    font-size: 18px !important;
+  }
+
+  .app-shop-name {
+    display: none !important;
+  }
+
+  .hero-greeting {
+    font-size: 20px !important;
+  }
+
+  .kpi-value {
+    font-size: 24px !important;
+  }
+
+  .quick-actions {
+    grid-template-columns: 1fr !important;
+  }
+
+  .square-products-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .square-payment-grid {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  .square-payment-tile {
+    height: 80px !important;
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    gap: 16px !important;
+    padding: 12px 16px !important;
+  }
+
+  .payment-icon {
+    width: 48px !important;
+    height: 48px !important;
+  }
+
+  .payment-label {
+    font-size: 15px !important;
+    text-align: left !important;
+  }
+}
+
+/* ================================================================
+   ORIENTATION PAYSAGE MOBILE
+   ================================================================ */
+
+@media (max-width: 768px) and (orientation: landscape) {
+  .app-header {
+    height: 50px !important;
+  }
+
+  .app-nav {
+    height: 60px !important;
+  }
+
+  .square-products-panel {
+    max-height: 30vh !important;
+  }
+
+  .square-checkout-panel {
+    padding: var(--space-3) !important;
+  }
+
+  .square-payment-tile {
+    height: 70px !important;
+  }
+
+  .square-btn-primary {
+    height: 48px !important;
+  }
+}

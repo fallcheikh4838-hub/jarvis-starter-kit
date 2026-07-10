@@ -6,8 +6,10 @@
   <title>TIJARTI — Gestion Boutique</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/pos-square.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
 </head>
 <body>
   <div class="app-shell">
@@ -108,7 +110,12 @@
       <!-- Screen: Produits -->
       <section class="screen" id="screenProduits" data-od-id="screen-produits">
         <div class="section">
-          <div class="section-title">Produits</div>
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-4);">
+            <div class="section-title" style="margin-bottom: 0;">Produits</div>
+            <button class="btn btn-primary" onclick="Modals.showNewProduct()" style="padding: var(--space-2) var(--space-4);">
+              + Nouveau
+            </button>
+          </div>
           <div class="search-wrapper">
             <input type="text" class="search-input" id="productSearch" placeholder="Rechercher un produit..." />
           </div>
@@ -127,7 +134,12 @@
       <!-- Screen: Clients -->
       <section class="screen" id="screenClients" data-od-id="screen-clients">
         <div class="section">
-          <div class="section-title">Clients</div>
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-4);">
+            <div class="section-title" style="margin-bottom: 0;">Clients</div>
+            <button class="btn btn-primary" onclick="Modals.showNewCustomer()" style="padding: var(--space-2) var(--space-4);">
+              + Nouveau
+            </button>
+          </div>
           <div class="search-wrapper">
             <input type="text" class="search-input" id="customerSearch" placeholder="Rechercher un client..." />
           </div>
@@ -139,6 +151,16 @@
               </div>
               <div class="credit-badge ok">0 MRU</div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen: Caisse -->
+      <section class="screen" id="screenCaisse" data-od-id="screen-caisse">
+        <div class="section">
+          <div class="section-title">Point de vente</div>
+          <div id="caisseContent">
+            <p>Chargement de la caisse...</p>
           </div>
         </div>
       </section>
@@ -183,17 +205,17 @@
         <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"></line><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
         <span>Produits</span>
       </button>
+      <button class="nav-item" data-screen="screenCaisse" aria-label="Caisse">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+        <span>Caisse</span>
+      </button>
       <button class="nav-item" data-screen="screenClients" aria-label="Clients">
         <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
         <span>Clients</span>
       </button>
-      <button class="nav-item" data-screen="screenStock" aria-label="Stock">
-        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
-        <span>Stock</span>
-      </button>
-      <button class="nav-item" data-screen="screenParametres" aria-label="Paramètres">
-        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M12 1v6m0 6v6m-9-9h6m6 0h6m-9-9l-5.7 5.7m14.4 0L18.4 18.4m-14.8 0l5.7-5.7"></path></svg>
-        <span>Paramètres</span>
+      <button class="nav-item" data-screen="screenParametres" aria-label="Plus">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg>
+        <span>Plus</span>
       </button>
     </nav>
   </div>
@@ -204,6 +226,8 @@
   <script src="assets/js/api.js"></script>
   <script src="assets/js/auth.js"></script>
   <script src="assets/js/ui.js"></script>
+  <script src="assets/js/modals.js"></script>
+  <script src="assets/js/caisse.js"></script>
   <script src="assets/js/dashboard.js"></script>
   <script src="assets/js/products.js"></script>
   <script src="assets/js/customers.js"></script>

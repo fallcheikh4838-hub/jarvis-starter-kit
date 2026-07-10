@@ -57,6 +57,10 @@ function initNavigation() {
             await Customers.init();
             break;
 
+          case 'screenCaisse':
+            await Caisse.init();
+            break;
+
           case 'screenStock':
             await Inventory.init();
             break;
@@ -82,19 +86,15 @@ function initQuickActions() {
     btn.addEventListener('click', () => {
       switch (action) {
         case 'new-sale':
-          // TODO: Ouvrir modale caisse/POS
-          UI.showToast('Fonctionnalité en développement: Nouvelle vente');
+          Modals.showNewSale();
           break;
 
         case 'adjust-stock':
-          // Aller vers l'écran stock
-          UI.showScreen('screenStock');
-          Inventory.init();
+          Modals.showStockAdjustment();
           break;
 
         case 'new-customer':
-          // TODO: Ouvrir modale nouveau client
-          UI.showToast('Fonctionnalité en développement: Nouveau client');
+          Modals.showNewCustomer();
           break;
 
         case 'reports':
