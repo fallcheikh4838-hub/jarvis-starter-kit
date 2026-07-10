@@ -83,18 +83,27 @@ function initQuickActions() {
   quickActions.forEach(btn => {
     const action = btn.dataset.action;
 
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', async () => {
       switch (action) {
         case 'new-sale':
-          Modals.showNewSale();
+          // Rediriger vers la caisse (POS)
+          UI.showScreen('screenCaisse');
+          await Caisse.init();
           break;
 
         case 'adjust-stock':
-          Modals.showStockAdjustment();
+          // Rediriger vers l'écran Stock
+          UI.showScreen('screenStock');
+          await Inventory.init();
           break;
 
         case 'new-customer':
-          Modals.showNewCustomer();
+          // Rediriger vers l'écran Clients avec le formulaire ouvert
+          UI.showScreen('screenClients');
+          await Customers.init();
+          setTimeout(() => {
+            Customers.showAddForm();
+          }, 100);
           break;
 
         case 'reports':

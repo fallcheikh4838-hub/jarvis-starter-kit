@@ -76,44 +76,69 @@ class APIClient {
 
     // GET /products
     if (endpoint.includes('/products') && method === 'GET') {
-      return MOCK_DATA.products.map(p => ({
-        id: p.id,
-        name: p.name,
-        selling_price: p.price,
-        current_stock: p.stock_quantity,
-        unit: p.unit,
-        category: p.category
-      }));
+      return {
+        success: true,
+        data: MOCK_DATA.products.map(p => ({
+          id: p.id,
+          name: p.name,
+          selling_price: p.price,
+          current_stock: p.stock_quantity,
+          unit: p.unit,
+          category: p.category
+        }))
+      };
     }
 
     // GET /customers
     if (endpoint.includes('/customers') && method === 'GET') {
-      return MOCK_DATA.customers.map(c => ({
-        id: c.id,
-        name: c.full_name,
-        phone: c.phone,
-        credit_balance: c.credit_balance,
-        credit_limit: c.credit_limit
-      }));
+      return {
+        success: true,
+        data: MOCK_DATA.customers.map(c => ({
+          id: c.id,
+          name: c.full_name,
+          phone: c.phone,
+          credit_balance: c.credit_balance,
+          credit_limit: c.credit_limit
+        }))
+      };
     }
 
     // GET /sales/stats
     if (endpoint.includes('/sales/stats')) {
       return {
-        total_revenue: MOCK_DATA.stats.revenue,
-        total_sales: MOCK_DATA.stats.salesCount,
-        average_sale: Math.round(MOCK_DATA.stats.revenue / MOCK_DATA.stats.salesCount)
+        success: true,
+        data: {
+          total_amount: MOCK_DATA.stats.revenue,
+          count: MOCK_DATA.stats.salesCount,
+          average_sale: Math.round(MOCK_DATA.stats.revenue / MOCK_DATA.stats.salesCount),
+          delta: '+2 vs hier'
+        }
       };
     }
 
     // GET /sales
     if (endpoint.includes('/sales') && method === 'GET') {
-      return MOCK_DATA.recentSales;
+      return {
+        success: true,
+        data: MOCK_DATA.recentSales
+      };
+    }
+
+    // GET /inventory/alerts/low-stock
+    if (endpoint.includes('/inventory/alerts/low-stock')) {
+      const lowStockItems = MOCK_DATA.products.filter(p => p.stock_quantity < 10);
+      return {
+        success: true,
+        data: lowStockItems
+      };
     }
 
     // GET /inventory
     if (endpoint.includes('/inventory')) {
-      return MOCK_DATA.stockLevels;
+      return {
+        success: true,
+        data: MOCK_DATA.stockLevels
+      };
     }
 
     // POST /products (créer produit)
@@ -134,7 +159,10 @@ class APIClient {
         unit: body.unit,
         category: { name: 'Épicerie' }
       });
-      return newProduct;
+      return {
+        success: true,
+        data: newProduct
+      };
     }
 
     // POST /customers (créer client)
@@ -153,7 +181,10 @@ class APIClient {
         credit_balance: 0,
         credit_limit: body.credit_limit || 0
       });
-      return newCustomer;
+      return {
+        success: true,
+        data: newCustomer
+      };
     }
 
     // POST /sales (créer vente)
@@ -172,7 +203,10 @@ class APIClient {
       MOCK_DATA.stats.revenue += total;
       MOCK_DATA.stats.salesCount++;
 
-      return newSale;
+      return {
+        success: true,
+        data: newSale
+      };
     }
 
     // POST /inventory/movements (ajustement stock)
@@ -195,7 +229,10 @@ class APIClient {
       return { success: true, message: 'Stock ajusté' };
     }
 
-    return { message: 'Endpoint non mockée' };
+    return {
+      success: false,
+      message: 'Endpoint non mockée'
+    };
   }
 
   async request(endpoint, options = {}) {

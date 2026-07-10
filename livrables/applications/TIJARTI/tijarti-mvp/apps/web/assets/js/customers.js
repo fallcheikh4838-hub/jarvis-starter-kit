@@ -107,6 +107,104 @@ const Customers = {
     });
   },
 
+  showAddForm() {
+    // Créer un formulaire sophistiqué pour ajouter un client
+    const formHTML = `
+      <div style="background: white; border-radius: 12px; padding: 24px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+        <h3 style="margin: 0 0 20px 0; font-size: 18px; font-weight: 600;">Nouveau Client</h3>
+
+        <div style="display: grid; gap: 16px;">
+          <div>
+            <label style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 500; color: #374151;">Nom complet *</label>
+            <input type="text" id="newCustomerName" placeholder="Ex: Fatou Diop"
+              style="width: 100%; padding: 12px; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 14px;" required />
+          </div>
+
+          <div>
+            <label style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 500; color: #374151;">Téléphone</label>
+            <input type="tel" id="newCustomerPhone" placeholder="+222 XX XX XX XX"
+              style="width: 100%; padding: 12px; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 14px;" />
+          </div>
+
+          <div>
+            <label style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 500; color: #374151;">Limite de crédit (MRU)</label>
+            <input type="number" id="newCustomerCreditLimit" placeholder="0" min="0"
+              style="width: 100%; padding: 12px; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 14px;" />
+          </div>
+
+          <div style="display: flex; gap: 12px; margin-top: 8px;">
+            <button onclick="Customers.hideAddForm()"
+              style="flex: 1; padding: 12px; background: #f3f4f6; border: none; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer;">
+              Annuler
+            </button>
+            <button onclick="Customers.submitNewCustomer()"
+              style="flex: 1; padding: 12px; background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer;">
+              Enregistrer
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const container = document.querySelector('[data-od-id="screen-clients"]');
+    if (container) {
+      // Insérer le formulaire au début
+      const existingForm = container.querySelector('#customerAddForm');
+      if (existingForm) {
+        existingForm.remove();
+      }
+
+      const div = document.createElement('div');
+      div.id = 'customerAddForm';
+      div.innerHTML = formHTML;
+      container.insertBefore(div, container.firstChild);
+
+      // Focus sur le premier champ
+      setTimeout(() => {
+        document.getElementById('newCustomerName')?.focus();
+      }, 100);
+    }
+  },
+
+  hideAddForm() {
+    const form = document.getElementById('customerAddForm');
+    if (form) {
+      form.remove();
+    }
+  },
+
+  async submitNewCustomer() {
+    const name = document.getElementById('newCustomerName')?.value.trim();
+    const phone = document.getElementById('newCustomerPhone')?.value.trim();
+    const creditLimit = parseInt(document.getElementById('newCustomerCreditLimit')?.value) || 0;
+
+    if (!name) {
+      UI.showToast('Le nom est obligatoire', 'error');
+      return;
+    }
+
+    try {
+      UI.showLoader();
+
+      const response = await api.post(CONFIG.ENDPOINTS.CUSTOMERS, {
+        name: name,
+        phone: phone,
+        credit_limit: creditLimit
+      });
+
+      if (response.success) {
+        UI.showToast('Client ajouté avec succès', 'success');
+        this.hideAddForm();
+        await this.loadCustomers();
+      }
+    } catch (error) {
+      console.error('Erreur ajout client:', error);
+      UI.showToast('Erreur lors de l\'ajout du client', 'error');
+    } finally {
+      UI.hideLoader();
+    }
+  },
+
   async init() {
     await this.loadCustomers();
     this.setupSearch();

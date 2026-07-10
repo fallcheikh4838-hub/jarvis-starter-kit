@@ -252,3 +252,7 @@ const MOCK_DATA = {
 
 // Mode mock activé
 const MOCK_MODE = true;
+
+// Message de confirmation en console
+console.log('%c🎭 MODE DÉMO ACTIVÉ', 'background: #3b82f6; color: white; font-size: 14px; padding: 8px 12px; border-radius: 4px; font-weight: bold;');
+console.log('%cℹ️ L\'application utilise des données factices (pas de backend requis)', 'color: #3b82f6; font-size: 12px;');
