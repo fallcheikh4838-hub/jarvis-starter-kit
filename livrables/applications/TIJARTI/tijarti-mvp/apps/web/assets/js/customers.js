@@ -107,8 +107,9 @@ const Customers = {
     });
   },
 
-  showAddForm() {
+  showAddForm(autoFocus = false) {
     // Créer un formulaire sophistiqué pour ajouter un client
+    // autoFocus = true focus automatiquement sur le premier champ
     const formHTML = `
       <div style="background: white; border-radius: 12px; padding: 24px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
         <h3 style="margin: 0 0 20px 0; font-size: 18px; font-weight: 600;">Nouveau Client</h3>
@@ -159,10 +160,16 @@ const Customers = {
       div.innerHTML = formHTML;
       container.insertBefore(div, container.firstChild);
 
-      // Focus sur le premier champ
-      setTimeout(() => {
-        document.getElementById('newCustomerName')?.focus();
-      }, 100);
+      // Focus sur le premier champ (toujours, ou seulement si autoFocus)
+      if (autoFocus) {
+        setTimeout(() => {
+          const nameInput = document.getElementById('newCustomerName');
+          if (nameInput) {
+            nameInput.focus();
+            nameInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }, 200);
+      }
     }
   },
 

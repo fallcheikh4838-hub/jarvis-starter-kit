@@ -87,8 +87,9 @@ const Products = {
     });
   },
 
-  showAddForm() {
+  showAddForm(autoOpenNew = false) {
     // Créer une interface à onglets pour gérer les produits
+    // autoOpenNew = true ouvre automatiquement l'onglet Nouveau produit
     const formHTML = `
       <div style="background: white; border-radius: 12px; padding: 24px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);" id="productFormContainer">
         <h3 style="margin: 0 0 20px 0; font-size: 18px; font-weight: 600;">Gestion Produits</h3>
@@ -96,17 +97,17 @@ const Products = {
         <!-- Onglets -->
         <div style="display: flex; gap: 8px; margin-bottom: 24px; border-bottom: 2px solid #e5e7eb;">
           <button onclick="Products.switchTab('existing')" id="tabExisting"
-            style="padding: 12px 24px; background: none; border: none; border-bottom: 3px solid #3b82f6; color: #3b82f6; font-weight: 600; cursor: pointer; margin-bottom: -2px;">
+            style="padding: 12px 24px; background: none; border: none; border-bottom: 3px solid ${autoOpenNew ? 'transparent' : '#3b82f6'}; color: ${autoOpenNew ? '#6b7280' : '#3b82f6'}; font-weight: ${autoOpenNew ? '500' : '600'}; cursor: pointer; margin-bottom: -2px;">
             Produit existant
           </button>
           <button onclick="Products.switchTab('new')" id="tabNew"
-            style="padding: 12px 24px; background: none; border: none; border-bottom: 3px solid transparent; color: #6b7280; font-weight: 500; cursor: pointer; margin-bottom: -2px;">
+            style="padding: 12px 24px; background: none; border: none; border-bottom: 3px solid ${autoOpenNew ? '#3b82f6' : 'transparent'}; color: ${autoOpenNew ? '#3b82f6' : '#6b7280'}; font-weight: ${autoOpenNew ? '600' : '500'}; cursor: pointer; margin-bottom: -2px;">
             Nouveau produit
           </button>
         </div>
 
         <!-- Contenu Onglet 1: Produit existant -->
-        <div id="contentExisting" style="display: block;">
+        <div id="contentExisting" style="display: ${autoOpenNew ? 'none' : 'block'};">
           <div style="display: grid; gap: 16px;">
             <!-- Sélection du produit -->
             <div>
@@ -193,7 +194,7 @@ const Products = {
         </div>
 
         <!-- Contenu Onglet 2: Nouveau produit -->
-        <div id="contentNew" style="display: none;">
+        <div id="contentNew" style="display: ${autoOpenNew ? 'block' : 'none'};">
           <div style="display: grid; gap: 16px;">
             <div>
               <label style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 500; color: #374151;">Nom du produit *</label>
@@ -271,6 +272,17 @@ const Products = {
 
       // Charger la liste des produits dans le select
       this.loadProductsIntoSelect();
+
+      // Si autoOpenNew, focus sur le champ Nom du produit
+      if (autoOpenNew) {
+        setTimeout(() => {
+          const nameInput = document.getElementById('newProductName');
+          if (nameInput) {
+            nameInput.focus();
+            nameInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }, 200);
+      }
     }
   },
 

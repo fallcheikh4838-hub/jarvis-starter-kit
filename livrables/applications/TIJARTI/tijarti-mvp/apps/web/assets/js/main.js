@@ -102,8 +102,17 @@ function initQuickActions() {
           UI.showScreen('screenClients');
           await Customers.init();
           setTimeout(() => {
-            Customers.showAddForm();
-          }, 100);
+            Customers.showAddForm(true);  // true = auto-ouvrir
+          }, 200);
+          break;
+
+        case 'new-product':
+          // Rediriger vers l'écran Produits avec le formulaire ouvert
+          UI.showScreen('screenProduits');
+          await Products.init();
+          setTimeout(() => {
+            Products.showAddForm(true);  // true = auto-ouvrir sur onglet Nouveau
+          }, 200);
           break;
 
         case 'reports':
