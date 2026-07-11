@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Option 6 - Colorful Cards</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f8f9fa;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 24px;
+    }
+
+    .cards-container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sale-card {
+      position: relative;
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      overflow: hidden;
+    }
+
+    .sale-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+    }
+
+    .sale-card.tier-high::before {
+      background: linear-gradient(180deg, #10b981, #059669);
+    }
+
+    .sale-card.tier-medium::before {
+      background: linear-gradient(180deg, #3b82f6, #2563eb);
+    }
+
+    .sale-card.tier-low::before {
+      background: linear-gradient(180deg, #f59e0b, #d97706);
+    }
+
+    .sale-card:hover {
+      transform: translateX(4px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+
+    .card-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .client-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      color: white;
+    }
+
+    .tier-high .client-avatar {
+      background: linear-gradient(135deg, #10b981, #059669);
+    }
+
+    .tier-medium .client-avatar {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+    }
+
+    .tier-low .client-avatar {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+    }
+
+    .card-info h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 4px;
+    }
+
+    .card-time {
+      font-size: 13px;
+      color: #6b7280;
+      font-weight: 500;
+    }
+
+    .card-amount {
+      font-size: 24px;
+      font-weight: 700;
+      font-family: 'SF Mono', monospace;
+    }
+
+    .tier-high .card-amount {
+      color: #10b981;
+    }
+
+    .tier-medium .card-amount {
+      color: #3b82f6;
+    }
+
+    .tier-low .card-amount {
+      color: #f59e0b;
+    }
+
+    .amount-currency {
+      font-size: 14px;
+      color: #9ca3af;
+      margin-left: 4px;
+    }
+
+    .card-body {
+      background: #f9fafb;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .product-line {
+      font-size: 14px;
+      color: #6b7280;
+      padding: 4px 0;
+    }
+
+    .card-footer {
+      display: flex;
+      gap: 8px;
+    }
+
+    .badge {
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .tier-high .badge {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .tier-medium .badge {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .tier-low .badge {
+      background: #fef3c7;
+      color: #92400e;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Option 6 : Colorful Cards</h1>
+
+    <div class="cards-container">
+      <div class="sale-card tier-high">
+        <div class="card-header">
+          <div class="card-left">
+            <div class="client-avatar">AB</div>
+            <div class="card-info">
+              <h3>Aissata Ba</h3>
+              <div class="card-time">Il y a 1h</div>
+            </div>
+          </div>
+          <div class="card-amount">7 500<span class="amount-currency">MRU</span></div>
+        </div>
+        <div class="card-body">
+          <div class="product-line">Huile 5L × 1</div>
+          <div class="product-line">Sucre 2kg × 2</div>
+        </div>
+        <div class="card-footer">
+          <div class="badge">3 articles</div>
+          <div class="badge">Vente importante</div>
+        </div>
+      </div>
+
+      <div class="sale-card tier-medium">
+        <div class="card-header">
+          <div class="card-left">
+            <div class="client-avatar">MS</div>
+            <div class="card-info">
+              <h3>Mamadou Sall</h3>
+              <div class="card-time">Il y a 45 min</div>
+            </div>
+          </div>
+          <div class="card-amount">5 000<span class="amount-currency">MRU</span></div>
+        </div>
+        <div class="card-body">
+          <div class="product-line">Riz 5kg × 1</div>
+        </div>
+        <div class="card-footer">
+          <div class="badge">1 article</div>
+        </div>
+      </div>
+
+      <div class="sale-card tier-medium">
+        <div class="card-header">
+          <div class="card-left">
+            <div class="client-avatar">OK</div>
+            <div class="card-info">
+              <h3>Ousmane Kane</h3>
+              <div class="card-time">Il y a 2h</div>
+            </div>
+          </div>
+          <div class="card-amount">4 200<span class="amount-currency">MRU</span></div>
+        </div>
+        <div class="card-body">
+          <div class="product-line">Thé vert × 3</div>
+          <div class="product-line">Café moulu × 1</div>
+          <div class="product-line">Bissap × 2</div>
+        </div>
+        <div class="card-footer">
+          <div class="badge">6 articles</div>
+        </div>
+      </div>
+
+      <div class="sale-card tier-medium">
+        <div class="card-header">
+          <div class="card-left">
+            <div class="client-avatar">FD</div>
+            <div class="card-info">
+              <h3>Fatou Diop</h3>
+              <div class="card-time">Il y a 15 min</div>
+            </div>
+          </div>
+          <div class="card-amount">3 000<span class="amount-currency">MRU</span></div>
+        </div>
+        <div class="card-body">
+          <div class="product-line">Pain complet × 2</div>
+          <div class="product-line">Lait 1L × 2</div>
+        </div>
+        <div class="card-footer">
+          <div class="badge">2 articles</div>
+        </div>
+      </div>
+
+      <div class="sale-card tier-low">
+        <div class="card-header">
+          <div class="card-left">
+            <div class="client-avatar">AS</div>
+            <div class="card-info">
+              <h3>Aminata Sy</h3>
+              <div class="card-time">Il y a 3h</div>
+            </div>
+          </div>
+          <div class="card-amount">1 800<span class="amount-currency">MRU</span></div>
+        </div>
+        <div class="card-body">
+          <div class="product-line">Tomates × 3kg</div>
+          <div class="product-line">Oignons × 2kg</div>
+        </div>
+        <div class="card-footer">
+          <div class="badge">2 articles</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

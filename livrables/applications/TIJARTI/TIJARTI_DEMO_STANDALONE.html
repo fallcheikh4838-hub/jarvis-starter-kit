@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TIJARTI — Démo Comptabilité</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563EB;
+      --primary-hover: #1D4ED8;
+      --success: #10B981;
+      --danger: #EF4444;
+      --warning: #F59E0B;
+      --background: #F9FAFB;
+      --surface: #FFFFFF;
+      --border: #E5E7EB;
+      --text: #111827;
+      --text-muted: #6B7280;
+      --radius: 8px;
+      --shadow: 0 1px 3px rgba(0,0,0,0.1);
+      --shadow-lg: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .app-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .app-logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+
+    .app-shop-name {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .app-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .dashboard-hero {
+      margin-bottom: 2rem;
+    }
+
+    .hero-greeting {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .hero-date {
+      color: var(--text-muted);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-card.featured {
+      background: linear-gradient(135deg, var(--primary), #3B82F6);
+      color: white;
+      border: none;
+    }
+
+    .kpi-label {
+      font-size: 0.875rem;
+      opacity: 0.8;
+      margin-bottom: 0.5rem;
+    }
+
+    .kpi-value {
+      font-size: 2.5rem;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-unit {
+      font-size: 0.875rem;
+      opacity: 0.8;
+    }
+
+    .kpi-delta {
+      margin-top: 0.75rem;
+      font-size: 0.875rem;
+      opacity: 0.9;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .quick-action-btn {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .quick-action-btn:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .quick-action-icon {
+      width: 40px;
+      height: 40px;
+      color: var(--primary);
+    }
+
+    .quick-action-label {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 1rem;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 2rem;
+    }
+
+    .nav-tab {
+      padding: 0.75rem 1.5rem;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.2s;
+      margin-bottom: -2px;
+    }
+
+    .nav-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+      animation: fadeIn 0.3s;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .table-container {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead {
+      background: var(--background);
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      padding: 1rem;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    td {
+      padding: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    tbody tr:hover {
+      background: var(--background);
+    }
+
+    .btn {
+      padding: 0.625rem 1.25rem;
+      border: none;
+      border-radius: var(--radius);
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 0.875rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: white;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: white;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .badge-success {
+      background: #D1FAE5;
+      color: var(--success);
+    }
+
+    .badge-warning {
+      background: #FEF3C7;
+      color: var(--warning);
+    }
+
+    .badge-danger {
+      background: #FEE2E2;
+      color: var(--danger);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: var(--text-muted);
+    }
+
+    .empty-state-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 1rem;
+      opacity: 0.3;
+    }
+
+    @media (max-width: 768px) {
+      .app-header {
+        padding: 1rem;
+      }
+
+      .app-content {
+        padding: 1rem;
+      }
+
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .quick-actions {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nav-tabs {
+        overflow-x: auto;
+      }
+
+      table {
+        font-size: 0.875rem;
+      }
+
+      th, td {
+        padding: 0.75rem 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="app-logo">TIJARTI</div>
+    <div class="app-shop-name">Boutique du Marché</div>
+    <div style="flex: 1;"></div>
+    <div style="color: var(--success); font-size: 0.875rem;">● En ligne</div>
+  </header>
+
+  <!-- Navigation -->
+  <div class="app-content">
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="showScreen('accueil')">Accueil</button>
+      <button class="nav-tab" onclick="showScreen('caisse')">Caisse</button>
+      <button class="nav-tab" onclick="showScreen('produits')">Produits</button>
+      <button class="nav-tab" onclick="showScreen('clients')">Clients</button>
+      <button class="nav-tab" onclick="showScreen('fournisseurs')">Fournisseurs</button>
+    </div>
+
+    <!-- Screen: Accueil -->
+    <section class="screen active" id="screenAccueil">
+      <div class="dashboard-hero">
+        <div class="hero-greeting">Bonjour, Omar</div>
+        <div class="hero-date">Aujourd'hui · <span id="currentDate"></span></div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card featured">
+          <div class="kpi-label">Chiffre d'affaires</div>
+          <div class="kpi-value">45,750</div>
+          <div class="kpi-unit">MRU</div>
+          <div class="kpi-delta">+12% vs hier</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Ventes</div>
+          <div class="kpi-value">23</div>
+          <div class="kpi-unit">transactions</div>
+          <div class="kpi-delta">+5 depuis hier</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Crédit en cours</div>
+          <div class="kpi-value">8,200</div>
+          <div class="kpi-unit">MRU</div>
+          <div class="kpi-delta">3 clients</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Stock bas</div>
+          <div class="kpi-value">4</div>
+          <div class="kpi-unit">produits</div>
+          <div class="kpi-delta">À réapprovisionner</div>
+        </div>
+      </div>
+
+      <div class="section-title">Actions rapides</div>
+      <div class="quick-actions">
+        <button class="quick-action-btn" onclick="showScreen('caisse')">
+          <svg class="quick-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <div class="quick-action-label">Nouvelle vente</div>
+        </button>
+        <button class="quick-action-btn" onclick="showScreen('produits')">
+          <svg class="quick-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+          </svg>
+          <div class="quick-action-label">Nouveau produit</div>
+        </button>
+        <button class="quick-action-btn" onclick="showScreen('clients')">
+          <svg class="quick-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <div class="quick-action-label">Nouveau client</div>
+        </button>
+        <button class="quick-action-btn">
+          <svg class="quick-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          <div class="quick-action-label">Rapports</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Screen: Caisse -->
+    <section class="screen" id="screenCaisse">
+      <div class="section-title">Point de vente</div>
+      <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
+        <div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Produit</th>
+                  <th>Prix unitaire</th>
+                  <th>Qté</th>
+                  <th>Total</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="cartItems">
+                <tr>
+                  <td colspan="5" class="empty-state" style="padding: 2rem;">
+                    <div style="opacity: 0.5;">Panier vide</div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <div class="kpi-card" style="margin-bottom: 1rem;">
+            <div class="kpi-label">Total à payer</div>
+            <div class="kpi-value" id="totalAmount">0</div>
+            <div class="kpi-unit">MRU</div>
+          </div>
+          <button class="btn btn-success" style="width: 100%; padding: 1rem; font-size: 1rem;" onclick="alert('Vente enregistrée avec succès!')">
+            Encaisser
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen: Produits -->
+    <section class="screen" id="screenProduits">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <div class="section-title" style="margin: 0;">Catalogue produits</div>
+        <button class="btn btn-primary" onclick="alert('Formulaire d\'ajout de produit')">+ Nouveau produit</button>
+      </div>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Nom</th>
+              <th>Catégorie</th>
+              <th>Prix vente</th>
+              <th>Stock</th>
+              <th>Statut</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Riz Thai 25kg</strong></td>
+              <td>Alimentation</td>
+              <td>3,500 MRU</td>
+              <td>45</td>
+              <td><span class="badge badge-success">En stock</span></td>
+              <td><button class="btn btn-primary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">Modifier</button></td>
+            </tr>
+            <tr>
+              <td><strong>Huile végétale 5L</strong></td>
+              <td>Alimentation</td>
+              <td>1,200 MRU</td>
+              <td>12</td>
+              <td><span class="badge badge-warning">Stock bas</span></td>
+              <td><button class="btn btn-primary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">Modifier</button></td>
+            </tr>
+            <tr>
+              <td><strong>Sucre blanc 1kg</strong></td>
+              <td>Alimentation</td>
+              <td>350 MRU</td>
+              <td>120</td>
+              <td><span class="badge badge-success">En stock</span></td>
+              <td><button class="btn btn-primary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">Modifier</button></td>
+            </tr>
+            <tr>
+              <td><strong>Thé vert 500g</strong></td>
+              <td>Boissons</td>
+              <td>800 MRU</td>
+              <td>0</td>
+              <td><span class="badge badge-danger">Rupture</span></td>
+              <td><button class="btn btn-primary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">Modifier</button></td>
+            </tr>
+            <tr>
+              <td><strong>Lait en poudre</strong></td>
+              <td>Alimentation</td>
+              <td>2,500 MRU</td>
+              <td>30</td>
+              <td><span class="badge badge-success">En stock</span></td>
+              <td><button class="btn btn-primary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">Modifier</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Screen: Clients -->
+    <section class="screen" id="screenClients">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <div class="section-title" style="margin: 0;">Gestion clients</div>
+        <button class="btn btn-primary" onclick="alert('Formulaire d\'ajout de client')">+ Nouveau client</button>
+      </div>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Nom</th>
+              <th>Téléphone</th>
+              <th>Email</th>
+              <th>Crédit en cours</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Mohamed Ould Ahmed</strong></td>
+              <td>+222 22 34 56 78</td>
+              <td>mohamed@email.mr</td>
+              <td>2,500 MRU</td>
+              <td><button class="btn btn-primary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">Détails</button></td>
+            </tr>
+            <tr>
+              <td><strong>Fatima Mint Sidi</strong></td>
+              <td>+222 33 45 67 89</td>
+              <td>fatima@email.mr</td>
+              <td>0 MRU</td>
+              <td><button class="btn btn-primary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">Détails</button></td>
+            </tr>
+            <tr>
+              <td><strong>Aliou Ba</strong></td>
+              <td>+222 44 56 78 90</td>
+              <td>aliou@email.mr</td>
+              <td>5,700 MRU</td>
+              <td><button class="btn btn-primary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">Détails</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Screen: Fournisseurs -->
+    <section class="screen" id="screenFournisseurs">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <div class="section-title" style="margin: 0;">Gestion fournisseurs</div>
+        <button class="btn btn-primary" onclick="alert('Formulaire d\'ajout de fournisseur')">+ Nouveau fournisseur</button>
+      </div>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Nom</th>
+              <th>Téléphone</th>
+              <th>Email</th>
+              <th>Dette en cours</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>SMAG Distribution</strong></td>
+              <td>+222 45 67 89 01</td>
+              <td>contact@smag.mr</td>
+              <td>45,000 MRU</td>
+              <td><button class="btn btn-primary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">Détails</button></td>
+            </tr>
+            <tr>
+              <td><strong>Mauritrade</strong></td>
+              <td>+222 46 78 90 12</td>
+              <td>info@mauritrade.mr</td>
+              <td>12,800 MRU</td>
+              <td><button class="btn btn-primary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">Détails</button></td>
+            </tr>
+            <tr>
+              <td><strong>Import-Export Nouakchott</strong></td>
+              <td>+222 47 89 01 23</td>
+              <td>contact@ienkt.mr</td>
+              <td>0 MRU</td>
+              <td><button class="btn btn-primary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">Détails</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Afficher la date actuelle
+    document.getElementById('currentDate').textContent = new Date().toLocaleDateString('fr-FR', {
+      day: 'numeric',
+      month: 'long'
+    });
+
+    // Navigation entre écrans
+    function showScreen(screenName) {
+      // Masquer tous les écrans
+      document.querySelectorAll('.screen').forEach(screen => {
+        screen.classList.remove('active');
+      });
+
+      // Désactiver tous les onglets
+      document.querySelectorAll('.nav-tab').forEach(tab => {
+        tab.classList.remove('active');
+      });
+
+      // Afficher l'écran demandé
+      const targetScreen = document.getElementById('screen' + screenName.charAt(0).toUpperCase() + screenName.slice(1));
+      if (targetScreen) {
+        targetScreen.classList.add('active');
+      }
+
+      // Activer l'onglet correspondant
+      event.target.classList.add('active');
+    }
+  </script>
+</body>
+</html>

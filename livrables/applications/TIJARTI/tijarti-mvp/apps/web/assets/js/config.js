@@ -12,6 +12,7 @@ const CONFIG = {
     },
     PRODUCTS: '/api/v1/products',
     CUSTOMERS: '/api/v1/customers',
+    SUPPLIERS: '/api/v1/suppliers',
     SALES: '/api/v1/sales',
     INVENTORY: '/api/v1/inventory',
   },

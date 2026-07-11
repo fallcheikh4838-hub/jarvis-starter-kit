@@ -69,6 +69,11 @@ function initNavigation() {
             await Customers.init();
             break;
 
+          case 'screenTiers':
+            await Customers.init();
+            await Suppliers.loadSuppliers();
+            break;
+
           case 'screenCaisse':
             await Caisse.init();
             break;
@@ -116,6 +121,13 @@ function initQuickActions() {
           setTimeout(() => {
             Customers.showAddForm(true);  // true = auto-ouvrir
           }, 200);
+          break;
+
+        case 'new-tier':
+          // Rediriger vers l'écran Tiers
+          UI.showScreen('screenTiers');
+          await Customers.init();
+          await Suppliers.loadSuppliers();
           break;
 
         case 'new-product':

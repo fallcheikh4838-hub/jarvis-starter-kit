@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulaire Tiers Simple - TIJARTI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: #0f172a;
+      padding: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .modal-overlay {
+      background: rgba(15, 23, 42, 0.75);
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal {
+      background: #ffffff;
+      width: 100%;
+      max-width: 520px;
+      border-radius: 12px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      animation: modalSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes modalSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+      padding: 1.75rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-title {
+      color: white;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      color: white;
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1.5rem;
+      line-height: 1;
+      transition: background 0.2s;
+      font-weight: 300;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .modal-body {
+      padding: 2rem;
+    }
+
+    .form-field {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    .required {
+      color: #ef4444;
+      font-weight: 700;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 0.875rem 1rem;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 0.9375rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      color: #0f172a;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      background: #f8fafc;
+    }
+
+    .form-input:hover {
+      border-color: #cbd5e1;
+      background: #ffffff;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: #3b82f6;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+    }
+
+    .form-input::placeholder {
+      color: #94a3b8;
+      font-weight: 400;
+    }
+
+    select.form-input {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 3rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .input-currency {
+      position: relative;
+    }
+
+    .input-currency .form-input {
+      padding-left: 3.5rem;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: #3b82f6;
+    }
+
+    .currency-symbol {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: #3b82f6;
+      pointer-events: none;
+    }
+
+    .field-hint {
+      font-size: 0.75rem;
+      color: #64748b;
+      margin-top: 0.5rem;
+      line-height: 1.4;
+    }
+
+    .modal-footer {
+      padding: 1.5rem 2rem;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      padding: 0.875rem 1.75rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      font-family: 'Inter', sans-serif;
+      letter-spacing: -0.01em;
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: #475569;
+      border: 1.5px solid #e2e8f0;
+    }
+
+    .btn-secondary:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      color: white;
+      box-shadow: 0 4px 14px -2px rgba(59, 130, 246, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px -4px rgba(59, 130, 246, 0.45);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 1rem;
+      }
+
+      .modal {
+        max-width: 100%;
+      }
+
+      .modal-body {
+        padding: 1.5rem;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    .demo-controls {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .demo-btn {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 0.75rem 1.25rem;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      backdrop-filter: blur(10px);
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: all 0.2s;
+      font-family: 'Inter', sans-serif;
+      color: #1e3a8a;
+    }
+
+    .demo-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title" id="modalTitle">Nouveau Client</div>
+        <button class="modal-close">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Champ Nom (change selon le mode) -->
+        <div class="form-field">
+          <label class="form-label" id="nameLabel">Nom complet <span class="required">*</span></label>
+          <input type="text" class="form-input" id="nameInput" placeholder="Ex: Fatou Diop" required>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label">Téléphone <span class="required">*</span></label>
+          <input type="tel" class="form-input" placeholder="+222 XX XX XX XX" required>
+        </div>
+
+        <!-- Champ Type (seulement pour fournisseur) -->
+        <div class="form-field" id="typeField" style="display: none;">
+          <label class="form-label">Type de fournisseur <span class="required">*</span></label>
+          <select class="form-input" id="supplierType" required>
+            <option value="">Sélectionner un type</option>
+            <option value="entreprise">Entreprise</option>
+            <option value="boutique">Boutique / Commerce</option>
+            <option value="banque">Banque / Institution financière</option>
+            <option value="particulier">Particulier</option>
+            <option value="autre">Autre</option>
+          </select>
+        </div>
+
+        <!-- Champ Limite de crédit (seulement pour client) -->
+        <div class="form-field" id="creditField">
+          <label class="form-label">Limite de crédit (optionnel)</label>
+          <div class="input-currency">
+            <span class="currency-symbol">MRU</span>
+            <input type="number" class="form-input" placeholder="0" min="0" step="100">
+          </div>
+          <div class="field-hint">Montant maximum que le client peut acheter à crédit</div>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label">Adresse (optionnel)</label>
+          <input type="text" class="form-input" placeholder="Quartier, ville">
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary">Annuler</button>
+        <button class="btn btn-primary">Créer le client</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-controls">
+    <button class="demo-btn" onclick="switchMode('client')">Mode Client</button>
+    <button class="demo-btn" onclick="switchMode('fournisseur')">Mode Fournisseur</button>
+  </div>
+
+  <script>
+    function switchMode(mode) {
+      const title = document.getElementById('modalTitle');
+      const button = document.querySelector('.btn-primary');
+      const nameLabel = document.getElementById('nameLabel');
+      const nameInput = document.getElementById('nameInput');
+      const typeField = document.getElementById('typeField');
+      const creditField = document.getElementById('creditField');
+
+      if (mode === 'client') {
+        title.textContent = 'Nouveau Client';
+        button.textContent = 'Créer le client';
+        nameLabel.innerHTML = 'Nom complet <span class="required">*</span>';
+        nameInput.placeholder = 'Ex: Fatou Diop';
+
+        // Afficher limite de crédit, cacher type
+        creditField.style.display = 'block';
+        typeField.style.display = 'none';
+      } else {
+        title.textContent = 'Nouveau Fournisseur';
+        button.textContent = 'Créer le fournisseur';
+        nameLabel.innerHTML = 'Nom / Raison sociale <span class="required">*</span>';
+        nameInput.placeholder = 'Ex: SMAG Distribution, BNM, Ahmed Boutique...';
+
+        // Afficher type, cacher limite de crédit
+        creditField.style.display = 'none';
+        typeField.style.display = 'block';
+      }
+    }
+
+    // Initialiser en mode client
+    switchMode('client');
+  </script>
+</body>
+</html>

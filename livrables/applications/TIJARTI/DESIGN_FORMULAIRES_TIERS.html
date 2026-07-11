@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Designs Formulaires Tiers - TIJARTI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: #f8fafc;
+      padding: 3rem;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: #0f172a;
+      margin-bottom: 1rem;
+    }
+
+    .intro {
+      background: #eff6ff;
+      border-left: 4px solid #3b82f6;
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin-bottom: 3rem;
+      color: #1e40af;
+    }
+
+    .designs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .design-card {
+      background: white;
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+    }
+
+    .design-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      margin-bottom: 1.5rem;
+    }
+
+    .design-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .design-badge {
+      background: #dcfce7;
+      color: #166534;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .design-desc {
+      color: #64748b;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+
+    .preview-modal {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      color: white;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-title {
+      font-size: 1.125rem;
+      font-weight: 600;
+    }
+
+    .modal-close {
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: white;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .modal-close:hover {
+      background: rgba(255,255,255,0.3);
+    }
+
+    .modal-body {
+      padding: 2rem;
+      background: white;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 0.5rem;
+    }
+
+    .required {
+      color: #ef4444;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 2px solid #e5e7eb;
+      border-radius: 8px;
+      font-size: 0.9375rem;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.2s;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-hint {
+      font-size: 0.8125rem;
+      color: #6b7280;
+      margin-top: 0.375rem;
+    }
+
+    .modal-footer {
+      padding: 1.25rem 2rem;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn-secondary {
+      background: white;
+      color: #374151;
+      border: 1px solid #e5e7eb;
+    }
+
+    .btn-secondary:hover {
+      background: #f9fafb;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      color: white;
+      box-shadow: 0 4px 14px -2px rgba(59, 130, 246, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px -4px rgba(59, 130, 246, 0.4);
+    }
+
+    /* Design 2: Minimal Clean */
+    .design-2 .modal-header {
+      background: white;
+      color: #0f172a;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .design-2 .modal-close {
+      background: #f1f5f9;
+      color: #64748b;
+    }
+
+    .design-2 .form-input {
+      border-radius: 6px;
+      border-width: 1px;
+    }
+
+    /* Design 3: Tabs Style */
+    .tabs {
+      display: flex;
+      gap: 0;
+      border-bottom: 2px solid #e2e8f0;
+      margin-bottom: 1.5rem;
+    }
+
+    .tab {
+      padding: 0.75rem 1.5rem;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      font-weight: 600;
+      color: #64748b;
+      cursor: pointer;
+      margin-bottom: -2px;
+      transition: all 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .tab.active {
+      color: #3b82f6;
+      border-bottom-color: #3b82f6;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .recommendation {
+      background: #fef3c7;
+      border-left: 4px solid #f59e0b;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-top: 3rem;
+      color: #92400e;
+    }
+
+    .recommendation strong {
+      color: #78350f;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 1.5rem;
+      }
+
+      .designs-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎨 3 Designs sophistiqués pour formulaires Tiers</h1>
+
+    <div class="intro">
+      <strong>Contexte :</strong> Voici 3 designs modernes et simples pour les formulaires d'ajout de Clients et Fournisseurs. Choisis celui que tu préfères et je l'implémenterai dans TIJARTI.
+    </div>
+
+    <div class="designs-grid">
+      <!-- Design 1: Gradient Header (Recommandé) -->
+      <div class="design-card">
+        <div class="design-header">
+          <div class="design-title">Design 1: Gradient Header</div>
+          <div class="design-badge">Recommandé</div>
+        </div>
+        <div class="design-desc">
+          Header avec dégradé bleu élégant, champs avec bordures arrondies et focus bleu. Le plus moderne et premium.
+        </div>
+
+        <div class="preview-modal">
+          <div class="modal-header">
+            <div class="modal-title">Nouveau Client</div>
+            <button class="modal-close">×</button>
+          </div>
+          <div class="modal-body">
+            <div class="form-group">
+              <label class="form-label">Nom complet <span class="required">*</span></label>
+              <input type="text" class="form-input" placeholder="Ex: Fatou Diop">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Téléphone <span class="required">*</span></label>
+                <input type="tel" class="form-input" placeholder="+222 XX XX XX XX">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-input" placeholder="email@exemple.com">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Limite de crédit (MRU)</label>
+              <input type="number" class="form-input" placeholder="0">
+              <div class="form-hint">Montant maximum à crédit</div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary">Annuler</button>
+            <button class="btn btn-primary">Créer le client</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Design 2: Minimal Clean -->
+      <div class="design-card design-2">
+        <div class="design-header">
+          <div class="design-title">Design 2: Minimal Clean</div>
+        </div>
+        <div class="design-desc">
+          Header blanc simple, bordures fines, aspect épuré et professionnel. Parfait pour une interface sobre.
+        </div>
+
+        <div class="preview-modal">
+          <div class="modal-header">
+            <div class="modal-title">Nouveau Client</div>
+            <button class="modal-close">×</button>
+          </div>
+          <div class="modal-body">
+            <div class="form-group">
+              <label class="form-label">Nom complet <span class="required">*</span></label>
+              <input type="text" class="form-input" placeholder="Ex: Fatou Diop">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Téléphone <span class="required">*</span></label>
+                <input type="tel" class="form-input" placeholder="+222 XX XX XX XX">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-input" placeholder="email@exemple.com">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Limite de crédit (MRU)</label>
+              <input type="number" class="form-input" placeholder="0">
+              <div class="form-hint">Montant maximum à crédit</div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary">Annuler</button>
+            <button class="btn btn-primary">Créer le client</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Design 3: Slide Panel -->
+      <div class="design-card">
+        <div class="design-header">
+          <div class="design-title">Design 3: Panneau Latéral</div>
+        </div>
+        <div class="design-desc">
+          Panneau qui glisse depuis la droite de l'écran, garde la page visible en arrière-plan. Moderne et fluide.
+        </div>
+
+        <div class="preview-modal" style="border-left: 4px solid #3b82f6;">
+          <div class="modal-header">
+            <div class="modal-title">Nouveau Tiers</div>
+            <button class="modal-close">×</button>
+          </div>
+          <div class="modal-body">
+            <div class="tabs">
+              <button class="tab active" onclick="switchTab(0)">Client</button>
+              <button class="tab" onclick="switchTab(1)">Fournisseur</button>
+            </div>
+            <div class="tab-content active">
+              <div class="form-group">
+                <label class="form-label">Nom complet <span class="required">*</span></label>
+                <input type="text" class="form-input" placeholder="Ex: Fatou Diop">
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Téléphone <span class="required">*</span></label>
+                  <input type="tel" class="form-input" placeholder="+222 XX XX XX XX">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Email</label>
+                  <input type="email" class="form-input" placeholder="email@exemple.com">
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary">Annuler</button>
+            <button class="btn btn-primary">Créer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="recommendation">
+      <strong>💡 Ma recommandation :</strong> Le Design 1 (Gradient Header) est le plus sophistiqué et cohérent avec le style premium de TIJARTI. Il combine élégance et simplicité. Dis-moi simplement "Design 1", "Design 2" ou "Design 3" et je l'implémenterai !
+    </div>
+  </div>
+
+  <script>
+    function switchTab(index) {
+      const tabs = document.querySelectorAll('.tab');
+      const contents = document.querySelectorAll('.tab-content');
+
+      tabs.forEach((tab, i) => {
+        if (i === index) {
+          tab.classList.add('active');
+          contents[i].classList.add('active');
+        } else {
+          tab.classList.remove('active');
+          contents[i].classList.remove('active');
+        }
+      });
+    }
+  </script>
+</body>
+</html>

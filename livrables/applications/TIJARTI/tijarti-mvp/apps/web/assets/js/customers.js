@@ -108,10 +108,13 @@ const Customers = {
   },
 
   showAddForm(autoFocus = false) {
-    // Formulaire Client Option 2 - Visuel avec badges et jauge
-    const formHTML = `
-      <div style="background: white; border-radius: 16px; padding: 30px; margin-bottom: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.15);">
-        <h3 style="margin: 0 0 20px 0; font-size: 22px; font-weight: 700; color: #111827;">Nouveau Client</h3>
+    const modalContent = `
+      <div class="modal-container">
+        <div class="modal-header">
+          <div class="modal-title">Nouveau Client</div>
+          <button class="modal-close" onclick="UI.closeModal()">&times;</button>
+        </div>
+        <form id="addCustomerForm" class="modal-body">
 
         <div style="display: grid; gap: 20px;">
           <div>

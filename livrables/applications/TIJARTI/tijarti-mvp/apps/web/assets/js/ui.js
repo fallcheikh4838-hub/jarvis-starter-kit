@@ -92,6 +92,57 @@ const UI = {
   // Formater le montant
   formatAmount(amount) {
     return amount.toLocaleString('fr-FR');
+  },
+
+  // Échapper les caractères HTML pour éviter les injections XSS
+  escapeHtml(text) {
+    if (!text) return '';
+    const map = {
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#039;'
+    };
+    return text.toString().replace(/[&<>"']/g, m => map[m]);
+  },
+
+  // Système de modales
+  showModal(content) {
+    // Supprimer modale existante si présente
+    this.closeModal();
+
+    const modalHTML = `
+      <div class="modal-overlay" id="appModal">
+        ${content}
+      </div>
+    `;
+
+    document.body.insertAdjacentHTML('beforeend', modalHTML);
+
+    // Fermer au clic sur overlay
+    document.getElementById('appModal').addEventListener('click', (e) => {
+      if (e.target.id === 'appModal') {
+        this.closeModal();
+      }
+    });
+
+    // Fermer avec Escape
+    document.addEventListener('keydown', this._handleEscape);
+  },
+
+  closeModal() {
+    const modal = document.getElementById('appModal');
+    if (modal) {
+      modal.remove();
+    }
+    document.removeEventListener('keydown', this._handleEscape);
+  },
+
+  _handleEscape(e) {
+    if (e.key === 'Escape') {
+      UI.closeModal();
+    }
   }
 };
 

@@ -44,6 +44,19 @@ const Products = {
     }
   },
 
+  calculateStockPercentage(stock) {
+    // Supposons qu'un stock de 50+ est considéré comme "plein"
+    const maxStock = 50;
+    return Math.min(100, (stock / maxStock) * 100);
+  },
+
+  getStockStatus(stock) {
+    if (stock === 0) return 'critical';
+    if (stock <= 10) return 'critical';
+    if (stock <= 20) return 'low';
+    return 'ok';
+  },
+
   renderProducts(products) {
     const container = document.getElementById('productsList');
     if (!container) return;
@@ -58,18 +71,232 @@ const Products = {
       return;
     }
 
-    container.innerHTML = products.map(product => `
-      <div class="product-card" data-product-id="${product.id}">
-        <div class="product-info">
-          <div class="product-name">${product.name}</div>
-          <div class="product-category">${product.category?.name || 'Sans catégorie'}</div>
-          <div class="product-stock">
-            Stock: ${product.stock_quantity || 0} ${product.unit || 'unité'}
+    container.innerHTML = products.map(product => {
+      const stock = product.stock_quantity || 0;
+      const stockPercent = this.calculateStockPercentage(stock);
+      const stockStatus = this.getStockStatus(stock);
+
+      return `
+      <div class="product-card" data-product-id="${product.id}" onclick="Products.showDetails(${product.id})">
+        <div class="product-card-header">
+          <span class="product-category-badge">${UI.escapeHtml(product.category?.name || 'Produit')}</span>
+          <div class="product-price-badge">
+            ${UI.formatAmount(product.price)}<span class="product-price-currency">MRU</span>
           </div>
         </div>
-        <div class="product-price">${UI.formatAmount(product.price)} MRU</div>
+
+        <div class="product-info">
+          <div class="product-name">${UI.escapeHtml(product.name)}</div>
+
+          <div class="product-stock-wrapper">
+            <div class="product-stock-label">
+              <span>Stock</span>
+              <span class="product-stock-value">${stock} ${product.unit || 'unité'}</span>
+            </div>
+            <div class="product-stock-bar">
+              <div class="product-stock-fill ${stockStatus}" style="width: ${stockPercent}%"></div>
+            </div>
+          </div>
+        </div>
       </div>
-    `).join('');
+    `;
+    }).join('');
+  },
+
+  showDetails(productId) {
+    // Mode mock
+    if (typeof MOCK_MODE !== 'undefined' && MOCK_MODE) {
+      const product = MOCK_DATA.products?.find(p => p.id === productId);
+      if (!product) return;
+
+      const modalContent = `
+        <div class="modal-container">
+          <div class="modal-header">
+            <div class="modal-title">Détails du produit</div>
+            <button class="modal-close" onclick="UI.closeModal()">&times;</button>
+          </div>
+          <div class="modal-body">
+            <div class="form-field">
+              <label class="form-label">Nom du produit</label>
+              <div style="font-size: var(--text-lg); font-weight: 600; color: var(--fg);">
+                ${UI.escapeHtml(product.name)}
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label">Catégorie</label>
+              <div style="font-size: var(--text-base); color: var(--fg);">
+                ${UI.escapeHtml(product.category?.name || 'Sans catégorie')}
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label">Unité de mesure</label>
+              <div style="font-size: var(--text-base); color: var(--fg);">
+                ${UI.escapeHtml(product.unit || 'unité')}
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label">Prix de vente</label>
+              <div style="font-size: var(--text-2xl); font-weight: 700; color: var(--accent); font-family: var(--font-mono);">
+                ${UI.formatAmount(product.price)} MRU
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label">Stock disponible</label>
+              <div style="font-size: var(--text-xl); font-weight: 600; color: ${(product.stock_quantity || 0) > 10 ? 'var(--success)' : (product.stock_quantity || 0) > 0 ? 'var(--warning)' : 'var(--danger)'};">
+                ${product.stock_quantity || 0} ${product.unit || 'unité'}
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="UI.closeModal()">Fermer</button>
+            <button type="button" class="btn btn-primary" onclick="Products.showEditForm(${productId})">Modifier</button>
+          </div>
+        </div>
+      `;
+
+      UI.showModal(modalContent);
+      return;
+    }
+
+    // Mode API réel (à implémenter)
+  },
+
+  showEditForm(productId) {
+    // Mode mock
+    if (typeof MOCK_MODE !== 'undefined' && MOCK_MODE) {
+      const product = MOCK_DATA.products?.find(p => p.id === productId);
+      if (!product) return;
+
+      const modalContent = `
+        <div class="modal-container">
+          <div class="modal-header">
+            <div class="modal-title">Modifier le produit</div>
+            <button class="modal-close" onclick="UI.closeModal()">&times;</button>
+          </div>
+          <form id="editProductForm" class="modal-body" onsubmit="Products.submitEdit(event, ${productId})">
+            <div class="form-field">
+              <label class="form-label">Nom du produit <span class="form-required">*</span></label>
+              <input type="text" name="name" class="form-input" value="${UI.escapeHtml(product.name)}" required>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label">Catégorie</label>
+              <select name="category" class="form-input">
+                <option value="">Sélectionner</option>
+                <option value="Épicerie" ${product.category?.name === 'Épicerie' ? 'selected' : ''}>Épicerie</option>
+                <option value="Boulangerie" ${product.category?.name === 'Boulangerie' ? 'selected' : ''}>Boulangerie</option>
+                <option value="Boissons" ${product.category?.name === 'Boissons' ? 'selected' : ''}>Boissons</option>
+                <option value="Hygiène" ${product.category?.name === 'Hygiène' ? 'selected' : ''}>Hygiène</option>
+                <option value="Fruits & Légumes" ${product.category?.name === 'Fruits & Légumes' ? 'selected' : ''}>Fruits & Légumes</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label">Unité</label>
+              <select name="unit" class="form-input">
+                <option value="unité" ${product.unit === 'unité' ? 'selected' : ''}>Unité</option>
+                <option value="kg" ${product.unit === 'kg' ? 'selected' : ''}>Kilogramme (kg)</option>
+                <option value="litre" ${product.unit === 'litre' ? 'selected' : ''}>Litre</option>
+                <option value="boîte" ${product.unit === 'boîte' ? 'selected' : ''}>Boîte</option>
+                <option value="sachet" ${product.unit === 'sachet' ? 'selected' : ''}>Sachet</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label">Prix de vente <span class="form-required">*</span></label>
+              <div class="input-currency">
+                <span class="currency-symbol">MRU</span>
+                <input type="number" name="price" class="form-input" value="${product.price}" min="0" required>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label">Stock</label>
+              <input type="number" name="stock" class="form-input" value="${product.stock_quantity || 0}" min="0">
+            </div>
+          </form>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-danger" onclick="Products.confirmDelete(${productId})">Supprimer</button>
+            <button type="button" class="btn btn-secondary" onclick="UI.closeModal()">Annuler</button>
+            <button type="submit" form="editProductForm" class="btn btn-primary">Enregistrer</button>
+          </div>
+        </div>
+      `;
+
+      UI.showModal(modalContent);
+      return;
+    }
+
+    // Mode API réel (à implémenter)
+  },
+
+  async submitEdit(event, productId) {
+    event.preventDefault();
+
+    const formData = new FormData(event.target);
+    const productData = {
+      name: formData.get('name'),
+      category: formData.get('category') || 'Sans catégorie',
+      unit: formData.get('unit') || 'unité',
+      price: parseInt(formData.get('price')) || 0,
+      stock_quantity: parseInt(formData.get('stock')) || 0
+    };
+
+    if (productData.price <= 0) {
+      UI.showToast('Le prix doit être supérieur à 0', 'error');
+      return;
+    }
+
+    try {
+      // Mode mock
+      if (typeof MOCK_MODE !== 'undefined' && MOCK_MODE) {
+        const product = MOCK_DATA.products?.find(p => p.id === productId);
+        if (product) {
+          Object.assign(product, productData);
+          product.category = { name: productData.category };
+          UI.showToast('Produit modifié avec succès', 'success');
+          UI.closeModal();
+          this.loadProducts();
+        }
+        return;
+      }
+
+      // Mode API réel (à implémenter)
+    } catch (error) {
+      console.error('Erreur modification produit:', error);
+      UI.showToast('Erreur lors de la modification', 'error');
+    }
+  },
+
+  confirmDelete(productId) {
+    if (confirm('Êtes-vous sûr de vouloir supprimer ce produit ?')) {
+      this.deleteProduct(productId);
+    }
+  },
+
+  async deleteProduct(productId) {
+    try {
+      // Mode mock
+      if (typeof MOCK_MODE !== 'undefined' && MOCK_MODE) {
+        const index = MOCK_DATA.products?.findIndex(p => p.id === productId);
+        if (index !== -1) {
+          MOCK_DATA.products.splice(index, 1);
+          UI.showToast('Produit supprimé', 'success');
+          UI.closeModal();
+          this.loadProducts();
+        }
+        return;
+      }
+
+      // Mode API réel (à implémenter)
+    } catch (error) {
+      console.error('Erreur suppression produit:', error);
+      UI.showToast('Erreur lors de la suppression', 'error');
+    }
   },
 
   setupSearch() {
@@ -87,279 +314,118 @@ const Products = {
     });
   },
 
-  showAddForm(autoOpenNew = false) {
-    // Formulaire progressif Option 2 - Version sophistiquée
-    const formHTML = `
-      <div style="background: white; border-radius: 16px; padding: 30px; margin-bottom: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.15);" id="productFormContainer">
-        <h3 style="margin: 0 0 20px 0; font-size: 22px; font-weight: 700; color: #111827;">Nouveau Produit</h3>
-
-        <div style="display: grid; gap: 20px;">
-          <div>
-            <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">
-              Nom du produit <span style="color: #ef4444;">*</span>
-            </label>
-            <input type="text" id="newProductName" placeholder="Ex: Pain complet"
-              style="width: 100%; padding: 14px 16px; border: 2px solid #e5e7eb; border-radius: 10px; font-size: 15px; font-family: 'Inter', sans-serif; transition: all 0.2s;"
-              onfocus="this.style.borderColor='#3b82f6'; this.style.boxShadow='0 0 0 3px rgba(59, 130, 246, 0.1)'"
-              onblur="this.style.borderColor='#e5e7eb'; this.style.boxShadow='none'" />
+  showAddForm() {
+    const modalContent = `
+      <div class="modal-container">
+        <div class="modal-header">
+          <div class="modal-title">Nouveau Produit</div>
+          <button class="modal-close" onclick="UI.closeModal()">&times;</button>
+        </div>
+        <form id="addProductForm" class="modal-body" onsubmit="Products.submitForm(event)">
+          <div class="form-field">
+            <label class="form-label">Nom du produit <span class="form-required">*</span></label>
+            <input type="text" name="name" class="form-input" placeholder="Ex: Pain complet" required>
           </div>
 
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
-            <div>
-              <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">Catégorie</label>
-              <select id="newProductCategory"
-                style="width: 100%; padding: 14px 16px; border: 2px solid #e5e7eb; border-radius: 10px; font-size: 15px; font-family: 'Inter', sans-serif; transition: all 0.2s;"
-                onfocus="this.style.borderColor='#3b82f6'; this.style.boxShadow='0 0 0 3px rgba(59, 130, 246, 0.1)'"
-                onblur="this.style.borderColor='#e5e7eb'; this.style.boxShadow='none'">
-                <option value="">Sélectionner</option>
-                <option value="Épicerie">Épicerie</option>
-                <option value="Boulangerie">Boulangerie</option>
-                <option value="Boissons">Boissons</option>
-                <option value="Hygiène">Hygiène</option>
-                <option value="Fruits & Légumes">Fruits & Légumes</option>
-              </select>
-            </div>
+          <div class="form-field">
+            <label class="form-label">Catégorie</label>
+            <select name="category" class="form-input">
+              <option value="">Sélectionner</option>
+              <option value="Épicerie">Épicerie</option>
+              <option value="Boulangerie">Boulangerie</option>
+              <option value="Boissons">Boissons</option>
+              <option value="Hygiène">Hygiène</option>
+              <option value="Fruits & Légumes">Fruits & Légumes</option>
+            </select>
+          </div>
 
-            <div>
-              <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">Unité</label>
-              <select id="newProductUnit"
-                style="width: 100%; padding: 14px 16px; border: 2px solid #e5e7eb; border-radius: 10px; font-size: 15px; font-family: 'Inter', sans-serif; transition: all 0.2s;"
-                onfocus="this.style.borderColor='#3b82f6'; this.style.boxShadow='0 0 0 3px rgba(59, 130, 246, 0.1)'"
-                onblur="this.style.borderColor='#e5e7eb'; this.style.boxShadow='none'">
-                <option value="unité">Unité</option>
-                <option value="kg">Kilogramme (kg)</option>
-                <option value="litre">Litre</option>
-                <option value="boîte">Boîte</option>
-                <option value="sachet">Sachet</option>
-              </select>
+          <div class="form-field">
+            <label class="form-label">Unité</label>
+            <select name="unit" class="form-input">
+              <option value="unité">Unité</option>
+              <option value="kg">Kilogramme (kg)</option>
+              <option value="litre">Litre</option>
+              <option value="boîte">Boîte</option>
+              <option value="sachet">Sachet</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label">Prix de vente <span class="form-required">*</span></label>
+            <div class="input-currency">
+              <span class="currency-symbol">MRU</span>
+              <input type="number" name="price" class="form-input" placeholder="0" min="0" required>
             </div>
           </div>
 
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
-            <div>
-              <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">
-                Prix de vente (MRU) <span style="color: #ef4444;">*</span>
-              </label>
-              <input type="number" id="newProductPrice" placeholder="0" min="0"
-                style="width: 100%; padding: 14px 16px; border: 2px solid #e5e7eb; border-radius: 10px; font-size: 15px; font-family: 'Inter', sans-serif; transition: all 0.2s;"
-                onfocus="this.style.borderColor='#3b82f6'; this.style.boxShadow='0 0 0 3px rgba(59, 130, 246, 0.1)'"
-                onblur="this.style.borderColor='#e5e7eb'; this.style.boxShadow='none'" />
-            </div>
-
-            <div>
-              <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">Stock initial</label>
-              <input type="number" id="newProductStock" placeholder="0" min="0"
-                style="width: 100%; padding: 14px 16px; border: 2px solid #e5e7eb; border-radius: 10px; font-size: 15px; font-family: 'Inter', sans-serif; transition: all 0.2s;"
-                onfocus="this.style.borderColor='#3b82f6'; this.style.boxShadow='0 0 0 3px rgba(59, 130, 246, 0.1)'"
-                onblur="this.style.borderColor='#e5e7eb'; this.style.boxShadow='none'" />
-            </div>
+          <div class="form-field">
+            <label class="form-label">Stock initial</label>
+            <input type="number" name="stock" class="form-input" placeholder="0" min="0">
+            <div class="field-hint">Quantité disponible en stock</div>
           </div>
-
-          <!-- Section extensible pour achat & fournisseur -->
-          <div style="border-top: 2px dashed #e5e7eb; margin: 24px 0; padding-top: 20px;">
-            <div style="text-align: center; margin-bottom: 16px;">
-              <button id="toggleAdvanced" onclick="Products.toggleAdvancedSection()" type="button"
-                style="background: none; border: 2px solid #3b82f6; color: #3b82f6; padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 14px; transition: all 0.2s;"
-                onmouseover="this.style.background='#3b82f6'; this.style.color='white'"
-                onmouseout="this.style.background='none'; this.style.color='#3b82f6'">
-                ➕ Ajouter info. d'achat & fournisseur (optionnel)
-              </button>
-            </div>
-
-            <div id="advancedSection" style="display: none;">
-              <div style="margin-bottom: 20px;">
-                <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">Fournisseur principal</label>
-                <select id="newProductSupplier"
-                  style="width: 100%; padding: 14px 16px; border: 2px solid #e5e7eb; border-radius: 10px; font-size: 15px; font-family: 'Inter', sans-serif; transition: all 0.2s;"
-                  onfocus="this.style.borderColor='#3b82f6'; this.style.boxShadow='0 0 0 3px rgba(59, 130, 246, 0.1)'"
-                  onblur="this.style.borderColor='#e5e7eb'; this.style.boxShadow='none'">
-                  <option value="">Aucun fournisseur</option>
-                  <option value="boulangerie">Boulangerie Al Baraka</option>
-                  <option value="grossiste">Grossiste Mauritanien</option>
-                  <option value="importateur">Importateur Sénégalais</option>
-                </select>
-              </div>
-
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px;">
-                <div>
-                  <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">Prix d'achat unitaire (MRU)</label>
-                  <input type="number" id="newProductCost" placeholder="0" min="0" oninput="Products.updateMargin()"
-                    style="width: 100%; padding: 14px 16px; border: 2px solid #e5e7eb; border-radius: 10px; font-size: 15px; font-family: 'Inter', sans-serif; transition: all 0.2s;"
-                    onfocus="this.style.borderColor='#3b82f6'; this.style.boxShadow='0 0 0 3px rgba(59, 130, 246, 0.1)'"
-                    onblur="this.style.borderColor='#e5e7eb'; this.style.boxShadow='none'" />
-                </div>
-
-                <div>
-                  <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">
-                    Marge <span style="font-weight: 400; color: #6b7280; font-size: 13px;">(calculée auto)</span>
-                  </label>
-                  <input type="text" id="marginDisplay" placeholder="0 MRU (0%)" disabled
-                    style="width: 100%; padding: 14px 16px; border: 2px solid #e5e7eb; border-radius: 10px; font-size: 15px; font-family: 'Inter', sans-serif; background: #f9fafb; color: #374151; font-weight: 600;" />
-                </div>
-              </div>
-
-              <div style="margin-bottom: 20px;">
-                <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">Conditions de paiement</label>
-                <select id="newProductPaymentTerms"
-                  style="width: 100%; padding: 14px 16px; border: 2px solid #e5e7eb; border-radius: 10px; font-size: 15px; font-family: 'Inter', sans-serif; transition: all 0.2s;"
-                  onfocus="this.style.borderColor='#3b82f6'; this.style.boxShadow='0 0 0 3px rgba(59, 130, 246, 0.1)'"
-                  onblur="this.style.borderColor='#e5e7eb'; this.style.boxShadow='none'">
-                  <option value="cash">Paiement comptant</option>
-                  <option value="7">Net 7 jours</option>
-                  <option value="15">Net 15 jours</option>
-                  <option value="30">Net 30 jours</option>
-                  <option value="45">Net 45 jours</option>
-                  <option value="60">Net 60 jours</option>
-                </select>
-              </div>
-
-              <div style="display: flex; align-items: center; gap: 10px; padding: 14px; background: #f9fafb; border-radius: 10px; cursor: pointer; transition: all 0.2s;"
-                onmouseover="this.style.background='#f3f4f6'" onmouseout="this.style.background='#f9fafb'">
-                <input type="checkbox" id="creditPurchase" style="width: 20px; height: 20px; cursor: pointer;">
-                <label for="creditPurchase" style="font-size: 14px; font-weight: 500; color: #374151; cursor: pointer;">Achat à crédit</label>
-              </div>
-            </div>
-
-            <div id="advancedInfo" style="background: #dbeafe; border-left: 4px solid #3b82f6; padding: 14px 16px; border-radius: 8px; margin-top: 8px;">
-              <p style="font-size: 13px; color: #1e40af; line-height: 1.5; margin: 0;">
-                <strong>💡 Conseil :</strong> Renseignez les informations d'achat et fournisseur pour suivre vos crédits fournisseurs et automatiser votre comptabilité.
-              </p>
-            </div>
-          </div>
-
-          <div style="display: flex; gap: 12px; margin-top: 8px;">
-            <button onclick="Products.hideAddForm()" type="button"
-              style="flex: 1; padding: 14px; background: #f3f4f6; color: #374151; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.2s;"
-              onmouseover="this.style.background='#e5e7eb'" onmouseout="this.style.background='#f3f4f6'">
-              Annuler
-            </button>
-            <button onclick="Products.submitNewProduct()" type="button"
-              style="flex: 1; padding: 14px; background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); color: white; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4); transition: all 0.2s;"
-              onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 20px rgba(59, 130, 246, 0.5)'"
-              onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(59, 130, 246, 0.4)'">
-              Enregistrer le produit
-            </button>
-          </div>
+        </form>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="UI.closeModal()">Annuler</button>
+          <button type="submit" form="addProductForm" class="btn btn-primary">Créer le produit</button>
         </div>
       </div>
     `;
 
-    const container = document.querySelector('[data-od-id="screen-produits"]');
-    if (container) {
-      const existingForm = container.querySelector('#productAddForm');
-      if (existingForm) {
-        existingForm.remove();
-      }
-
-      const div = document.createElement('div');
-      div.id = 'productAddForm';
-      div.innerHTML = formHTML;
-      container.insertBefore(div, container.firstChild);
-
-      // Focus sur le champ Nom du produit
-      setTimeout(() => {
-        const nameInput = document.getElementById('newProductName');
-        if (nameInput) {
-          nameInput.focus();
-          nameInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-
-        // Ajouter listener pour calcul de marge en temps réel
-        const priceInput = document.getElementById('newProductPrice');
-        if (priceInput) {
-          priceInput.addEventListener('input', () => this.updateMargin());
-        }
-      }, 200);
-    }
+    UI.showModal(modalContent);
   },
 
-  toggleAdvancedSection() {
-    const section = document.getElementById('advancedSection');
-    const info = document.getElementById('advancedInfo');
-    const btn = document.getElementById('toggleAdvanced');
+  async submitForm(event) {
+    event.preventDefault();
 
-    if (!section || !info || !btn) return;
+    const formData = new FormData(event.target);
+    const productData = {
+      name: formData.get('name'),
+      category: formData.get('category') || 'Sans catégorie',
+      unit: formData.get('unit') || 'unité',
+      price: parseInt(formData.get('price')) || 0,
+      stock_quantity: parseInt(formData.get('stock')) || 0
+    };
 
-    if (section.style.display === 'none') {
-      section.style.display = 'block';
-      info.style.display = 'none';
-      btn.textContent = '➖ Masquer info. d\'achat & fournisseur';
-    } else {
-      section.style.display = 'none';
-      info.style.display = 'block';
-      btn.textContent = '➕ Ajouter info. d\'achat & fournisseur (optionnel)';
-    }
-  },
-
-  updateMargin() {
-    const sellingPrice = parseFloat(document.getElementById('newProductPrice')?.value) || 0;
-    const costPrice = parseFloat(document.getElementById('newProductCost')?.value) || 0;
-    const margin = sellingPrice - costPrice;
-    const marginPercent = costPrice > 0 ? ((margin / costPrice) * 100).toFixed(0) : 0;
-
-    const display = document.getElementById('marginDisplay');
-    if (display) {
-      display.value = `${margin} MRU (${marginPercent}%)`;
-      // Changer la couleur selon la marge
-      if (margin > 0) {
-        display.style.background = '#d1fae5';
-        display.style.color = '#065f46';
-      } else if (margin < 0) {
-        display.style.background = '#fee2e2';
-        display.style.color = '#991b1b';
-      } else {
-        display.style.background = '#f9fafb';
-        display.style.color = '#374151';
-      }
-    }
-  },
-
-
-  hideAddForm() {
-    const form = document.getElementById('productAddForm');
-    if (form) {
-      form.remove();
-    }
-  },
-
-  async submitNewProduct() {
-    const name = document.getElementById('newProductName')?.value.trim();
-    const category = document.getElementById('newProductCategory')?.value;
-    const unit = document.getElementById('newProductUnit')?.value;
-    const price = parseInt(document.getElementById('newProductPrice')?.value) || 0;
-    const stock = parseInt(document.getElementById('newProductStock')?.value) || 0;
-
-    if (!name) {
-      UI.showToast('Le nom est obligatoire', 'error');
-      return;
-    }
-
-    if (price <= 0) {
+    if (productData.price <= 0) {
       UI.showToast('Le prix doit être supérieur à 0', 'error');
       return;
     }
 
     try {
-      UI.showLoader();
+      // Mode mock
+      if (typeof MOCK_MODE !== 'undefined' && MOCK_MODE) {
+        const newProduct = {
+          ...productData,
+          id: MOCK_DATA.products.length + 1,
+          category: { name: productData.category }
+        };
 
+        MOCK_DATA.products.push(newProduct);
+        UI.showToast('Produit ajouté avec succès', 'success');
+        UI.closeModal();
+        this.loadProducts();
+        return;
+      }
+
+      // Mode API réel
       const response = await api.post(CONFIG.ENDPOINTS.PRODUCTS, {
-        name: name,
-        selling_price: price,
-        unit: unit,
-        category_name: category,
-        stock_quantity: stock
+        name: productData.name,
+        selling_price: productData.price,
+        unit: productData.unit,
+        category_name: productData.category,
+        stock_quantity: productData.stock_quantity
       });
 
       if (response.success) {
         UI.showToast('Produit ajouté avec succès', 'success');
-        this.hideAddForm();
-        await this.loadProducts();
+        UI.closeModal();
+        this.loadProducts();
+      } else {
+        UI.showToast(response.error || 'Erreur lors de l\'ajout', 'error');
       }
     } catch (error) {
       console.error('Erreur ajout produit:', error);
       UI.showToast('Erreur lors de l\'ajout du produit', 'error');
-    } finally {
-      UI.hideLoader();
     }
   },
 

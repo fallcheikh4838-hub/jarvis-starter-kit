@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Option 5 - Minimal Clean</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #fafafa;
+      --border: #e5e7eb;
+      --fg: #111827;
+      --muted: #9ca3af;
+      --accent: #3b82f6;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--fg);
+      margin-bottom: 24px;
+    }
+
+    .activity-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .activity-row {
+      display: grid;
+      grid-template-columns: 80px 1fr 120px;
+      gap: 24px;
+      align-items: center;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .activity-row:hover {
+      opacity: 0.7;
+    }
+
+    .row-time {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .row-content {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .row-client {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--fg);
+    }
+
+    .row-products {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .row-amount {
+      text-align: right;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--fg);
+      font-family: 'SF Mono', monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Option 5 : Minimal Clean</h1>
+
+    <div class="activity-list">
+      <div class="activity-row">
+        <div class="row-time">Il y a 15 min</div>
+        <div class="row-content">
+          <div class="row-client">Fatou Diop</div>
+          <div class="row-products">Pain complet × 2, Lait 1L × 2</div>
+        </div>
+        <div class="row-amount">3 000 MRU</div>
+      </div>
+
+      <div class="activity-row">
+        <div class="row-time">Il y a 45 min</div>
+        <div class="row-content">
+          <div class="row-client">Mamadou Sall</div>
+          <div class="row-products">Riz 5kg × 1</div>
+        </div>
+        <div class="row-amount">5 000 MRU</div>
+      </div>
+
+      <div class="activity-row">
+        <div class="row-time">Il y a 1h</div>
+        <div class="row-content">
+          <div class="row-client">Aissata Ba</div>
+          <div class="row-products">Huile 5L × 1, Sucre 2kg × 2</div>
+        </div>
+        <div class="row-amount">7 500 MRU</div>
+      </div>
+
+      <div class="activity-row">
+        <div class="row-time">Il y a 2h</div>
+        <div class="row-content">
+          <div class="row-client">Ousmane Kane</div>
+          <div class="row-products">Thé vert × 3, Café moulu × 1, Bissap × 2</div>
+        </div>
+        <div class="row-amount">4 200 MRU</div>
+      </div>
+
+      <div class="activity-row">
+        <div class="row-time">Il y a 3h</div>
+        <div class="row-content">
+          <div class="row-client">Aminata Sy</div>
+          <div class="row-products">Tomates × 3kg, Oignons × 2kg</div>
+        </div>
+        <div class="row-amount">1 800 MRU</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

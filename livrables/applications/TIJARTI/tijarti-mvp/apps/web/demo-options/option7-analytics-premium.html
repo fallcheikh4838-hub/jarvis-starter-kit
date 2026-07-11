@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics Dashboard - Premium Edition</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, sans-serif;
+      background: #f8fafc;
+      padding: 48px 24px;
+      color: #0f172a;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .header {
+      margin-bottom: 32px;
+    }
+
+    .header-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .header-subtitle {
+      font-size: 14px;
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    .dashboard-container {
+      background: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.02);
+      border: 1px solid #e2e8f0;
+    }
+
+    .dashboard-header {
+      display: grid;
+      grid-template-columns: 80px 140px 1fr 120px 180px;
+      gap: 24px;
+      padding: 16px 24px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .dashboard-header-cell {
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .analytics-row {
+      display: grid;
+      grid-template-columns: 80px 140px 1fr 120px 180px;
+      gap: 24px;
+      align-items: center;
+      padding: 20px 24px;
+      border-bottom: 1px solid #f1f5f9;
+      cursor: pointer;
+      transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+    }
+
+    .analytics-row:last-child {
+      border-bottom: none;
+    }
+
+    .analytics-row::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, #3b82f6, #8b5cf6);
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .analytics-row:hover {
+      background: linear-gradient(90deg, rgba(59, 130, 246, 0.02) 0%, rgba(255, 255, 255, 1) 100%);
+    }
+
+    .analytics-row:hover::before {
+      opacity: 1;
+    }
+
+    .analytics-row:hover .row-details {
+      transform: translateX(2px);
+    }
+
+    /* Rank Column */
+    .row-rank {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .rank-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.3px;
+      position: relative;
+    }
+
+    .rank-badge.rank-1 {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(251, 191, 36, 0.3);
+    }
+
+    .rank-badge.rank-2 {
+      background: linear-gradient(135deg, #e5e7eb 0%, #cbd5e1 100%);
+      color: #475569;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .rank-badge.rank-3 {
+      background: linear-gradient(135deg, #fca5a5 0%, #f87171 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(252, 165, 165, 0.3);
+    }
+
+    .rank-badge.rank-other {
+      background: #f8fafc;
+      color: #94a3b8;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* Status Dot for Recent Transactions */
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      position: relative;
+    }
+
+    .status-dot.live {
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0.5;
+      }
+    }
+
+    .status-dot::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid #10b981;
+      opacity: 0;
+    }
+
+    .status-dot.live::after {
+      animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes ping {
+      75%, 100% {
+        transform: scale(2);
+        opacity: 0;
+      }
+    }
+
+    /* Time Column */
+    .row-time {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .time-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1;
+      letter-spacing: -0.5px;
+    }
+
+    .time-unit {
+      font-size: 11px;
+      font-weight: 600;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Details Column */
+    .row-details {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.15s ease;
+    }
+
+    .details-client {
+      font-size: 15px;
+      font-weight: 600;
+      color: #0f172a;
+      letter-spacing: -0.2px;
+    }
+
+    .details-products {
+      font-size: 13px;
+      color: #64748b;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Items Column */
+    .row-items {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .items-icon {
+      width: 18px;
+      height: 18px;
+      color: #cbd5e1;
+    }
+
+    .items-count {
+      font-size: 15px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .items-label {
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
+    /* Amount Column */
+    .row-amount {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .amount-value {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .amount-number {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0f172a;
+      font-family: ui-monospace, "SF Mono", monospace;
+      letter-spacing: -0.5px;
+    }
+
+    .amount-currency {
+      font-size: 12px;
+      font-weight: 600;
+      color: #94a3b8;
+    }
+
+    /* Sparkline */
+    .amount-sparkline {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 20px;
+    }
+
+    .sparkline-bar {
+      width: 3px;
+      background: linear-gradient(180deg, #3b82f6, #60a5fa);
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    .analytics-row:hover .sparkline-bar {
+      background: linear-gradient(180deg, #8b5cf6, #a78bfa);
+    }
+
+    /* Progress Bar */
+    .amount-progress {
+      width: 100%;
+      height: 4px;
+      background: #f1f5f9;
+      border-radius: 2px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 100%);
+      border-radius: 2px;
+      transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .progress-fill::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      animation: shimmer 2s infinite;
+    }
+
+    @keyframes shimmer {
+      0% {
+        transform: translateX(-100%);
+      }
+      100% {
+        transform: translateX(100%);
+      }
+    }
+
+    /* Trend Indicator */
+    .trend-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      background: #ecfdf5;
+      border-radius: 6px;
+      margin-left: 8px;
+    }
+
+    .trend-icon {
+      width: 12px;
+      height: 12px;
+      color: #10b981;
+    }
+
+    .trend-value {
+      font-size: 11px;
+      font-weight: 700;
+      color: #10b981;
+    }
+
+    /* Hover Details Overlay */
+    .row-hover-details {
+      position: absolute;
+      top: 100%;
+      left: 24px;
+      right: 24px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: -1px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-8px);
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 10;
+    }
+
+    .analytics-row:hover .row-hover-details {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .hover-details-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .detail-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .detail-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .detail-value {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="header-title">Activité Récente</div>
+      <div class="header-subtitle">Transactions en temps réel • Mise à jour automatique</div>
+    </div>
+
+    <div class="dashboard-container">
+      <div class="dashboard-header">
+        <div class="dashboard-header-cell">Rang</div>
+        <div class="dashboard-header-cell">Temps</div>
+        <div class="dashboard-header-cell">Transaction</div>
+        <div class="dashboard-header-cell">Articles</div>
+        <div class="dashboard-header-cell">Montant</div>
+      </div>
+
+      <!-- Row 1: Plus grande vente - 7 500 MRU -->
+      <div class="analytics-row">
+        <div class="row-rank">
+          <div class="rank-badge rank-1">#1</div>
+        </div>
+
+        <div class="row-time">
+          <div class="time-value">1</div>
+          <div class="time-unit">heure</div>
+        </div>
+
+        <div class="row-details">
+          <div class="details-client">Aissata Ba</div>
+          <div class="details-products">Huile 5L × 1, Sucre 2kg × 2</div>
+        </div>
+
+        <div class="row-items">
+          <svg class="items-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+          </svg>
+          <div>
+            <div class="items-count">3</div>
+          </div>
+        </div>
+
+        <div class="row-amount">
+          <div class="amount-value">
+            <div class="amount-number">7 500</div>
+            <div class="amount-currency">MRU</div>
+            <div class="trend-indicator">
+              <svg class="trend-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+              </svg>
+              <div class="trend-value">+15%</div>
+            </div>
+          </div>
+          <div class="amount-sparkline">
+            <div class="sparkline-bar" style="height: 45%;"></div>
+            <div class="sparkline-bar" style="height: 65%;"></div>
+            <div class="sparkline-bar" style="height: 80%;"></div>
+            <div class="sparkline-bar" style="height: 75%;"></div>
+            <div class="sparkline-bar" style="height: 95%;"></div>
+            <div class="sparkline-bar" style="height: 100%;"></div>
+          </div>
+          <div class="amount-progress">
+            <div class="progress-fill" style="width: 100%;"></div>
+          </div>
+        </div>
+
+        <div class="row-hover-details">
+          <div class="hover-details-grid">
+            <div class="detail-item">
+              <div class="detail-label">Prix moyen</div>
+              <div class="detail-value">2 500 MRU</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Marge estimée</div>
+              <div class="detail-value">~1 125 MRU</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Type paiement</div>
+              <div class="detail-value">Espèces</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Deuxième vente - 5 000 MRU -->
+      <div class="analytics-row">
+        <div class="row-rank">
+          <div class="rank-badge rank-2">#2</div>
+        </div>
+
+        <div class="row-time">
+          <div class="time-value">45</div>
+          <div class="time-unit">min</div>
+        </div>
+
+        <div class="row-details">
+          <div class="details-client">Mamadou Sall</div>
+          <div class="details-products">Riz 5kg × 1</div>
+        </div>
+
+        <div class="row-items">
+          <svg class="items-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+          </svg>
+          <div>
+            <div class="items-count">1</div>
+          </div>
+        </div>
+
+        <div class="row-amount">
+          <div class="amount-value">
+            <div class="amount-number">5 000</div>
+            <div class="amount-currency">MRU</div>
+            <div class="trend-indicator">
+              <svg class="trend-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+              </svg>
+              <div class="trend-value">+8%</div>
+            </div>
+          </div>
+          <div class="amount-sparkline">
+            <div class="sparkline-bar" style="height: 50%;"></div>
+            <div class="sparkline-bar" style="height: 60%;"></div>
+            <div class="sparkline-bar" style="height: 55%;"></div>
+            <div class="sparkline-bar" style="height: 75%;"></div>
+            <div class="sparkline-bar" style="height: 90%;"></div>
+            <div class="sparkline-bar" style="height: 100%;"></div>
+          </div>
+          <div class="amount-progress">
+            <div class="progress-fill" style="width: 67%;"></div>
+          </div>
+        </div>
+
+        <div class="row-hover-details">
+          <div class="hover-details-grid">
+            <div class="detail-item">
+              <div class="detail-label">Prix moyen</div>
+              <div class="detail-value">5 000 MRU</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Marge estimée</div>
+              <div class="detail-value">~750 MRU</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Type paiement</div>
+              <div class="detail-value">Mobile Money</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 3: Troisième vente - 4 200 MRU -->
+      <div class="analytics-row">
+        <div class="row-rank">
+          <div class="rank-badge rank-3">#3</div>
+        </div>
+
+        <div class="row-time">
+          <div class="time-value">2</div>
+          <div class="time-unit">heures</div>
+        </div>
+
+        <div class="row-details">
+          <div class="details-client">Ousmane Kane</div>
+          <div class="details-products">Thé vert × 3, Café moulu × 1, Bissap × 2</div>
+        </div>
+
+        <div class="row-items">
+          <svg class="items-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+          </svg>
+          <div>
+            <div class="items-count">6</div>
+          </div>
+        </div>
+
+        <div class="row-amount">
+          <div class="amount-value">
+            <div class="amount-number">4 200</div>
+            <div class="amount-currency">MRU</div>
+            <div class="trend-indicator">
+              <svg class="trend-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+              </svg>
+              <div class="trend-value">+6%</div>
+            </div>
+          </div>
+          <div class="amount-sparkline">
+            <div class="sparkline-bar" style="height: 60%;"></div>
+            <div class="sparkline-bar" style="height: 55%;"></div>
+            <div class="sparkline-bar" style="height: 65%;"></div>
+            <div class="sparkline-bar" style="height: 70%;"></div>
+            <div class="sparkline-bar" style="height: 85%;"></div>
+            <div class="sparkline-bar" style="height: 100%;"></div>
+          </div>
+          <div class="amount-progress">
+            <div class="progress-fill" style="width: 56%;"></div>
+          </div>
+        </div>
+
+        <div class="row-hover-details">
+          <div class="hover-details-grid">
+            <div class="detail-item">
+              <div class="detail-label">Prix moyen</div>
+              <div class="detail-value">700 MRU</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Marge estimée</div>
+              <div class="detail-value">~630 MRU</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Type paiement</div>
+              <div class="detail-value">Crédit</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 4: Quatrième vente - 3 000 MRU (récente avec pulse) -->
+      <div class="analytics-row">
+        <div class="row-rank">
+          <div class="rank-badge rank-other">#4</div>
+          <div class="status-dot live"></div>
+        </div>
+
+        <div class="row-time">
+          <div class="time-value">2</div>
+          <div class="time-unit">min</div>
+        </div>
+
+        <div class="row-details">
+          <div class="details-client">Fatou Diop</div>
+          <div class="details-products">Pain complet × 2, Lait 1L × 2</div>
+        </div>
+
+        <div class="row-items">
+          <svg class="items-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+          </svg>
+          <div>
+            <div class="items-count">2</div>
+          </div>
+        </div>
+
+        <div class="row-amount">
+          <div class="amount-value">
+            <div class="amount-number">3 000</div>
+            <div class="amount-currency">MRU</div>
+            <div class="trend-indicator">
+              <svg class="trend-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+              </svg>
+              <div class="trend-value">+12%</div>
+            </div>
+          </div>
+          <div class="amount-sparkline">
+            <div class="sparkline-bar" style="height: 40%;"></div>
+            <div class="sparkline-bar" style="height: 55%;"></div>
+            <div class="sparkline-bar" style="height: 45%;"></div>
+            <div class="sparkline-bar" style="height: 70%;"></div>
+            <div class="sparkline-bar" style="height: 85%;"></div>
+            <div class="sparkline-bar" style="height: 100%;"></div>
+          </div>
+          <div class="amount-progress">
+            <div class="progress-fill" style="width: 40%;"></div>
+          </div>
+        </div>
+
+        <div class="row-hover-details">
+          <div class="hover-details-grid">
+            <div class="detail-item">
+              <div class="detail-label">Prix moyen</div>
+              <div class="detail-value">1 500 MRU</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Marge estimée</div>
+              <div class="detail-value">~450 MRU</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Type paiement</div>
+              <div class="detail-value">Espèces</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 5: Plus petite vente - 1 800 MRU -->
+      <div class="analytics-row">
+        <div class="row-rank">
+          <div class="rank-badge rank-other">#5</div>
+        </div>
+
+        <div class="row-time">
+          <div class="time-value">3</div>
+          <div class="time-unit">heures</div>
+        </div>
+
+        <div class="row-details">
+          <div class="details-client">Aminata Sy</div>
+          <div class="details-products">Tomates × 3kg, Oignons × 2kg</div>
+        </div>
+
+        <div class="row-items">
+          <svg class="items-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+          </svg>
+          <div>
+            <div class="items-count">2</div>
+          </div>
+        </div>
+
+        <div class="row-amount">
+          <div class="amount-value">
+            <div class="amount-number">1 800</div>
+            <div class="amount-currency">MRU</div>
+            <div class="trend-indicator">
+              <svg class="trend-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+              </svg>
+              <div class="trend-value">+3%</div>
+            </div>
+          </div>
+          <div class="amount-sparkline">
+            <div class="sparkline-bar" style="height: 70%;"></div>
+            <div class="sparkline-bar" style="height: 65%;"></div>
+            <div class="sparkline-bar" style="height: 60%;"></div>
+            <div class="sparkline-bar" style="height: 55%;"></div>
+            <div class="sparkline-bar" style="height: 75%;"></div>
+            <div class="sparkline-bar" style="height: 100%;"></div>
+          </div>
+          <div class="amount-progress">
+            <div class="progress-fill" style="width: 24%;"></div>
+          </div>
+        </div>
+
+        <div class="row-hover-details">
+          <div class="hover-details-grid">
+            <div class="detail-item">
+              <div class="detail-label">Prix moyen</div>
+              <div class="detail-value">900 MRU</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Marge estimée</div>
+              <div class="detail-value">~270 MRU</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Type paiement</div>
+              <div class="detail-value">Espèces</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>

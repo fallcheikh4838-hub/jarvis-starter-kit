@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Option 7 - Analytics Dashboard</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #fafafa;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 24px;
+    }
+
+    .analytics-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #e5e7eb;
+    }
+
+    .analytics-row {
+      display: grid;
+      grid-template-columns: 60px 120px 1fr 100px 140px;
+      gap: 16px;
+      align-items: center;
+      padding: 16px 20px;
+      background: white;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      position: relative;
+    }
+
+    .analytics-row:hover {
+      background: #f9fafb;
+    }
+
+    .analytics-row::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: #f3f4f6;
+    }
+
+    .analytics-row:last-child::after {
+      display: none;
+    }
+
+    .row-rank {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .row-rank.rank-1 {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: white;
+    }
+
+    .row-rank.rank-2 {
+      background: linear-gradient(135deg, #e5e7eb, #d1d5db);
+      color: #374151;
+    }
+
+    .row-rank.rank-3 {
+      background: linear-gradient(135deg, #fca5a5, #ef4444);
+      color: white;
+    }
+
+    .row-rank.rank-other {
+      background: #f3f4f6;
+      color: #6b7280;
+    }
+
+    .row-time-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .row-time-value {
+      font-size: 18px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .row-time-label {
+      font-size: 11px;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .row-details {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .row-client {
+      font-size: 15px;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .row-products {
+      font-size: 13px;
+      color: #6b7280;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .row-items {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .items-icon {
+      width: 16px;
+      height: 16px;
+      color: #9ca3af;
+    }
+
+    .items-count {
+      font-size: 14px;
+      font-weight: 600;
+      color: #6b7280;
+    }
+
+    .row-amount-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .row-amount {
+      font-size: 18px;
+      font-weight: 700;
+      color: #111827;
+      font-family: 'SF Mono', monospace;
+    }
+
+    .row-amount-currency {
+      font-size: 12px;
+      color: #9ca3af;
+      margin-left: 2px;
+    }
+
+    .row-progress {
+      margin-top: 4px;
+      width: 100%;
+      height: 3px;
+      background: #f3f4f6;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .row-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+      border-radius: 2px;
+      transition: width 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Option 7 : Analytics Dashboard</h1>
+
+    <div class="analytics-grid">
+      <div class="analytics-row">
+        <div class="row-rank rank-1">#1</div>
+        <div class="row-time-col">
+          <div class="row-time-value">15</div>
+          <div class="row-time-label">min ago</div>
+        </div>
+        <div class="row-details">
+          <div class="row-client">Fatou Diop</div>
+          <div class="row-products">Pain complet × 2, Lait 1L × 2</div>
+        </div>
+        <div class="row-items">
+          <svg class="items-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+          </svg>
+          <span class="items-count">2</span>
+        </div>
+        <div class="row-amount-col">
+          <div class="row-amount">3 000<span class="row-amount-currency">MRU</span></div>
+          <div class="row-progress">
+            <div class="row-progress-fill" style="width: 40%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="analytics-row">
+        <div class="row-rank rank-2">#2</div>
+        <div class="row-time-col">
+          <div class="row-time-value">45</div>
+          <div class="row-time-label">min ago</div>
+        </div>
+        <div class="row-details">
+          <div class="row-client">Mamadou Sall</div>
+          <div class="row-products">Riz 5kg × 1</div>
+        </div>
+        <div class="row-items">
+          <svg class="items-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+          </svg>
+          <span class="items-count">1</span>
+        </div>
+        <div class="row-amount-col">
+          <div class="row-amount">5 000<span class="row-amount-currency">MRU</span></div>
+          <div class="row-progress">
+            <div class="row-progress-fill" style="width: 67%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="analytics-row">
+        <div class="row-rank rank-3">#3</div>
+        <div class="row-time-col">
+          <div class="row-time-value">1</div>
+          <div class="row-time-label">hour ago</div>
+        </div>
+        <div class="row-details">
+          <div class="row-client">Aissata Ba</div>
+          <div class="row-products">Huile 5L × 1, Sucre 2kg × 2</div>
+        </div>
+        <div class="row-items">
+          <svg class="items-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+          </svg>
+          <span class="items-count">3</span>
+        </div>
+        <div class="row-amount-col">
+          <div class="row-amount">7 500<span class="row-amount-currency">MRU</span></div>
+          <div class="row-progress">
+            <div class="row-progress-fill" style="width: 100%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="analytics-row">
+        <div class="row-rank rank-other">#4</div>
+        <div class="row-time-col">
+          <div class="row-time-value">2</div>
+          <div class="row-time-label">hours ago</div>
+        </div>
+        <div class="row-details">
+          <div class="row-client">Ousmane Kane</div>
+          <div class="row-products">Thé vert × 3, Café moulu × 1, Bissap × 2</div>
+        </div>
+        <div class="row-items">
+          <svg class="items-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+          </svg>
+          <span class="items-count">6</span>
+        </div>
+        <div class="row-amount-col">
+          <div class="row-amount">4 200<span class="row-amount-currency">MRU</span></div>
+          <div class="row-progress">
+            <div class="row-progress-fill" style="width: 56%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="analytics-row">
+        <div class="row-rank rank-other">#5</div>
+        <div class="row-time-col">
+          <div class="row-time-value">3</div>
+          <div class="row-time-label">hours ago</div>
+        </div>
+        <div class="row-details">
+          <div class="row-client">Aminata Sy</div>
+          <div class="row-products">Tomates × 3kg, Oignons × 2kg</div>
+        </div>
+        <div class="row-items">
+          <svg class="items-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+          </svg>
+          <span class="items-count">2</span>
+        </div>
+        <div class="row-amount-col">
+          <div class="row-amount">1 800<span class="row-amount-currency">MRU</span></div>
+          <div class="row-progress">
+            <div class="row-progress-fill" style="width: 24%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

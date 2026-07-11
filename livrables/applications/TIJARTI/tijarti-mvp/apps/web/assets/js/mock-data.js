@@ -82,6 +82,7 @@ const MOCK_DATA = {
       id: 1,
       full_name: "Fatou Diop",
       phone: "+22245678901",
+      email: "fatou.diop@email.mr",
       credit_balance: 0,
       credit_limit: 10000
     },
@@ -96,6 +97,7 @@ const MOCK_DATA = {
       id: 3,
       full_name: "Aminata Ba",
       phone: "+22245678903",
+      email: "aminata.ba@email.mr",
       credit_balance: 12000,
       credit_limit: 10000
     },
@@ -117,8 +119,52 @@ const MOCK_DATA = {
       id: 6,
       full_name: "Ibrahima Sy",
       phone: "+22245678906",
+      email: "ibrahima.sy@email.mr",
       credit_balance: 7500,
       credit_limit: 10000
+    }
+  ],
+
+  // Fournisseurs
+  suppliers: [
+    {
+      id: 1,
+      full_name: "SMAG Distribution",
+      phone: "+22245123456",
+      email: "contact@smag.mr",
+      address: "Zone Industrielle, Nouakchott",
+      balance_due: 45000
+    },
+    {
+      id: 2,
+      full_name: "Mauritrade",
+      phone: "+22245234567",
+      email: "info@mauritrade.mr",
+      address: "Avenue Gamal Abdel Nasser, Nouakchott",
+      balance_due: 0
+    },
+    {
+      id: 3,
+      full_name: "Import-Export Nouakchott",
+      phone: "+22245345678",
+      email: "contact@ienkt.mr",
+      address: "Marché Capital, Nouakchott",
+      balance_due: 12800
+    },
+    {
+      id: 4,
+      full_name: "Groupe Aliments Sahel",
+      phone: "+22245456789",
+      email: "gas@alimentssahel.mr",
+      address: "Route de Rosso, PK 7",
+      balance_due: 0
+    },
+    {
+      id: 5,
+      full_name: "Distribution Cash & Carry",
+      phone: "+22245567890",
+      address: "Quartier Sebkha, Nouakchott",
+      balance_due: 23500
     }
   ],
 

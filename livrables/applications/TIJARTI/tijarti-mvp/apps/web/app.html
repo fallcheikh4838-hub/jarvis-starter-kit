@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=1783703000" />
   <link rel="stylesheet" href="assets/css/pos-square.css" />
   <link rel="stylesheet" href="assets/css/responsive.css" />
 </head>
@@ -81,9 +81,9 @@
               <svg class="quick-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
               <div class="quick-action-label">Nouveau produit</div>
             </button>
-            <button class="quick-action-btn" data-action="new-customer" aria-label="Nouveau client">
-              <svg class="quick-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-              <div class="quick-action-label">Nouveau client</div>
+            <button class="quick-action-btn" data-action="new-tier" aria-label="Nouveau tiers">
+              <svg class="quick-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              <div class="quick-action-label">Nouveau tiers</div>
             </button>
             <button class="quick-action-btn" data-action="reports" aria-label="Rapports">
               <svg class="quick-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
@@ -131,25 +131,62 @@
         </div>
       </section>
 
-      <!-- Screen: Clients -->
-      <section class="screen" id="screenClients" data-od-id="screen-clients">
+      <!-- Screen: Tiers (Clients + Fournisseurs) -->
+      <section class="screen" id="screenTiers" data-od-id="screen-tiers">
         <div class="section">
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-4);">
-            <div class="section-title" style="margin-bottom: 0;">Clients</div>
-            <button class="btn btn-primary" onclick="Customers.showAddForm()" style="padding: var(--space-2) var(--space-4);">
-              + Nouveau
+          <!-- Onglets Clients / Fournisseurs -->
+          <div class="tiers-tabs" style="display: flex; gap: 0; margin-bottom: var(--space-6); border-bottom: 2px solid var(--border);">
+            <button class="tier-tab active" id="tabClients" onclick="switchTiersTab('clients')">
+              <svg class="tier-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              <span>Clients</span>
+            </button>
+            <button class="tier-tab" id="tabFournisseurs" onclick="switchTiersTab('fournisseurs')">
+              <svg class="tier-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+              <span>Fournisseurs</span>
             </button>
           </div>
-          <div class="search-wrapper">
-            <input type="text" class="search-input" id="customerSearch" placeholder="Rechercher un client..." />
-          </div>
-          <div class="customer-card" id="customersList">
-            <div class="customer-row">
-              <div class="customer-info">
-                <div class="customer-name">Chargement...</div>
-                <div class="customer-phone">Veuillez patienter</div>
+
+          <!-- Vue Clients -->
+          <div id="viewClients" style="display: block;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-4);">
+              <div class="section-title" style="margin-bottom: 0;">Mes clients</div>
+              <button class="btn btn-primary" onclick="Customers.showAddForm()">
+                + Nouveau client
+              </button>
+            </div>
+            <div class="search-wrapper">
+              <input type="text" class="search-input" id="customerSearch" placeholder="Rechercher un client..." />
+            </div>
+            <div class="customer-card" id="customersList">
+              <div class="customer-row">
+                <div class="customer-info">
+                  <div class="customer-name">Chargement...</div>
+                  <div class="customer-phone">Veuillez patienter</div>
+                </div>
+                <div class="credit-badge ok">0 MRU</div>
               </div>
-              <div class="credit-badge ok">0 MRU</div>
+            </div>
+          </div>
+
+          <!-- Vue Fournisseurs -->
+          <div id="viewFournisseurs" style="display: none;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-4);">
+              <div class="section-title" style="margin-bottom: 0;">Mes fournisseurs</div>
+              <button class="btn btn-primary" onclick="Suppliers.showAddForm()">
+                + Nouveau fournisseur
+              </button>
+            </div>
+            <div class="search-wrapper">
+              <input type="text" class="search-input" id="supplierSearch" placeholder="Rechercher un fournisseur..." />
+            </div>
+            <div class="customer-card" id="suppliersList">
+              <div class="customer-row">
+                <div class="customer-info">
+                  <div class="customer-name">Chargement...</div>
+                  <div class="customer-phone">Veuillez patienter</div>
+                </div>
+                <div class="credit-badge ok">0 MRU</div>
+              </div>
             </div>
           </div>
         </div>
@@ -209,9 +246,9 @@
         <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
         <span>Caisse</span>
       </button>
-      <button class="nav-item" data-screen="screenClients" aria-label="Clients">
+      <button class="nav-item" data-screen="screenTiers" aria-label="Tiers">
         <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-        <span>Clients</span>
+        <span>Tiers</span>
       </button>
       <button class="nav-item" data-screen="screenParametres" aria-label="Plus">
         <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg>
@@ -221,18 +258,52 @@
   </div>
 
   <!-- Scripts -->
-  <script src="assets/js/mock-data.js?v=1783700000"></script>
-  <script src="assets/js/config.js?v=1783700000"></script>
-  <script src="assets/js/api.js?v=1783700000"></script>
-  <script src="assets/js/auth.js?v=1783700000"></script>
-  <script src="assets/js/ui.js?v=1783700000"></script>
-  <script src="assets/js/modals.js?v=1783700000"></script>
-  <script src="assets/js/caisse.js?v=1783700000"></script>
-  <script src="assets/js/dashboard.js?v=1783700000"></script>
-  <script src="assets/js/products.js?v=1783700000"></script>
-  <script src="assets/js/customers.js?v=1783700000"></script>
-  <script src="assets/js/inventory.js?v=1783700000"></script>
-  <script src="assets/js/sales.js?v=1783700000"></script>
-  <script src="assets/js/main.js?v=1783700000"></script>
+  <script src="assets/js/mock-data.js?v=1783700999"></script>
+  <script src="assets/js/config.js?v=1783700999"></script>
+  <script src="assets/js/api.js?v=1783700999"></script>
+  <script src="assets/js/auth.js?v=1783700999"></script>
+  <script src="assets/js/ui.js?v=1783700999"></script>
+  <script src="assets/js/modals.js?v=1783700999"></script>
+  <script src="assets/js/caisse.js?v=1783700999"></script>
+  <script src="assets/js/dashboard.js?v=1783702222"></script>
+  <script src="assets/js/products.js?v=1783700999"></script>
+  <script src="assets/js/customers-new.js?v=1783703000"></script>
+  <script src="assets/js/suppliers.js?v=1783703000"></script>
+  <script src="assets/js/inventory.js?v=1783700999"></script>
+  <script src="assets/js/sales.js?v=1783700999"></script>
+  <script src="assets/js/main.js?v=1783700999"></script>
+
+  <script>
+    // Fonction pour basculer entre Clients et Fournisseurs
+    function switchTiersTab(tab) {
+      const tabClients = document.getElementById('tabClients');
+      const tabFournisseurs = document.getElementById('tabFournisseurs');
+      const viewClients = document.getElementById('viewClients');
+      const viewFournisseurs = document.getElementById('viewFournisseurs');
+
+      if (tab === 'clients') {
+        tabClients.classList.add('active');
+        tabFournisseurs.classList.remove('active');
+        viewClients.style.display = 'block';
+        viewFournisseurs.style.display = 'none';
+      } else {
+        tabFournisseurs.classList.add('active');
+        tabClients.classList.remove('active');
+        viewFournisseurs.style.display = 'block';
+        viewClients.style.display = 'none';
+      }
+    }
+
+    // Initialiser au chargement
+    document.addEventListener('DOMContentLoaded', function() {
+      // Listener recherche fournisseurs
+      const supplierSearch = document.getElementById('supplierSearch');
+      if (supplierSearch) {
+        supplierSearch.addEventListener('input', (e) => {
+          Suppliers.loadSuppliers(e.target.value);
+        });
+      }
+    });
+  </script>
 </body>
 </html>
