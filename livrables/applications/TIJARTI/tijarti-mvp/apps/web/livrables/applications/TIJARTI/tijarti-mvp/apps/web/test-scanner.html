@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Scanner TIJARTI</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <style>
+    body {
+      padding: 20px;
+      font-family: 'Inter', sans-serif;
+    }
+    .test-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .test-section {
+      margin: 20px 0;
+      padding: 15px;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+    }
+    .test-section h3 {
+      margin-top: 0;
+      color: #2563eb;
+    }
+    .status {
+      padding: 8px 12px;
+      border-radius: 4px;
+      margin: 10px 0;
+      font-weight: 500;
+    }
+    .status.success {
+      background: #d1fae5;
+      color: #065f46;
+    }
+    .status.error {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .barcode-list {
+      background: #f8fafc;
+      padding: 15px;
+      border-radius: 6px;
+      margin: 15px 0;
+    }
+    .barcode-list code {
+      display: block;
+      padding: 5px;
+      background: #e2e8f0;
+      margin: 5px 0;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="test-container">
+    <h1>🧪 Test du Scanner de Code-Barres</h1>
+
+    <div class="test-section">
+      <h3>1. Vérification du chargement des fichiers</h3>
+      <div id="filesCheck"></div>
+    </div>
+
+    <div class="test-section">
+      <h3>2. Vérification des données mock</h3>
+      <div id="mockDataCheck"></div>
+    </div>
+
+    <div class="test-section">
+      <h3>3. Liste des codes-barres disponibles</h3>
+      <div class="barcode-list" id="barcodeList"></div>
+    </div>
+
+    <div class="test-section">
+      <h3>4. Test du bouton Scanner</h3>
+      <p>Le bouton Scanner doit apparaître dans la Caisse à côté du bouton "Vider"</p>
+      <button class="btn btn-primary" onclick="testScanner()">Tester le Scanner</button>
+      <div id="scannerTest" style="margin-top: 15px;"></div>
+    </div>
+
+    <div class="test-section">
+      <h3>5. Accéder à l'application complète</h3>
+      <a href="/" class="btn btn-primary">Ouvrir TIJARTI</a>
+    </div>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/mock-data.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/caisse.js"></script>
+
+  <script>
+    // Test 1: Vérifier le chargement des fichiers
+    let filesStatus = '';
+    if (typeof MOCK_DATA !== 'undefined') {
+      filesStatus += '<div class="status success">✅ mock-data.js chargé</div>';
+    } else {
+      filesStatus += '<div class="status error">❌ mock-data.js non chargé</div>';
+    }
+
+    if (typeof Caisse !== 'undefined') {
+      filesStatus += '<div class="status success">✅ caisse.js chargé</div>';
+    } else {
+      filesStatus += '<div class="status error">❌ caisse.js non chargé</div>';
+    }
+
+    if (typeof Caisse !== 'undefined' && typeof Caisse.openBarcodeScanner === 'function') {
+      filesStatus += '<div class="status success">✅ Fonction openBarcodeScanner() existe</div>';
+    } else {
+      filesStatus += '<div class="status error">❌ Fonction openBarcodeScanner() manquante</div>';
+    }
+
+    document.getElementById('filesCheck').innerHTML = filesStatus;
+
+    // Test 2: Vérifier les données mock
+    let mockStatus = '';
+    if (typeof MOCK_DATA !== 'undefined' && MOCK_DATA.products) {
+      const productsWithBarcode = MOCK_DATA.products.filter(p => p.barcode);
+      if (productsWithBarcode.length === MOCK_DATA.products.length) {
+        mockStatus += `<div class="status success">✅ Tous les produits (${MOCK_DATA.products.length}) ont un code-barres</div>`;
+      } else {
+        mockStatus += `<div class="status error">❌ Seulement ${productsWithBarcode.length}/${MOCK_DATA.products.length} produits ont un code-barres</div>`;
+      }
+    } else {
+      mockStatus += '<div class="status error">❌ Données mock non disponibles</div>';
+    }
+    document.getElementById('mockDataCheck').innerHTML = mockStatus;
+
+    // Test 3: Liste des codes-barres
+    let barcodeHTML = '<h4>Codes-barres pour les tests :</h4>';
+    if (typeof MOCK_DATA !== 'undefined' && MOCK_DATA.products) {
+      MOCK_DATA.products.forEach(p => {
+        barcodeHTML += `<code>${p.barcode} → ${p.name} (${p.price} MRU)</code>`;
+      });
+    } else {
+      barcodeHTML = '<div class="status error">Impossible de charger les codes-barres</div>';
+    }
+    document.getElementById('barcodeList').innerHTML = barcodeHTML;
+
+    // Test 4: Fonction de test du scanner
+    function testScanner() {
+      const resultDiv = document.getElementById('scannerTest');
+
+      if (typeof Caisse === 'undefined' || typeof Caisse.openBarcodeScanner !== 'function') {
+        resultDiv.innerHTML = '<div class="status error">❌ La fonction scanner n\'est pas disponible</div>';
+        return;
+      }
+
+      // Simuler l'initialisation de Caisse avec les produits
+      if (typeof MOCK_DATA !== 'undefined' && MOCK_DATA.products) {
+        Caisse.products = MOCK_DATA.products;
+        Caisse.cart = [];
+
+        resultDiv.innerHTML = `
+          <div class="status success">
+            ✅ Scanner initialisé avec ${MOCK_DATA.products.length} produits<br>
+            <small>Une boîte de dialogue va s'ouvrir. Testez avec le code : <strong>1001</strong></small>
+          </div>
+        `;
+
+        // Appeler le scanner après un court délai
+        setTimeout(() => {
+          Caisse.openBarcodeScanner();
+
+          // Vérifier le résultat
+          setTimeout(() => {
+            if (Caisse.cart.length > 0) {
+              resultDiv.innerHTML += `<div class="status success">✅ Produit ajouté au panier : ${Caisse.cart[0].name}</div>`;
+            }
+          }, 100);
+        }, 1000);
+      } else {
+        resultDiv.innerHTML = '<div class="status error">❌ Données mock non disponibles</div>';
+      }
+    }
+  </script>
+</body>
+</html>

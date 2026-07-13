@@ -1,0 +1,143 @@
+╔══════════════════════════════════════════════════════════════╗
+║       📱 SCANNER TIJARTI SUR IPHONE XR - INSTRUCTIONS       ║
+╚══════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────┐
+│ ÉTAPE 1 : Même WiFi                                          │
+├──────────────────────────────────────────────────────────────┤
+│ Assure-toi que ton iPhone XR et ton PC sont connectés       │
+│ au MÊME réseau WiFi.                                         │
+└──────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────┐
+│ ÉTAPE 2 : Ouvre Safari sur ton iPhone                       │
+├──────────────────────────────────────────────────────────────┤
+│ Utilise Safari (pas Chrome) car Safari fonctionne mieux     │
+│ avec la caméra sur iPhone.                                   │
+└──────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────┐
+│ ÉTAPE 3 : Entre cette URL dans Safari                       │
+├──────────────────────────────────────────────────────────────┤
+│                                                              │
+│           http://192.168.100.17:3000                         │
+│                                                              │
+│ Tape-la exactement comme ça dans la barre d'adresse         │
+└──────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────┐
+│ ÉTAPE 4 : Choisis une option de test                        │
+├──────────────────────────────────────────────────────────────┤
+│                                                              │
+│ OPTION A : Test Scanner Isolé (recommandé)                  │
+│ ───────────────────────────────────────────────              │
+│ http://192.168.100.17:3000/test-camera-scanner.html         │
+│                                                              │
+│ → Clique sur "Ouvrir le Scanner"                            │
+│ → Autorise la caméra                                        │
+│ → Scan un code-barres                                       │
+│                                                              │
+│                                                              │
+│ OPTION B : Application Complète                             │
+│ ────────────────────────────────────────                     │
+│ http://192.168.100.17:3000                                  │
+│                                                              │
+│ → Dashboard → Caisse → Bouton Scanner                       │
+│                                                              │
+└──────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────┐
+│ ÉTAPE 5 : Autorise la caméra                                │
+├──────────────────────────────────────────────────────────────┤
+│ Safari va demander : "Autoriser l'accès à la caméra ?"      │
+│ → Clique sur AUTORISER                                      │
+│                                                              │
+│ Si tu refuses par erreur :                                   │
+│ Réglages iPhone → Safari → Caméra → Autoriser               │
+└──────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────┐
+│ ÉTAPE 6 : Teste le scanner                                  │
+├──────────────────────────────────────────────────────────────┤
+│ 1. Positionne un code-barres devant la caméra               │
+│ 2. Distance : 10-20 cm                                       │
+│ 3. Maintiens stable 1-2 secondes                             │
+│ 4. Le code est détecté automatiquement !                    │
+│ 5. Le produit est ajouté au panier                           │
+└──────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────┐
+│ 🧪 CODES-BARRES DE TEST                                      │
+├──────────────────────────────────────────────────────────────┤
+│ Si tu n'as pas de produit avec code-barres :                │
+│                                                              │
+│ 1. Affiche ces codes sur ton PC                             │
+│ 2. Scanne-les avec ton iPhone                               │
+│                                                              │
+│ Ou utilise "Saisir manuellement" :                          │
+│ 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008              │
+└──────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────┐
+│ 🔧 RÉSOLUTION DE PROBLÈMES                                   │
+├──────────────────────────────────────────────────────────────┤
+│                                                              │
+│ ❌ "Impossible de se connecter"                              │
+│ → Vérifie le WiFi (même réseau ?)                           │
+│ → Désactive le pare-feu Windows temporairement              │
+│ → Réessaye l'URL : http://192.168.100.17:3000               │
+│                                                              │
+│ ❌ Caméra ne démarre pas                                     │
+│ → Utilise Safari (pas Chrome)                               │
+│ → Vérifie autorisations : Réglages → Safari → Caméra        │
+│ → Recharge la page                                          │
+│ → Redémarre Safari                                          │
+│                                                              │
+│ ❌ Code-barres non détecté                                    │
+│ → Améliore la luminosité                                    │
+│ → Rapproche à 10-20 cm                                      │
+│ → Maintiens stable                                          │
+│ → Évite les reflets                                         │
+│ → Utilise "Saisir manuellement" en dernier recours          │
+│                                                              │
+│ ❌ Page ne charge pas                                         │
+│ → Vérifie que le serveur tourne sur le PC                   │
+│ → Ping 192.168.100.17 depuis iPhone (terminal/app)          │
+│ → Redémarre le serveur sur le PC                            │
+│                                                              │
+└──────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────┐
+│ 💡 CONSEILS POUR UN BON SCAN                                 │
+├──────────────────────────────────────────────────────────────┤
+│ Distance : 10-20 cm entre iPhone et code-barres             │
+│ Luminosité : Zone bien éclairée, évite reflets              │
+│ Stabilité : Maintiens stable 1-2 secondes                   │
+│ Caméra : Utilise la caméra arrière (meilleure qualité)      │
+│ Angle : Code-barres parallèle à la caméra                   │
+└──────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────┐
+│ 📋 RÉCAPITULATIF RAPIDE                                      │
+├──────────────────────────────────────────────────────────────┤
+│ 1. Même WiFi sur iPhone et PC                               │
+│ 2. Safari → http://192.168.100.17:3000                      │
+│ 3. Autorise la caméra                                       │
+│ 4. Scan un code-barres                                      │
+│ 5. Le produit est ajouté !                                  │
+└──────────────────────────────────────────────────────────────┘
+
+╔══════════════════════════════════════════════════════════════╗
+║  🎯 ADRESSES IMPORTANTES                                     ║
+║                                                              ║
+║  Application :    http://192.168.100.17:3000                ║
+║  Test Scanner :   http://192.168.100.17:3000/test-camera-scanner.html
+║  Instructions :   http://192.168.100.17:3000/iphone-instructions.html
+║                                                              ║
+║  IP du PC :       192.168.100.17                            ║
+║  Port :           3000                                       ║
+╚══════════════════════════════════════════════════════════════╝
+
+Version : 2.0 (Scanner Caméra)
+Date    : 2026-07-12
+Appareil: iPhone XR

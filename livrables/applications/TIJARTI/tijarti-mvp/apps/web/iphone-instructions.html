@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scanner TIJARTI - Instructions iPhone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 32px;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #64748b;
+      margin-bottom: 30px;
+      font-size: 16px;
+    }
+
+    .step-box {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 25px;
+      margin-bottom: 20px;
+      border-left: 4px solid #2563eb;
+    }
+
+    .step-box h2 {
+      font-size: 20px;
+      color: #2563eb;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      background: #2563eb;
+      color: white;
+      border-radius: 50%;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .url-box {
+      background: white;
+      border: 2px solid #2563eb;
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .url-box code {
+      font-size: 24px;
+      font-weight: bold;
+      color: #2563eb;
+      font-family: 'Courier New', monospace;
+      display: block;
+      margin: 10px 0;
+    }
+
+    .qr-code {
+      text-align: center;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      margin: 20px 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .qr-code img {
+      max-width: 250px;
+      width: 100%;
+      height: auto;
+    }
+
+    .qr-code p {
+      margin-top: 15px;
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    .warning-box {
+      background: #fef3c7;
+      border-left: 4px solid #f59e0b;
+      padding: 20px;
+      border-radius: 8px;
+      margin: 20px 0;
+    }
+
+    .warning-box h4 {
+      color: #d97706;
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+
+    .warning-box p {
+      color: #92400e;
+      line-height: 1.6;
+    }
+
+    .success-box {
+      background: #dcfce7;
+      border-left: 4px solid #10b981;
+      padding: 20px;
+      border-radius: 8px;
+      margin: 20px 0;
+    }
+
+    .success-box h4 {
+      color: #065f46;
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+
+    .success-box ul {
+      margin-left: 20px;
+      color: #065f46;
+      line-height: 1.8;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 15px 30px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: 600;
+      text-align: center;
+      transition: transform 0.2s;
+      margin: 10px 5px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: #2563eb;
+      border: 2px solid #2563eb;
+    }
+
+    .links {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      .url-box code {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📱 Scanner TIJARTI sur iPhone XR</h1>
+    <p class="subtitle">Instructions pour accéder à l'application depuis ton iPhone</p>
+
+    <div class="step-box">
+      <h2>
+        <span class="step-number">1</span>
+        Vérifie que ton iPhone et ton PC sont sur le même WiFi
+      </h2>
+      <p>Les deux appareils doivent être connectés au même réseau WiFi pour que ça fonctionne.</p>
+    </div>
+
+    <div class="step-box">
+      <h2>
+        <span class="step-number">2</span>
+        Ouvre Safari sur ton iPhone
+      </h2>
+      <p>Utilise Safari (pas Chrome) car Safari fonctionne mieux avec la caméra sur iPhone.</p>
+    </div>
+
+    <div class="step-box">
+      <h2>
+        <span class="step-number">3</span>
+        Entre cette adresse dans Safari
+      </h2>
+      <div class="url-box">
+        <p>Tape cette URL exactement :</p>
+        <code>http://192.168.100.17:3000</code>
+      </div>
+    </div>
+
+    <div class="qr-code">
+      <h3>Ou scanne ce QR Code</h3>
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=http://192.168.100.17:3000/test-camera-scanner.html" alt="QR Code">
+      <p>Ouvre l'appareil photo et pointe vers ce QR code</p>
+    </div>
+
+    <div class="step-box">
+      <h2>
+        <span class="step-number">4</span>
+        Teste le scanner
+      </h2>
+      <p>Une fois sur la page, tu peux tester de deux façons :</p>
+      <br>
+      <p><strong>Option A :</strong> Page de test isolée</p>
+      <div class="url-box">
+        <code>http://192.168.100.17:3000/test-camera-scanner.html</code>
+      </div>
+      <br>
+      <p><strong>Option B :</strong> Dans l'application complète</p>
+      <p>Dashboard → Caisse → Bouton Scanner</p>
+    </div>
+
+    <div class="warning-box">
+      <h4>⚠️ Autorisation de la caméra</h4>
+      <p>
+        Safari va te demander la permission d'accéder à la caméra. Clique sur <strong>"Autoriser"</strong>.<br><br>
+        Si tu refuses par erreur, va dans : <strong>Réglages iPhone → Safari → Caméra</strong> et change en "Autoriser".
+      </p>
+    </div>
+
+    <div class="success-box">
+      <h4>✅ Ce que tu vas voir</h4>
+      <ul>
+        <li>Interface de scan avec flux vidéo en direct</li>
+        <li>Guide visuel pour centrer le code-barres</li>
+        <li>Détection automatique du code</li>
+        <li>Ajout automatique au panier</li>
+      </ul>
+    </div>
+
+    <div class="step-box">
+      <h2>
+        <span class="step-number">5</span>
+        Teste avec ces codes-barres
+      </h2>
+      <p>Si tu n'as pas de produit avec code-barres, tu peux :</p>
+      <ul style="margin-left: 20px; margin-top: 10px; line-height: 1.8;">
+        <li>Afficher ces codes sur ton PC et les scanner avec ton iPhone</li>
+        <li>Les imprimer et les scanner</li>
+        <li>Utiliser "Saisir manuellement" : 1001, 1002, 1003, etc.</li>
+      </ul>
+    </div>
+
+    <div class="warning-box">
+      <h4>🔧 Si ça ne fonctionne pas</h4>
+      <p>
+        <strong>Erreur "Impossible de se connecter" ?</strong><br>
+        → Vérifie que ton iPhone et ton PC sont sur le même WiFi<br>
+        → Désactive temporairement le pare-feu Windows<br><br>
+
+        <strong>Caméra ne démarre pas ?</strong><br>
+        → Utilise Safari (pas Chrome)<br>
+        → Autorise la caméra dans les réglages iPhone<br>
+        → Recharge la page<br><br>
+
+        <strong>Code-barres non détecté ?</strong><br>
+        → Améliore la luminosité<br>
+        → Positionne le code à 10-20 cm<br>
+        → Maintiens stable 1-2 secondes
+      </p>
+    </div>
+
+    <div class="links">
+      <a href="http://192.168.100.17:3000/test-camera-scanner.html" class="btn">
+        📸 Test Scanner Isolé
+      </a>
+      <a href="http://192.168.100.17:3000" class="btn btn-secondary">
+        🏠 Application Complète
+      </a>
+    </div>
+
+    <div style="text-align: center; margin-top: 30px; color: #64748b; font-size: 14px;">
+      <p>Adresse IP de ton PC : <strong>192.168.100.17</strong></p>
+      <p>Port du serveur : <strong>3000</strong></p>
+    </div>
+  </div>
+
+  <script>
+    // Détecter si on est sur iPhone
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+    if (isIOS) {
+      document.querySelector('.subtitle').textContent = '✅ Tu es sur iPhone ! Suis les étapes ci-dessous';
+    }
+  </script>
+</body>
+</html>

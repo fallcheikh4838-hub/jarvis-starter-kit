@@ -217,6 +217,14 @@ const SquarePOS = {
                   </svg>
                   Vider
                 </button>
+                <button class="square-action-btn" onclick="SquarePOS.openBarcodeScanner()">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="3" y1="9" x2="21" y2="9"></line>
+                    <line x1="9" y1="21" x2="9" y2="9"></line>
+                  </svg>
+                  Scanner
+                </button>
               </div>
 
             </div>
@@ -710,6 +718,37 @@ const SquarePOS = {
     if (confirm('Vider le panier ?')) {
       this.cart = [];
       this.renderCart();
+    }
+  },
+
+  openBarcodeScanner() {
+    // Utiliser le scanner avec caméra si disponible
+    if (window.barcodeScanner) {
+      window.barcodeScanner.open(
+        (barcode) => {
+          this.handleScannedBarcode(barcode);
+        },
+        (error) => {
+          UI.showToast(error, 'error');
+        }
+      );
+    } else {
+      // Fallback : saisie manuelle
+      const barcode = prompt('Entrez le code-barres du produit :');
+      if (barcode && barcode.trim() !== '') {
+        this.handleScannedBarcode(barcode.trim());
+      }
+    }
+  },
+
+  handleScannedBarcode(barcode) {
+    const product = this.products.find(p => p.barcode === barcode.trim());
+
+    if (product) {
+      this.addToCart(product);
+      UI.showToast(`Produit ajouté : ${product.name}`, 'success');
+    } else {
+      UI.showToast(`Produit non trouvé avec le code-barres ${barcode}`, 'error');
     }
   },
 

@@ -16,7 +16,8 @@ const MOCK_DATA = {
       price: 500,
       stock_quantity: 45,
       unit: "unité",
-      category: { name: "Boulangerie" }
+      category: { name: "Boulangerie" },
+      barcode: "1001"
     },
     {
       id: 2,
@@ -24,7 +25,8 @@ const MOCK_DATA = {
       price: 800,
       stock_quantity: 12,
       unit: "litre",
-      category: { name: "Boissons" }
+      category: { name: "Boissons" },
+      barcode: "1002"
     },
     {
       id: 3,
@@ -32,7 +34,8 @@ const MOCK_DATA = {
       price: 1500,
       stock_quantity: 8,
       unit: "kg",
-      category: { name: "Épicerie" }
+      category: { name: "Épicerie" },
+      barcode: "1003"
     },
     {
       id: 4,
@@ -40,7 +43,8 @@ const MOCK_DATA = {
       price: 3500,
       stock_quantity: 15,
       unit: "litre",
-      category: { name: "Épicerie" }
+      category: { name: "Épicerie" },
+      barcode: "1004"
     },
     {
       id: 5,
@@ -48,7 +52,8 @@ const MOCK_DATA = {
       price: 5000,
       stock_quantity: 20,
       unit: "kg",
-      category: { name: "Épicerie" }
+      category: { name: "Épicerie" },
+      barcode: "1005"
     },
     {
       id: 6,
@@ -56,7 +61,8 @@ const MOCK_DATA = {
       price: 300,
       stock_quantity: 50,
       unit: "unité",
-      category: { name: "Hygiène" }
+      category: { name: "Hygiène" },
+      barcode: "1006"
     },
     {
       id: 7,
@@ -64,7 +70,8 @@ const MOCK_DATA = {
       price: 2000,
       stock_quantity: 6,
       unit: "kg",
-      category: { name: "Boissons" }
+      category: { name: "Boissons" },
+      barcode: "1007"
     },
     {
       id: 8,
@@ -72,7 +79,8 @@ const MOCK_DATA = {
       price: 1200,
       stock_quantity: 25,
       unit: "boîte",
-      category: { name: "Boissons" }
+      category: { name: "Boissons" },
+      barcode: "1008"
     }
   ],
 

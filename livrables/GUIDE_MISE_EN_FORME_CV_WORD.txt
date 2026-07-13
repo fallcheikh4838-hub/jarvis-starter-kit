@@ -1,0 +1,114 @@
+═══════════════════════════════════════════════════════════════
+GUIDE : COMMENT METTRE EN FORME VOTRE CV DANS WORD
+═══════════════════════════════════════════════════════════════
+
+📋 ÉTAPE 1 : PRÉPARER WORD
+──────────────────────────
+1. Ouvrez Microsoft Word
+2. Créez un nouveau document vierge
+3. Allez dans "Mise en page" → Marges → Étroites (ou 2cm de chaque côté)
+
+
+📋 ÉTAPE 2 : COPIER LE CONTENU
+──────────────────────────────
+1. Ouvrez le fichier "CV_Cheikh_Fall_GENERALISTE_A_COPIER.txt"
+2. Sélectionnez tout le texte (Ctrl+A)
+3. Copiez (Ctrl+C)
+4. Collez dans Word (Ctrl+V)
+
+
+📋 ÉTAPE 3 : MISE EN FORME DE BASE
+──────────────────────────────────
+
+EN-TÊTE (Nom + Titre)
+→ Nom : Police Calibri ou Arial, Taille 24-28, Gras
+→ Titre : Taille 12-14, Normal ou Gras
+→ Alignement : Centré
+→ Couleur : Noir ou bleu foncé professionnel (#2C3E50)
+
+COORDONNÉES
+→ Taille 10-11
+→ Alignement : Centré
+→ Format : Tel: ... | Mail: ... (séparés par une barre verticale)
+
+SECTIONS (PROFIL, EXPÉRIENCES, FORMATIONS, etc.)
+→ Titre de section : Taille 14-16, Gras, MAJUSCULES
+→ Couleur : Même que le nom (pour cohérence)
+→ Ligne de séparation : Insérer une ligne horizontale sous chaque titre
+   (Insertion → Formes → Ligne ou utiliser les caractères ━━━)
+
+EXPÉRIENCES
+→ Titre du poste : Taille 12, Gras
+→ Entreprise : Taille 11, Gras ou Italique
+→ Dates : Taille 10, Italique, alignées à droite
+→ Missions : Taille 10-11, puces (•)
+→ Espacement : 6pt après chaque bloc d'expérience
+
+FORMATIONS
+→ Diplôme : Taille 12, Gras
+→ Établissement : Taille 11
+→ Dates : Taille 10, Italique, alignées à droite
+
+COMPÉTENCES
+→ Sous-titres (AUDIT, LOGICIELS, etc.) : Taille 11, Gras
+→ Liste : Puces ou sans puces, Taille 10
+
+SOFT SKILLS & LANGUES
+→ En 2 colonnes côte à côte (Insertion → Tableau 1x2, puis supprimer les bordures)
+→ Taille 10
+
+
+📋 ÉTAPE 4 : DESIGN AVANCÉ (OPTIONNEL)
+──────────────────────────────────────
+
+OPTION 1 : Design avec barre latérale de couleur
+→ Insérer un rectangle de couleur sur le côté gauche (5-7cm de large)
+→ Y mettre : Photo, Coordonnées, Soft Skills, Langues, Centres d'intérêt
+→ Partie droite : Profil, Expériences, Formations, Compétences
+
+OPTION 2 : Design avec en-tête coloré
+→ Rectangle coloré en haut de la page (toute la largeur)
+→ Y mettre : Nom, Titre, Coordonnées (en blanc)
+→ Reste du CV en noir/blanc classique
+
+OPTION 3 : Design minimaliste moderne
+→ Pas de couleur, seulement noir et gris
+→ Lignes fines entre chaque section
+→ Beaucoup d'espaces blancs
+→ Polices modernes : Calibri, Helvetica, Arial
+
+
+📋 COULEURS PROFESSIONNELLES RECOMMANDÉES
+──────────────────────────────────────────
+• Bleu professionnel : #2C3E50 ou #1A5490
+• Gris foncé : #4A4A4A
+• Vert professionnel : #2D5F4D
+• Bordeaux : #7D2E3D
+
+
+📋 CONSEILS FINAUX
+──────────────────
+✓ Limitez-vous à 1-2 pages maximum
+✓ N'utilisez pas plus de 2 polices différentes
+✓ N'utilisez pas plus de 2 couleurs
+✓ Gardez des marges uniformes
+✓ Assurez l'alignement de tous les éléments
+✓ Exportez en PDF avant d'envoyer (Fichier → Enregistrer sous → PDF)
+✓ Nommez le fichier : "CV_Cheikh_Fall_2026.pdf"
+
+
+📋 VARIANTES DISPONIBLES
+────────────────────────
+Vous avez 4 versions de contenu à adapter selon l'offre :
+
+1. CV_Cheikh_Fall_AUDIT.txt → Pour cabinets d'audit
+2. CV_Cheikh_Fall_CONTROLE_GESTION.txt → Pour contrôle de gestion
+3. CV_Cheikh_Fall_AUDIT_INTERNE.txt → Pour audit interne
+4. CV_Cheikh_Fall_GENERALISTE.txt → Pour toutes offres
+
+Appliquez le même design à toutes les versions pour avoir une collection complète !
+
+
+═══════════════════════════════════════════════════════════════
+Besoin d'aide ? Demandez à Claude !
+═══════════════════════════════════════════════════════════════

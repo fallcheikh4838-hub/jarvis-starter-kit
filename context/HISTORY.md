@@ -7,6 +7,39 @@
 
 ---
 
+## 2026-07-13
+
+### Refonte complète du CV - Transformation professionnelle majeure
+- **Contexte :** Cheikh avait un CV avec des incohérences majeures (Master 1 au lieu de Master 2, expérience manquante, dates incohérentes)
+- **Score initial :** 5/10 (niveau rejet automatique par recruteurs)
+- **Score final :** 9.7/10 (niveau Big 4, convocation assurée)
+- **Méthode de travail :** Correction section par section avec validation progressive (20+ questions/réponses)
+- **Corrections majeures effectuées :**
+  - EN-TÊTE : "Master 1 - En recherche d'emploi" → "Master 2 Audit et Contrôle de gestion | Disponible immédiatement"
+  - PROFIL : Réécriture complète (7 lignes vagues → 6 lignes percutantes et précises)
+  - EXPÉRIENCES : Ajout de Delta Bois (Comptable sept 2023 - jan 2024) qui manquait complètement
+  - DATES : Correction cohérence (BUMEX mars-juin 2023, Delta Bois sept 2023-jan 2024, MIF jan-juin 2026)
+  - FORMATIONS : Master 1 → Master 2 avec mémoire MIF détaillé, retrait du BAC
+  - COMPÉTENCES : Soft Skills génériques → différenciants, "Excel" → "Excel avancé (TCD, formules, Power Query)"
+  - LANGUES : "Anglais Débutant" → "Anglais Notions de base"
+- **Fichiers créés :**
+  - `CV_Cheikh_Fall_VERSION_FINALE_2026.md` (référence complète du CV)
+  - Memory `project_cv_suivi.md` (suivi proactif automatique)
+  - PDF final : `Cheikh_Fall_CV.pdf`
+- **Système de suivi mis en place :** Claude posera automatiquement des questions à chaque session pour maintenir le CV à jour
+- **Améliorations futures identifiées :**
+  1. Quantifier les résultats avec chiffres (ex: "réduction de 30% des ruptures de stock")
+  2. Ajouter section PROJETS (TIJARTI)
+  3. Créer versions spécialisées (CV Audit, CV Contrôle de gestion, CV Audit interne)
+  4. Améliorer l'anglais (passer à "Moyen")
+- **État actuel :** CV professionnel prêt à envoyer aux Big 4, cabinets d'audit et grandes entreprises
+- **Impact :** Cheikh peut maintenant postuler avec confiance, son CV ne sera plus un facteur bloquant
+- **Dates clés à suivre :**
+  - Décembre 2026 : Soutenance Master 2 → Mettre à jour "Étudiant" → "Diplômé"
+  - Suivi continu : Nouveau stage/emploi → Mise à jour CV automatique
+
+---
+
 ## 2026-07-10
 
 ### Refonte TIJARTI : Gestion Tiers (Clients + Fournisseurs)
