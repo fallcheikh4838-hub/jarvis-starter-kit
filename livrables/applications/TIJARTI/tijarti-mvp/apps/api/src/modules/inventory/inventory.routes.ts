@@ -1,6 +1,5 @@
 import { Router } from 'express';
 import { inventoryController } from './inventory.controller';
-import { authMiddleware } from '../../middleware/auth.middleware';
 import { validateBody, validateQuery } from '../../middleware/validation.middleware';
 import { z } from 'zod';
 
@@ -42,8 +41,6 @@ const paginationQuerySchema = z.object({
   page: z.string().regex(/^\d+$/).optional(),
   limit: z.string().regex(/^\d+$/).optional(),
 });
-
-router.use(authMiddleware);
 
 router.post(
   '/movements',

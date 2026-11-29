@@ -1,4 +1,4 @@
-import { prisma } from '../../utils/prisma';
+import { prisma } from '../../config/database';
 import { logger } from '../../utils/logger';
 import { Decimal } from '@prisma/client/runtime/library';
 
@@ -53,19 +53,19 @@ export class SaleService {
 
     const lastSale = await prisma.sale.findFirst({
       where: {
-        tenant_id: tenantId,
-        invoice_number: {
+        tenantId,
+        invoiceNumber: {
           startsWith: prefix,
         },
       },
       orderBy: {
-        invoice_number: 'desc',
+        invoiceNumber: 'desc',
       },
     });
 
     let sequence = 1;
     if (lastSale) {
-      const lastSequence = parseInt(lastSale.invoice_number.split('-').pop() || '0', 10);
+      const lastSequence = parseInt(lastSale.invoiceNumber.split('-').pop() || '0', 10);
       sequence = lastSequence + 1;
     }
 
@@ -101,12 +101,12 @@ export class SaleService {
       } = filters;
 
       const where: any = {
-        tenant_id: tenantId,
-        deleted_at: null,
+        tenantId,
+        deletedAt: null,
       };
 
       if (customer_id) {
-        where.customer_id = customer_id;
+        where.customerId = customer_id;
       }
 
       if (status) {
@@ -114,18 +114,18 @@ export class SaleService {
       }
 
       if (start_date || end_date) {
-        where.sold_at = {};
+        where.soldAt = {};
         if (start_date) {
-          where.sold_at.gte = start_date;
+          where.soldAt.gte = start_date;
         }
         if (end_date) {
-          where.sold_at.lte = end_date;
+          where.soldAt.lte = end_date;
         }
       }
 
       if (search) {
         where.OR = [
-          { invoice_number: { contains: search, mode: 'insensitive' } },
+          { invoiceNumber: { contains: search, mode: 'insensitive' } },
           { notes: { contains: search, mode: 'insensitive' } },
           { customer: { name: { contains: search, mode: 'insensitive' } } },
         ];
@@ -156,12 +156,12 @@ export class SaleService {
           soldByUser: {
             select: {
               id: true,
-              full_name: true,
+              fullName: true,
             },
           },
         },
         orderBy: {
-          sold_at: 'desc',
+          soldAt: 'desc',
         },
         take: limit,
         skip: cursor ? 1 : 0,
@@ -189,8 +189,8 @@ export class SaleService {
       const sale = await prisma.sale.findFirst({
         where: {
           id,
-          tenant_id: tenantId,
-          deleted_at: null,
+          tenantId,
+          deletedAt: null,
         },
         include: {
           customer: true,
@@ -201,13 +201,13 @@ export class SaleService {
           },
           payments: {
             orderBy: {
-              received_at: 'desc',
+              receivedAt: 'desc',
             },
           },
           soldByUser: {
             select: {
               id: true,
-              full_name: true,
+              fullName: true,
               email: true,
             },
           },
@@ -235,8 +235,8 @@ export class SaleService {
         const customer = await prisma.customer.findFirst({
           where: {
             id: data.customer_id,
-            tenant_id: tenantId,
-            deleted_at: null,
+            tenantId,
+            deletedAt: null,
           },
         });
 
@@ -249,8 +249,8 @@ export class SaleService {
         const product = await prisma.product.findFirst({
           where: {
             id: item.product_id,
-            tenant_id: tenantId,
-            deleted_at: null,
+            tenantId,
+            deletedAt: null,
           },
         });
 
@@ -275,22 +275,22 @@ export class SaleService {
       const sale = await prisma.$transaction(async (tx) => {
         const createdSale = await tx.sale.create({
           data: {
-            tenant_id: tenantId,
-            invoice_number: invoiceNumber,
-            customer_id: data.customer_id,
-            total_amount: new Decimal(totalAmount),
-            paid_amount: new Decimal(paidAmount),
+            tenantId,
+            invoiceNumber,
+            customerId: data.customer_id,
+            totalAmount: new Decimal(totalAmount),
+            paidAmount: new Decimal(paidAmount),
             status,
-            payment_method: data.payment_method,
+            paymentMethod: data.payment_method,
             notes: data.notes,
-            sold_by: data.sold_by,
+            soldBy: data.sold_by,
           },
           include: {
             customer: true,
             soldByUser: {
               select: {
                 id: true,
-                full_name: true,
+                fullName: true,
               },
             },
           },
@@ -302,11 +302,11 @@ export class SaleService {
 
           const saleItem = await tx.saleItem.create({
             data: {
-              sale_id: createdSale.id,
-              product_id: item.product_id,
+              saleId: createdSale.id,
+              productId: item.product_id,
               quantity: new Decimal(item.quantity),
-              unit_price: new Decimal(item.unit_price),
-              unit_cost: item.unit_cost ? new Decimal(item.unit_cost) : null,
+              unitPrice: new Decimal(item.unit_price),
+              unitCost: item.unit_cost ? new Decimal(item.unit_cost) : null,
               subtotal: new Decimal(subtotal),
             },
             include: {
@@ -320,18 +320,18 @@ export class SaleService {
             where: { id: item.product_id },
           });
 
-          if (product && product.has_stock) {
+          if (product && product.hasStock) {
             await tx.stockMovement.create({
               data: {
-                tenant_id: tenantId,
-                product_id: item.product_id,
+                tenantId,
+                productId: item.product_id,
                 type: 'sale',
                 quantity: new Decimal(-item.quantity),
-                unit_cost: item.unit_cost ? new Decimal(item.unit_cost) : null,
-                unit_price: new Decimal(item.unit_price),
-                reference_type: 'sale',
-                reference_id: createdSale.id,
-                performed_by: data.sold_by,
+                unitCost: item.unit_cost ? new Decimal(item.unit_cost) : null,
+                unitPrice: new Decimal(item.unit_price),
+                referenceType: 'sale',
+                referenceId: createdSale.id,
+                performedBy: data.sold_by,
               },
             });
           }
@@ -340,12 +340,12 @@ export class SaleService {
         if (paidAmount > 0) {
           await tx.payment.create({
             data: {
-              tenant_id: tenantId,
-              sale_id: createdSale.id,
-              customer_id: data.customer_id,
+              tenantId,
+              saleId: createdSale.id,
+              customerId: data.customer_id,
               amount: new Decimal(paidAmount),
               method: data.payment_method || 'cash',
-              received_by: data.sold_by,
+              receivedBy: data.sold_by,
             },
           });
         }
@@ -375,8 +375,8 @@ export class SaleService {
       const sale = await prisma.sale.findFirst({
         where: {
           id,
-          tenant_id: tenantId,
-          deleted_at: null,
+          tenantId,
+          deletedAt: null,
         },
       });
 
@@ -421,8 +421,8 @@ export class SaleService {
       const sale = await prisma.sale.findFirst({
         where: {
           id: saleId,
-          tenant_id: tenantId,
-          deleted_at: null,
+          tenantId,
+          deletedAt: null,
         },
       });
 
@@ -434,7 +434,7 @@ export class SaleService {
         throw new Error('CANNOT_ADD_PAYMENT_TO_CANCELLED_SALE');
       }
 
-      const remainingAmount = Number(sale.total_amount) - Number(sale.paid_amount);
+      const remainingAmount = Number(sale.totalAmount) - Number(sale.paidAmount);
       if (paymentData.amount > remainingAmount) {
         throw new Error('PAYMENT_EXCEEDS_REMAINING_AMOUNT');
       }
@@ -442,24 +442,24 @@ export class SaleService {
       const result = await prisma.$transaction(async (tx) => {
         const payment = await tx.payment.create({
           data: {
-            tenant_id: tenantId,
-            sale_id: saleId,
-            customer_id: sale.customer_id,
+            tenantId,
+            saleId,
+            customerId: sale.customerId,
             amount: new Decimal(paymentData.amount),
             method: paymentData.method,
             reference: paymentData.reference,
             notes: paymentData.notes,
-            received_by: paymentData.received_by,
+            receivedBy: paymentData.received_by,
           },
         });
 
-        const newPaidAmount = Number(sale.paid_amount) + paymentData.amount;
-        const newStatus = await this.determineSaleStatus(Number(sale.total_amount), newPaidAmount);
+        const newPaidAmount = Number(sale.paidAmount) + paymentData.amount;
+        const newStatus = await this.determineSaleStatus(Number(sale.totalAmount), newPaidAmount);
 
         const updatedSale = await tx.sale.update({
           where: { id: saleId },
           data: {
-            paid_amount: new Decimal(newPaidAmount),
+            paidAmount: new Decimal(newPaidAmount),
             status: newStatus,
           },
           include: {
@@ -490,8 +490,8 @@ export class SaleService {
       const sale = await prisma.sale.findFirst({
         where: {
           id,
-          tenant_id: tenantId,
-          deleted_at: null,
+          tenantId,
+          deletedAt: null,
         },
         include: {
           items: true,
@@ -506,29 +506,29 @@ export class SaleService {
         throw new Error('SALE_ALREADY_CANCELLED');
       }
 
-      if (Number(sale.paid_amount) > 0) {
+      if (Number(sale.paidAmount) > 0) {
         throw new Error('CANNOT_CANCEL_SALE_WITH_PAYMENTS');
       }
 
       const cancelledSale = await prisma.$transaction(async (tx) => {
         for (const item of sale.items) {
           const product = await tx.product.findUnique({
-            where: { id: item.product_id },
+            where: { id: item.productId },
           });
 
-          if (product && product.has_stock) {
+          if (product && product.hasStock) {
             await tx.stockMovement.create({
               data: {
-                tenant_id: tenantId,
-                product_id: item.product_id,
+                tenantId,
+                productId: item.productId,
                 type: 'adjustment',
                 quantity: item.quantity,
-                unit_cost: item.unit_cost,
-                unit_price: item.unit_price,
-                reference_type: 'sale_cancellation',
-                reference_id: sale.id,
-                notes: `Annulation de la vente ${sale.invoice_number}`,
-                performed_by: userId,
+                unitCost: item.unitCost,
+                unitPrice: item.unitPrice,
+                referenceType: 'sale_cancellation',
+                referenceId: sale.id,
+                notes: `Annulation de la vente ${sale.invoiceNumber}`,
+                performedBy: userId,
               },
             });
           }
@@ -566,25 +566,25 @@ export class SaleService {
   }): Promise<SaleStats> {
     try {
       const where: any = {
-        tenant_id: tenantId,
-        deleted_at: null,
+        tenantId,
+        deletedAt: null,
         status: {
           not: 'cancelled',
         },
       };
 
       if (filters.start_date || filters.end_date) {
-        where.sold_at = {};
+        where.soldAt = {};
         if (filters.start_date) {
-          where.sold_at.gte = filters.start_date;
+          where.soldAt.gte = filters.start_date;
         }
         if (filters.end_date) {
-          where.sold_at.lte = filters.end_date;
+          where.soldAt.lte = filters.end_date;
         }
       }
 
       if (filters.customer_id) {
-        where.customer_id = filters.customer_id;
+        where.customerId = filters.customer_id;
       }
 
       const sales = await prisma.sale.findMany({
@@ -594,10 +594,10 @@ export class SaleService {
         },
       });
 
-      const totalRevenue = sales.reduce((sum, sale) => sum + Number(sale.total_amount), 0);
+      const totalRevenue = sales.reduce((sum, sale) => sum + Number(sale.totalAmount), 0);
       const totalCost = sales.reduce((sum, sale) => {
         return sum + sale.items.reduce((itemSum, item) => {
-          return itemSum + (item.unit_cost ? Number(item.unit_cost) * Number(item.quantity) : 0);
+          return itemSum + (item.unitCost ? Number(item.unitCost) * Number(item.quantity) : 0);
         }, 0);
       }, 0);
       const totalProfit = totalRevenue - totalCost;
@@ -605,7 +605,7 @@ export class SaleService {
 
       const pendingSales = sales.filter(s => s.status === 'pending' || s.status === 'partial');
       const pendingAmount = pendingSales.reduce((sum, sale) => {
-        return sum + (Number(sale.total_amount) - Number(sale.paid_amount));
+        return sum + (Number(sale.totalAmount) - Number(sale.paidAmount));
       }, 0);
 
       const productSales = new Map<string, {
@@ -617,18 +617,18 @@ export class SaleService {
 
       for (const sale of sales) {
         for (const item of sale.items) {
-          const existing = productSales.get(item.product_id);
+          const existing = productSales.get(item.productId);
           if (existing) {
             existing.total_quantity += Number(item.quantity);
             existing.total_revenue += Number(item.subtotal);
           } else {
             const product = await prisma.product.findUnique({
-              where: { id: item.product_id },
+              where: { id: item.productId },
               select: { name: true },
             });
 
-            productSales.set(item.product_id, {
-              product_id: item.product_id,
+            productSales.set(item.productId, {
+              product_id: item.productId,
               product_name: product?.name || 'Produit supprimé',
               total_quantity: Number(item.quantity),
               total_revenue: Number(item.subtotal),
@@ -661,8 +661,8 @@ export class SaleService {
       const sale = await prisma.sale.findFirst({
         where: {
           id,
-          tenant_id: tenantId,
-          deleted_at: null,
+          tenantId,
+          deletedAt: null,
         },
       });
 
@@ -677,7 +677,7 @@ export class SaleService {
       await prisma.sale.update({
         where: { id },
         data: {
-          deleted_at: new Date(),
+          deletedAt: new Date(),
         },
       });
 

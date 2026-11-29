@@ -473,7 +473,7 @@ const Caisse = {
     const product = this.products.find(p => p.barcode === barcode.trim());
 
     if (product) {
-      this.addToCart(product);
+      this.addToCart(product.id);
       UI.showToast(`Produit ajouté : ${product.name}`, 'success');
     } else {
       UI.showToast(`Produit non trouvé avec le code-barres ${barcode}`, 'error');
@@ -605,8 +605,12 @@ const Caisse = {
       this.renderCart();
 
       // Réinitialiser le select client
-      const clientSelect = document.getElementById('caisseClientSelect');
-      if (clientSelect) clientSelect.value = '';
+      const clientSelect = document.getElementById('caisseClientSelect') || document.getElementById('caisseClientSelectContainer');
+      if (clientSelect) {
+        if (clientSelect.value !== undefined) clientSelect.value = '';
+        const display = clientSelect.querySelector('.elegant-select-display');
+        if (display) display.textContent = 'Sélectionner un client';
+      }
 
       // Réinitialiser les boutons de paiement
       document.querySelectorAll('.square-payment-tile').forEach(btn => {

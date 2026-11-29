@@ -239,15 +239,19 @@ const Dashboard = {
 
       // Mode API réel
       const response = await api.get(CONFIG.ENDPOINTS.SALES, {
-        limit: 5,
-        sort: 'created_at:desc'
+        limit: 10,
       });
 
-      if (response.success && response.data.length > 0) {
+      const salesRaw = response.success ? (response.data?.data || response.data || []) : [];
+      if (Array.isArray(salesRaw) && salesRaw.length > 0) {
         const container = document.querySelector('[data-od-id="activity-section"] .customer-card');
 
         if (container) {
-          const sortedSales = [...response.data].sort((a, b) => b.total_amount - a.total_amount);
+          const sortedSales = [...salesRaw].sort((a, b) => {
+            const amountA = Number(a.totalAmount || a.total_amount || 0);
+            const amountB = Number(b.totalAmount || b.total_amount || 0);
+            return amountB - amountA;
+          });
           const maxAmount = sortedSales[0]?.total_amount || 1;
 
           // Calculer le total des ventes de la journée

@@ -268,7 +268,7 @@ const Suppliers = {
           </div>
           <div class="modal-footer">
             <button class="btn btn-secondary" onclick="UI.closeModal()">Fermer</button>
-            <button class="btn btn-primary" onclick="Suppliers.showEditForm(${supplierId})" class="btn btn-primary">Modifier</button>
+            <button class="btn btn-primary" onclick="Suppliers.showEditForm(${supplierId})">Modifier</button>
           </div>
         </div>
       `;
@@ -318,7 +318,7 @@ const Suppliers = {
             <div class="modal-footer">
               <button type="button" class="btn btn-danger" onclick="Suppliers.confirmDelete(${supplierId})">Supprimer</button>
               <button type="button" class="btn btn-secondary" onclick="UI.closeModal()">Annuler</button>
-              <button type="submit" class="btn btn-primary" class="btn btn-primary">Enregistrer</button>
+              <button type="submit" class="btn btn-primary">Enregistrer</button>
             </div>
           </form>
         </div>
@@ -358,7 +358,7 @@ const Suppliers = {
       }
 
       // Mode API réel
-      const response = await api.put(`${CONFIG.ENDPOINTS.SUPPLIERS}/${supplierId}`, supplierData);
+      const response = await api.patch(`${CONFIG.ENDPOINTS.SUPPLIERS}/${supplierId}`, supplierData);
 
       if (response.success) {
         UI.showToast('Fournisseur modifié avec succès', 'success');

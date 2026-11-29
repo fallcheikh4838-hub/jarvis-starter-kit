@@ -1,12 +1,9 @@
 import { Router } from 'express';
 import { productController } from './product.controller';
 import { validateBody } from '../../middleware/validation.middleware';
-import { authMiddleware } from '../../middleware/auth.middleware';
 import { createProductSchema, updateProductSchema, createCategorySchema } from '@tijarti/shared';
 
 const router = Router();
-
-router.use(authMiddleware);
 
 router.get(
   '/',

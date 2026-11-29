@@ -52,7 +52,7 @@ export class SaleController {
   async createSale(req: Request, res: Response, next: NextFunction) {
     try {
       const tenantId = req.user!.tenant_id;
-      const userId = req.user!.id;
+      const userId = req.user!.sub;
 
       const saleData = {
         ...req.body,
@@ -116,7 +116,7 @@ export class SaleController {
   async addPayment(req: Request, res: Response, next: NextFunction) {
     try {
       const tenantId = req.user!.tenant_id;
-      const userId = req.user!.id;
+      const userId = req.user!.sub;
       const { id } = req.params;
 
       const paymentData = {
@@ -146,7 +146,7 @@ export class SaleController {
   async cancelSale(req: Request, res: Response, next: NextFunction) {
     try {
       const tenantId = req.user!.tenant_id;
-      const userId = req.user!.id;
+      const userId = req.user!.sub;
       const { id } = req.params;
 
       const sale = await saleService.cancelSale(id, tenantId, userId);

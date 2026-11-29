@@ -376,12 +376,38 @@ export class InventoryService {
         throw new Error('NO_ADJUSTMENT_NEEDED');
       }
 
-      const movement = await this.createMovement(tenantId, {
-        productId,
-        type: MovementType.ADJUSTMENT,
-        quantity: Math.abs(difference),
-        notes: reason,
-        performedBy,
+      const product = await prisma.product.findFirst({
+        where: { id: productId, tenantId, deletedAt: null },
+      });
+
+      if (!product) {
+        throw new Error('PRODUCT_NOT_FOUND');
+      }
+
+      if (!product.hasStock) {
+        throw new Error('PRODUCT_NO_STOCK_TRACKING');
+      }
+
+      const movement = await prisma.stockMovement.create({
+        data: {
+          tenantId,
+          productId,
+          type: MovementType.ADJUSTMENT,
+          quantity: difference,
+          notes: reason,
+          performedBy,
+          performedAt: new Date(),
+        },
+        include: {
+          product: {
+            select: {
+              id: true,
+              name: true,
+              sku: true,
+              unit: true,
+            },
+          },
+        },
       });
 
       logger.info('Stock ajusté', {

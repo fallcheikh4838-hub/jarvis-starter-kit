@@ -1,12 +1,9 @@
 import { Router } from 'express';
 import { customerController } from './customer.controller';
 import { validateBody } from '../../middleware/validation.middleware';
-import { authMiddleware } from '../../middleware/auth.middleware';
 import { z } from 'zod';
 
 const router = Router();
-
-router.use(authMiddleware);
 
 const createCustomerSchema = z.object({
   name: z.string().min(1, 'Le nom est requis'),

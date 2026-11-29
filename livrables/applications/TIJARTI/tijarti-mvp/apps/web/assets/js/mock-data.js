@@ -106,7 +106,7 @@ const MOCK_DATA = {
       full_name: "Aminata Ba",
       phone: "+22245678903",
       email: "aminata.ba@email.mr",
-      credit_balance: 12000,
+      credit_balance: 8000,
       credit_limit: 10000
     },
     {

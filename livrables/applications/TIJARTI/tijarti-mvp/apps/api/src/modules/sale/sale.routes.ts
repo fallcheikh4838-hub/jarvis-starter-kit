@@ -1,12 +1,9 @@
 import { Router } from 'express';
 import { saleController } from './sale.controller';
 import { validateBody } from '../../middleware/validation.middleware';
-import { authMiddleware } from '../../middleware/auth.middleware';
 import { z } from 'zod';
 
 const router = Router();
-
-router.use(authMiddleware);
 
 const createSaleItemSchema = z.object({
   product_id: z.string().uuid(),

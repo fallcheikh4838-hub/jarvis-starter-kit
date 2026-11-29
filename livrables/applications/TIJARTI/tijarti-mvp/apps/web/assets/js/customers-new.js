@@ -18,7 +18,7 @@ const Customers = {
         // Filtrer par recherche
         if (searchQuery) {
           customers = customers.filter(c =>
-            c.full_name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            (c.full_name || c.name || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
             (c.phone && c.phone.includes(searchQuery))
           );
         }
@@ -104,7 +104,7 @@ const Customers = {
           </div>
 
           <div class="activity-details" style="grid-column: span 1;">
-            <div class="activity-client">${UI.escapeHtml(customer.full_name)}</div>
+            <div class="activity-client">${UI.escapeHtml(customer.full_name || customer.name || '')}</div>
             <div class="activity-products">${customer.email || 'Pas d\'email'}</div>
           </div>
 

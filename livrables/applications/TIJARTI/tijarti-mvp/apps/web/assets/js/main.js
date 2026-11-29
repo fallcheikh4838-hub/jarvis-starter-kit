@@ -65,10 +65,6 @@ function initNavigation() {
             await Products.init();
             break;
 
-          case 'screenClients':
-            await Customers.init();
-            break;
-
           case 'screenTiers':
             await Customers.init();
             await Suppliers.loadSuppliers();
@@ -115,9 +111,10 @@ function initQuickActions() {
           break;
 
         case 'new-customer':
-          // Rediriger vers l'écran Clients avec le formulaire ouvert
-          UI.showScreen('screenClients');
+          // Rediriger vers l'écran Tiers avec le formulaire ouvert
+          UI.showScreen('screenTiers');
           await Customers.init();
+          await Suppliers.loadSuppliers();
           setTimeout(() => {
             Customers.showAddForm(true);  // true = auto-ouvrir
           }, 200);
